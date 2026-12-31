@@ -106,7 +106,7 @@ body.has-page-toc .page-toc {
     }
 
     &::after {
-      content: " ▾";
+      content: " -";
       color: $link-color;
     }
   }
@@ -157,7 +157,8 @@ body.has-page-toc .page-toc {
     background: none;
     color: $link-color;
     cursor: pointer;
-    @include fs-2;
+    @include fs-3;
+    font-weight: 600;
     line-height: $sp-5;
     text-align: center;
 
@@ -206,7 +207,7 @@ body.has-page-toc.page-toc-collapsed .page-toc {
     text-align: center;
 
     &::after {
-      content: " ▸";
+      content: " +";
     }
   }
 }

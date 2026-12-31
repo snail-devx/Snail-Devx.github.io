@@ -85,7 +85,7 @@
   function setSubOpen(node, open) {
     if (!node.sub) return;
     node.sub.hidden = !open;
-    node.toggle.textContent = open ? "▾" : "▸";
+    node.toggle.textContent = open ? "-" : "+";
     node.toggle.setAttribute("aria-expanded", open ? "true" : "false");
   }
 
