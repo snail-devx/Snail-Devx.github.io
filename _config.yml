@@ -11,6 +11,9 @@ plugins:
 # 全站搜索（just-the-docs 内置）
 search_enabled: true
 
+# 深色配色（可选 "light" / "dark"）
+color_scheme: dark
+
 # 顶部外部链接
 aux_links:
   "GitHub": "https://github.com/snail-devx"
