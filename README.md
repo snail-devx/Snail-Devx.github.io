@@ -37,7 +37,12 @@ nav_order: 2
 
 `docs/Snail.NET/`（不含 `index.md`）由本站的 `.github/workflows/sync-snailnet-docs.yml` 主动从 [Snail.NET](https://github.com/snail-devx/Snail.NET) 的 `docs/` 拉取：清空并复制文档，再运行 `scripts/prepare-api-docs.py` 注入 front matter、改写 `.md` 链接为 `.html`，有变化才提交到本站 `main`。
 
-工作流每小时自动检查一次；想立即同步，在本站 **Actions → Sync Snail.NET docs → Run workflow** 手动触发即可。因为 Snail.NET 是公开仓库，使用本站自带的 `GITHUB_TOKEN` 就能完成读取与回写，**无需配置 PAT**；`GITHUB_TOKEN` 的推送不会再次触发本工作流，不会形成循环，但会触发 Pages 重新构建。
+触发方式（三种）：
+1. **推送即同步**：`Snail.NET` 的 `.github/workflows/notify-pages.yml` 在 `docs/**` 推送后发 `repository_dispatch` 事件通知本站，本站同步工作流立即执行（复用 Snail.NET 已有的 `PAGES_SYNC_TOKEN`，无需另配令牌）
+2. **定时兜底**：本站每小时自动检查一次上游，避免通知失败或漏发
+3. **手动**：本站 **Actions → Sync Snail.NET docs → Run workflow**
+
+同步本身用本站自带的 `GITHUB_TOKEN` 读取公开的上游仓库并回写本站，`GITHUB_TOKEN` 的推送不会再次触发本工作流，不会形成循环，但会触发 Pages 重新构建。
 
 ## 日常更新
 
