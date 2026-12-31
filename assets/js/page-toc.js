@@ -123,6 +123,10 @@
       li.appendChild(row);
       li.appendChild(sub);
     } else {
+      var spacer = document.createElement("span");
+      spacer.className = "page-toc-spacer";
+      spacer.setAttribute("aria-hidden", "true");
+      row.insertBefore(spacer, a);
       li.appendChild(row);
     }
     return li;
