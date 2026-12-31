@@ -65,11 +65,11 @@ body {
 }
 
 body.has-page-toc .main-content-wrap {
-  padding-right: calc(var(--page-toc-width) + #{$sp-8});
+  padding-right: calc(var(--page-toc-width) + #{$sp-4});
 }
 
 body.has-page-toc.page-toc-collapsed .main-content-wrap {
-  padding-right: calc(var(--page-toc-collapsed-width) + #{$sp-4});
+  padding-right: calc(var(--page-toc-collapsed-width) + #{$sp-2});
 }
 
 body.has-page-toc .page-toc {
@@ -80,23 +80,42 @@ body.has-page-toc .page-toc {
   width: var(--page-toc-width);
   max-height: calc(100vh - 11rem); // 底部给右下角搜索按钮留空
   margin-bottom: 0;
-  padding: $sp-3 $sp-4;
+  padding: $sp-2 $sp-3;
   overflow-y: auto;
   border: $border $border-color;
   border-right: 0;
   border-radius: $border-radius 0 0 $border-radius;
   background-color: $body-background-color;
   transition: width 0.2s ease, padding 0.2s ease;
+  scrollbar-width: thin;
+  scrollbar-color: rgba($body-text-color, 0.25) transparent;
 
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: rgba($body-text-color, 0.25);
+    border-radius: 4px;
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background-color: rgba($body-text-color, 0.4);
+  }
+
+  // 无标题，仅保留右上角极简 -/+ 用于收起/展开
   summary {
     cursor: pointer;
-    font-weight: 600;
     color: $nav-child-link-color;
-    @include fs-3;
-    letter-spacing: 0.04em;
-    padding-bottom: $sp-2;
-    margin-bottom: $sp-2;
-    border-bottom: $border $border-color;
+    @include fs-2;
+    height: $sp-4;
+    line-height: $sp-4;
+    margin-bottom: $sp-1;
+    text-align: right;
     list-style: none;
 
     &::-webkit-details-marker {
@@ -104,7 +123,7 @@ body.has-page-toc .page-toc {
     }
 
     &::after {
-      content: " -";
+      content: "-";
       color: $nav-child-link-color;
     }
   }
@@ -121,9 +140,9 @@ body.has-page-toc .page-toc {
   }
 
   .page-toc-sublist {
-    margin-top: $sp-1;
-    margin-left: $sp-2;
-    padding-left: $sp-3;
+    margin-top: 0;
+    margin-left: 0;
+    padding-left: $sp-2;
     border-left: 1px solid $border-color;
 
     &[hidden] {
@@ -132,19 +151,19 @@ body.has-page-toc .page-toc {
   }
 
   .page-toc-item {
-    margin: $sp-1 0;
+    margin: 0;
   }
 
   .page-toc-row {
     display: flex;
     align-items: center;
-    min-height: $sp-6;
+    min-height: $sp-5;
   }
 
   .page-toc-toggle,
   .page-toc-spacer {
     flex: 0 0 auto;
-    width: $sp-5;
+    width: $sp-4;
   }
 
   .page-toc-toggle {
@@ -169,7 +188,7 @@ body.has-page-toc .page-toc {
   .page-toc-row a {
     @include fs-3;
     flex: 1 1 auto;
-    padding: $sp-1 $sp-2;
+    padding: $sp-1;
     border-radius: $border-radius;
     color: $body-text-color;
     overflow: hidden;
@@ -191,21 +210,17 @@ body.has-page-toc .page-toc {
   }
 }
 
-// 收起后吸附为右侧竖条，点击「本页大纲」随时展开
+// 收起后吸附为右侧竖条，点击右上角 + 随时展开
 body.has-page-toc.page-toc-collapsed .page-toc {
   width: var(--page-toc-collapsed-width);
-  padding: $sp-3 $sp-2;
+  padding: $sp-2 $sp-1;
 
   summary {
-    padding-bottom: 0;
     margin-bottom: 0;
-    border-bottom: 0;
-    writing-mode: vertical-rl;
-    letter-spacing: 0.12em;
     text-align: center;
 
     &::after {
-      content: " +";
+      content: "+";
     }
   }
 }
@@ -213,7 +228,7 @@ body.has-page-toc.page-toc-collapsed .page-toc {
 @media (max-width: 48rem) {
   body.has-page-toc .page-toc {
     top: calc(#{$header-height} + #{$sp-4});
-    padding: $sp-2 $sp-3;
+    padding: $sp-2;
 
     .page-toc-row a {
       @include fs-2;

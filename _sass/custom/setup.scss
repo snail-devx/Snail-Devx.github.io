@@ -8,7 +8,7 @@ $nav-min-width: 18rem;  // 最小宽度 288px，已能单行容纳当前最深�
 $nav-max-width: 40rem;  // 最大宽度 640px，防止极长标题过度挤占正文
 
 // 右侧固定「本页大纲」（始终固定，可收起吸附到右侧）
-$page-toc-width: 15rem;             // 宽屏大纲宽度 240px
-$page-toc-width-md: 11.5rem;        // ≤80rem 时收窄为 184px
-$page-toc-width-sm: 9rem;           // ≤48rem 时收窄为 144px
-$page-toc-collapsed-width: 2.25rem; // 收起吸附后的竖条宽度 36px
+$page-toc-width: 12.5rem;           // 宽屏大纲宽度 200px
+$page-toc-width-md: 10rem;          // ≤80rem 时收窄为 160px
+$page-toc-width-sm: 8rem;           // ≤48rem 时收窄为 128px
+$page-toc-collapsed-width: 1.75rem; // 收起吸附后的竖条宽度 28px

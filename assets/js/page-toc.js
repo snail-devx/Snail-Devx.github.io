@@ -77,7 +77,7 @@
   details.open = !collapsed;
 
   var summary = document.createElement("summary");
-  summary.textContent = "本页大纲";
+  summary.setAttribute("aria-label", "收起或展开本页大纲");
 
   var list = document.createElement("ul");
   list.className = "page-toc-list";
