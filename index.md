@@ -1,7 +1,11 @@
 ---
 layout: default
-title: snail-devx
+title: 首页
+nav_order: 1
+has_toc: false
 ---
+
+# snail-devx
 
 个人主页 · GitHub Pages 用户级站点
 

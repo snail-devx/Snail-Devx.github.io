@@ -1,6 +1,23 @@
 title: snail-devx
 description: 个人主页 · GitHub Pages 用户级站点
-theme: jekyll-theme-minimal
+url: https://snail-devx.github.io
+baseurl: ""
 
-# 说明：GitHub Pages 默认使用 Jekyll 将 .md 渲染为网页。
-# 不要添加 .nojekyll 文件，否则 Markdown 不会被转换。
+# 使用 GitHub Pages 支持的远程主题
+remote_theme: just-the-docs/just-the-docs
+plugins:
+  - jekyll-remote-theme
+
+# 全站搜索（just-the-docs 内置）
+search_enabled: true
+
+# 顶部外部链接
+aux_links:
+  "GitHub": "https://github.com/snail-devx"
+
+# 不发布到站点的文件
+exclude:
+  - README.md
+  - "*.code-workspace"
+
+# 注意：不要添加 .nojekyll，否则 Jekyll 不会运行，Markdown 也不会被渲染。
