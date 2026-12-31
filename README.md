@@ -26,6 +26,7 @@ nav_order: 2
 
 - 配色：`_config.yml` 中 `color_scheme: dark`（可改为 `light`）
 - 全宽布局：`_sass/custom/custom.scss` 采用双栏 flex，正文自动占满侧栏右侧剩余视口宽度；侧栏按导航内容自适应宽度（最小 `18rem` / 288px，最大 `40rem` / 640px，由 `_sass/custom/setup.scss` 的 `$nav-min-width` / `$nav-max-width` 控制），导航项禁止换行以完整显示多级目录树；桌面端拖拽侧栏右下角可在运行时手动调整宽度
+- 页内章节大纲：`assets/js/page-toc.js` 通过 `_includes/head_custom.html` 自动为每篇 md 在正文顶部生成可折叠的 `h2/h3/h4` 大纲并随滚动高亮当前章节（少于 2 个章节时不显示）；若某页不需要，在 front matter 加 `page_toc: false` 即可。注意 `has_toc` 是 just-the-docs 的「子页面列表」，与本页大纲不同
 
 **不要添加 `.nojekyll` 文件**，否则 Jekyll 不会运行，Markdown 也不会被渲染。
 

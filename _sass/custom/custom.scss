@@ -45,3 +45,47 @@
   white-space: nowrap;
   text-wrap: nowrap;
 }
+
+// 页内章节大纲（由 assets/js/page-toc.js 自动生成，可折叠）
+.page-toc {
+  margin-bottom: $sp-6;
+  padding: $sp-3 $sp-4;
+  border: $border $border-color;
+  border-radius: $border-radius;
+  background-color: $table-background-color;
+
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: $body-heading-color;
+    @include fs-3;
+  }
+
+  .page-toc-list {
+    margin: $sp-3 0 0;
+    padding-left: $sp-4;
+    list-style: none;
+  }
+
+  .page-toc-item {
+    margin: $sp-1 0;
+
+    &.page-toc-h3 {
+      padding-left: $sp-4;
+    }
+
+    &.page-toc-h4 {
+      padding-left: $sp-8;
+    }
+
+    a {
+      @include fs-3;
+      color: $link-color;
+
+      &.active {
+        font-weight: 600;
+        text-decoration: underline;
+      }
+    }
+  }
+}
