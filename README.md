@@ -33,6 +33,12 @@ nav_order: 2
 
 在仓库 **Settings → Pages → Build and deployment** 中选择 **Deploy from a branch**，分支 `main`、目录 `/ (root)`，保存。推送后约 1–10 分钟生效。
 
+## Snail.NET API 文档自动同步
+
+`docs/Snail.NET/`（不含 `index.md`）由 [Snail.NET](https://github.com/snail-devx/Snail.NET) 仓库的 `.github/workflows/sync-docs.yml` 自动同步：`Snail.NET/docs` 推送到 `main` 后触发，清空并复制文档，再运行 `scripts/prepare-api-docs.py` 注入 front matter、改写 `.md` 链接为 `.html`，最后提交到本站 `main`。
+
+前置条件：Snail.NET 仓库需配置 Actions Secret `PAGES_SYNC_TOKEN`（对 `Snail-Devx.github.io` 有 Contents 读写权限的 PAT）。也可在 Actions 页面手动触发 `Sync docs to GitHub Pages`。
+
 ## 日常更新
 
 ```bash
