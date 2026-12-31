@@ -1,0 +1,16 @@
+// 宽屏自动铺满视口：侧栏保持固定宽度，正文占满剩余宽度
+@media (min-width: 50rem) {
+  .main {
+    max-width: none;
+  }
+}
+
+@media (min-width: 66.5rem) {
+  .side-bar {
+    width: $nav-width;
+  }
+
+  .side-bar + .main {
+    margin-left: $nav-width;
+  }
+}
