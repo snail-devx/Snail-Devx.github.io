@@ -1,8 +1,9 @@
 ---
 layout: default
 title: MongoDeletable
-parent: Snail.NET
-nav_exclude: true
+parent: Components
+ancestor: Snail.Mongo
+nav_order: 1
 ---
 
 > 源码 `src/Snail.Mongo/Components/MongoDeletable.cs` · 1 个公开类型 / 4 个公开成员 · [返回包目录](../README.html)

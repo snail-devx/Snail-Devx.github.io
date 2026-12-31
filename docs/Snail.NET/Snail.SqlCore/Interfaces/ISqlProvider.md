@@ -1,8 +1,9 @@
 ---
 layout: default
 title: ISqlProvider
-parent: Snail.NET
-nav_exclude: true
+parent: Interfaces
+ancestor: Snail.SqlCore
+nav_order: 1
 ---
 
 > 源码 `src/Snail.SqlCore/Interfaces/ISqlProvider.cs` · 1 个公开类型 / 5 个公开成员 · [返回包目录](../README.html)

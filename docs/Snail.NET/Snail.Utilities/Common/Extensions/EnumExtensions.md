@@ -1,8 +1,9 @@
 ---
 layout: default
 title: EnumExtensions
-parent: Snail.NET
-nav_exclude: true
+parent: "Common / Extensions"
+ancestor: Snail.Utilities
+nav_order: 4
 ---
 
 > 源码 `src/Snail.Utilities/Common/Extensions/EnumExtensions.cs` · 1 个公开类型 / 4 个公开成员 · [返回包目录](../../README.html)

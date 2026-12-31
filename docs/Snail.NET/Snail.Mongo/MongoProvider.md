@@ -1,8 +1,9 @@
 ---
 layout: default
 title: MongoProvider
-parent: Snail.NET
-nav_exclude: true
+parent: Snail.Mongo
+ancestor: Snail.Mongo
+nav_order: 3
 ---
 
 > 源码 `src/Snail.Mongo/MongoProvider.cs` · 1 个公开类型 / 12 个公开成员 · [返回包目录](README.html)

@@ -1,8 +1,9 @@
 ---
 layout: default
 title: DictionaryExtensions
-parent: Snail.NET
-nav_exclude: true
+parent: "Collections / Extensions"
+ancestor: Snail.Utilities
+nav_order: 1
 ---
 
 > 源码 `src/Snail.Utilities/Collections/Extensions/DictionaryExtensions.cs` · 1 个公开类型 / 6 个公开成员 · [返回包目录](../../README.html)

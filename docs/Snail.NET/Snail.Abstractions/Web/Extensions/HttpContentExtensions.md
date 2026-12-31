@@ -1,8 +1,9 @@
 ---
 layout: default
 title: HttpContentExtensions
-parent: Snail.NET
-nav_exclude: true
+parent: "Web / Extensions"
+ancestor: Snail.Abstractions
+nav_order: 2
 ---
 
 > 源码 `src/Snail.Abstractions/Web/Extensions/HttpContentExtensions.cs` · 1 个公开类型 / 1 个公开成员 · [返回包目录](../../README.html)

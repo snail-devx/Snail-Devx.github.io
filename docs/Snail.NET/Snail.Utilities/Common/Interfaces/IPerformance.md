@@ -1,8 +1,9 @@
 ---
 layout: default
 title: IPerformance
-parent: Snail.NET
-nav_exclude: true
+parent: "Common / Interfaces"
+ancestor: Snail.Utilities
+nav_order: 3
 ---
 
 > 源码 `src/Snail.Utilities/Common/Interfaces/IPerformance.cs` · 1 个公开类型 / 1 个公开成员 · [返回包目录](../../README.html)

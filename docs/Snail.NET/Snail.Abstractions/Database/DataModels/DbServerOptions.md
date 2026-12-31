@@ -1,8 +1,9 @@
 ---
 layout: default
 title: DbServerOptions
-parent: Snail.NET
-nav_exclude: true
+parent: "Database / DataModels"
+ancestor: Snail.Abstractions
+nav_order: 5
 ---
 
 > 源码 `src/Snail.Abstractions/Database/DataModels/DbServerOptions.cs` · 1 个公开类型 / 3 个公开成员 · [返回包目录](../../README.html)

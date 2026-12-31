@@ -1,8 +1,9 @@
 ---
 layout: default
 title: LockSlimExtension
-parent: Snail.NET
-nav_exclude: true
+parent: "Threading / Extensions"
+ancestor: Snail.Utilities
+nav_order: 2
 ---
 
 > 源码 `src/Snail.Utilities/Threading/Extensions/LockSlimExtension.cs` · 1 个公开类型 / 19 个公开成员 · [返回包目录](../../README.html)

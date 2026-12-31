@@ -1,8 +1,9 @@
 ---
 layout: default
 title: TypeExtensions
-parent: Snail.NET
-nav_exclude: true
+parent: "Common / Extensions"
+ancestor: Snail.Utilities
+nav_order: 12
 ---
 
 > 源码 `src/Snail.Utilities/Common/Extensions/TypeExtensions.cs` · 1 个公开类型 / 9 个公开成员 · [返回包目录](../../README.html)

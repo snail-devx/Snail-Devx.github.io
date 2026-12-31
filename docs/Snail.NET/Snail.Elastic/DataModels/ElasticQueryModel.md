@@ -1,8 +1,9 @@
 ---
 layout: default
 title: ElasticQueryModel
-parent: Snail.NET
-nav_exclude: true
+parent: DataModels
+ancestor: Snail.Elastic
+nav_order: 4
 ---
 
 > 源码 `src/Snail.Elastic/DataModels/ElasticQueryModel.cs` · 14 个公开类型 / 72 个公开成员 · [返回包目录](../README.html)

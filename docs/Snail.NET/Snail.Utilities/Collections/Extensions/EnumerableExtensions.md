@@ -1,8 +1,9 @@
 ---
 layout: default
 title: EnumerableExtensions
-parent: Snail.NET
-nav_exclude: true
+parent: "Collections / Extensions"
+ancestor: Snail.Utilities
+nav_order: 2
 ---
 
 > 源码 `src/Snail.Utilities/Collections/Extensions/EnumerableExtensions.cs` · 1 个公开类型 / 7 个公开成员 · [返回包目录](../../README.html)

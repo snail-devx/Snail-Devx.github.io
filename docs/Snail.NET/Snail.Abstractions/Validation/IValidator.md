@@ -1,8 +1,9 @@
 ---
 layout: default
 title: IValidator
-parent: Snail.NET
-nav_exclude: true
+parent: Validation
+ancestor: Snail.Abstractions
+nav_order: 2
 ---
 
 > 源码 `src/Snail.Abstractions/Validation/IValidator.cs` · 1 个公开类型 / 0 个公开成员 · [返回包目录](../README.html)

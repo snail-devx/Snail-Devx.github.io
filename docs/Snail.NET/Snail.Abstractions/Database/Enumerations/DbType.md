@@ -1,8 +1,9 @@
 ---
 layout: default
 title: DbType
-parent: Snail.NET
-nav_exclude: true
+parent: "Database / Enumerations"
+ancestor: Snail.Abstractions
+nav_order: 3
 ---
 
 > 源码 `src/Snail.Abstractions/Database/Enumerations/DbType.cs` · 1 个公开类型 / 6 个公开成员 · [返回包目录](../../README.html)

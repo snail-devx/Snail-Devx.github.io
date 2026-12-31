@@ -1,8 +1,9 @@
 ---
 layout: default
 title: IReceiveOptions
-parent: Snail.NET
-nav_exclude: true
+parent: "Message / Interfaces"
+ancestor: Snail.Abstractions
+nav_order: 5
 ---
 
 > 源码 `src/Snail.Abstractions/Message/Interfaces/IReceiveOptions.cs` · 1 个公开类型 / 0 个公开成员 · [返回包目录](../../README.html)

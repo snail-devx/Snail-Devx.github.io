@@ -1,8 +1,9 @@
 ---
 layout: default
 title: Parameter
-parent: Snail.NET
-nav_exclude: true
+parent: "Dependency / DataModels"
+ancestor: Snail.Abstractions
+nav_order: 2
 ---
 
 > 源码 `src/Snail.Abstractions/Dependency/DataModels/Parameter.cs` · 1 个公开类型 / 5 个公开成员 · [返回包目录](../../README.html)

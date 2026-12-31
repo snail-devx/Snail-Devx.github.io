@@ -1,8 +1,9 @@
 ---
 layout: default
 title: TypeProxy
-parent: Snail.NET
-nav_exclude: true
+parent: "Dependency / Components"
+ancestor: Snail
+nav_order: 1
 ---
 
 > 源码 `src/Snail/Dependency/Components/TypeProxy.cs` · 1 个公开类型 / 7 个公开成员 · [返回包目录](../../README.html)

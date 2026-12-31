@@ -1,8 +1,9 @@
 ---
 layout: default
 title: RabbitManager
-parent: Snail.NET
-nav_exclude: true
+parent: Snail.RabbitMQ
+ancestor: Snail.RabbitMQ
+nav_order: 4
 ---
 
 > 源码 `src/Snail.RabbitMQ/RabbitManager.cs` · 1 个公开类型 / 5 个公开成员 · [返回包目录](README.html)

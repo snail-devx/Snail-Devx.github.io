@@ -1,8 +1,9 @@
 ---
 layout: default
 title: LifeTimeType
-parent: Snail.NET
-nav_exclude: true
+parent: "Dependency / Enumerations"
+ancestor: Snail.Abstractions
+nav_order: 1
 ---
 
 > 源码 `src/Snail.Abstractions/Dependency/Enumerations/LifeTimeType.cs` · 1 个公开类型 / 3 个公开成员 · [返回包目录](../../README.html)

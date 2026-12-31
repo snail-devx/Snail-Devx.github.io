@@ -1,8 +1,9 @@
 ---
 layout: default
 title: ElasticQueryable
-parent: Snail.NET
-nav_exclude: true
+parent: Components
+ancestor: Snail.Elastic
+nav_order: 3
 ---
 
 > 源码 `src/Snail.Elastic/Components/ElasticQueryable.cs` · 1 个公开类型 / 11 个公开成员 · [返回包目录](../README.html)

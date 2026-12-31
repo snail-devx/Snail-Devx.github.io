@@ -1,8 +1,9 @@
 ---
 layout: default
 title: ElasticSearchResult
-parent: Snail.NET
-nav_exclude: true
+parent: DataModels
+ancestor: Snail.Elastic
+nav_order: 6
 ---
 
 > 源码 `src/Snail.Elastic/DataModels/ElasticSearchResult.cs` · 4 个公开类型 / 17 个公开成员 · [返回包目录](../README.html)

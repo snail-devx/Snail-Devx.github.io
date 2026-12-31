@@ -1,8 +1,9 @@
 ---
 layout: default
 title: TimerHelper
-parent: Snail.NET
-nav_exclude: true
+parent: "Common / Utils"
+ancestor: Snail.Utilities
+nav_order: 7
 ---
 
 > 源码 `src/Snail.Utilities/Common/Utils/TimerHelper.cs` · 1 个公开类型 / 2 个公开成员 · [返回包目录](../../README.html)

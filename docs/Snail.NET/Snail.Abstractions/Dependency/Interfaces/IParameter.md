@@ -1,8 +1,9 @@
 ---
 layout: default
 title: IParameter
-parent: Snail.NET
-nav_exclude: true
+parent: "Dependency / Interfaces"
+ancestor: Snail.Abstractions
+nav_order: 3
 ---
 
 > 源码 `src/Snail.Abstractions/Dependency/Interfaces/IParameter.cs` · 2 个公开类型 / 1 个公开成员 · [返回包目录](../../README.html)

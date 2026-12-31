@@ -1,8 +1,9 @@
 ---
 layout: default
 title: PostgresProvider
-parent: Snail.NET
-nav_exclude: true
+parent: Snail.PostgreSql
+ancestor: Snail.PostgreSql
+nav_order: 2
 ---
 
 > 源码 `src/Snail.PostgreSql/PostgresProvider.cs` · 1 个公开类型 / 8 个公开成员 · [返回包目录](README.html)

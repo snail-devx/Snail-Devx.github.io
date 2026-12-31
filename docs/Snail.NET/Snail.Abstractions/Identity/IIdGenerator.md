@@ -1,8 +1,9 @@
 ---
 layout: default
 title: IIdGenerator
-parent: Snail.NET
-nav_exclude: true
+parent: Identity
+ancestor: Snail.Abstractions
+nav_order: 3
 ---
 
 > 源码 `src/Snail.Abstractions/Identity/IIdGenerator.cs` · 1 个公开类型 / 0 个公开成员 · [返回包目录](../README.html)

@@ -1,8 +1,9 @@
 ---
 layout: default
 title: RedisLockProvider
-parent: Snail.NET
-nav_exclude: true
+parent: Snail.Redis
+ancestor: Snail.Redis
+nav_order: 2
 ---
 
 > 源码 `src/Snail.Redis/RedisLockProvider.cs` · 1 个公开类型 / 3 个公开成员 · [返回包目录](README.html)

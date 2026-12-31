@@ -1,8 +1,9 @@
 ---
 layout: default
 title: RedisManager
-parent: Snail.NET
-nav_exclude: true
+parent: Snail.Redis
+ancestor: Snail.Redis
+nav_order: 3
 ---
 
 > 源码 `src/Snail.Redis/RedisManager.cs` · 1 个公开类型 / 2 个公开成员 · [返回包目录](README.html)

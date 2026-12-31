@@ -1,8 +1,9 @@
 ---
 layout: default
 title: ServiceProviderFactory
-parent: Snail.NET
-nav_exclude: true
+parent: Components
+ancestor: Snail.WebApp
+nav_order: 5
 ---
 
 > 源码 `src/Snail.WebApp/Components/ServiceProviderFactory.cs` · 1 个公开类型 / 3 个公开成员 · [返回包目录](../README.html)

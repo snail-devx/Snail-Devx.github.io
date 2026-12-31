@@ -1,8 +1,9 @@
 ---
 layout: default
 title: RunContext
-parent: Snail.NET
-nav_exclude: true
+parent: Common
+ancestor: Snail.Utilities
+nav_order: 10
 ---
 
 > 源码 `src/Snail.Utilities/Common/RunContext.cs` · 1 个公开类型 / 12 个公开成员 · [返回包目录](../README.html)

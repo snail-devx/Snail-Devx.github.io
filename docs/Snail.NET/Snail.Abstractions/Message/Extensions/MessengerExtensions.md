@@ -1,8 +1,9 @@
 ---
 layout: default
 title: MessengerExtensions
-parent: Snail.NET
-nav_exclude: true
+parent: "Message / Extensions"
+ancestor: Snail.Abstractions
+nav_order: 4
 ---
 
 > 源码 `src/Snail.Abstractions/Message/Extensions/MessengerExtensions.cs` · 1 个公开类型 / 2 个公开成员 · [返回包目录](../../README.html)

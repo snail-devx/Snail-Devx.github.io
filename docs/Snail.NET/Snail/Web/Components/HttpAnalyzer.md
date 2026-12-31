@@ -1,8 +1,9 @@
 ---
 layout: default
 title: HttpAnalyzer
-parent: Snail.NET
-nav_exclude: true
+parent: "Web / Components"
+ancestor: Snail
+nav_order: 1
 ---
 
 > 源码 `src/Snail/Web/Components/HttpAnalyzer.cs` · 1 个公开类型 / 1 个公开成员 · [返回包目录](../../README.html)

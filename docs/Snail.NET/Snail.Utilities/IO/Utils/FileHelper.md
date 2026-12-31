@@ -1,8 +1,9 @@
 ---
 layout: default
 title: FileHelper
-parent: Snail.NET
-nav_exclude: true
+parent: "IO / Utils"
+ancestor: Snail.Utilities
+nav_order: 2
 ---
 
 > 源码 `src/Snail.Utilities/IO/Utils/FileHelper.cs` · 1 个公开类型 / 1 个公开成员 · [返回包目录](../../README.html)

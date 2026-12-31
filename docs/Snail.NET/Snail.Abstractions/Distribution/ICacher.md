@@ -1,8 +1,9 @@
 ---
 layout: default
 title: ICacher
-parent: Snail.NET
-nav_exclude: true
+parent: Distribution
+ancestor: Snail.Abstractions
+nav_order: 5
 ---
 
 > 源码 `src/Snail.Abstractions/Distribution/ICacher.cs` · 1 个公开类型 / 0 个公开成员 · [返回包目录](../README.html)

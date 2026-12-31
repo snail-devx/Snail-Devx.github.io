@@ -1,8 +1,9 @@
 ---
 layout: default
 title: LockList
-parent: Snail.NET
-nav_exclude: true
+parent: Collections
+ancestor: Snail.Utilities
+nav_order: 3
 ---
 
 > 源码 `src/Snail.Utilities/Collections/LockList.cs` · 1 个公开类型 / 20 个公开成员 · [返回包目录](../README.html)

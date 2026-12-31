@@ -1,8 +1,9 @@
 ---
 layout: default
 title: ResponseAttribute
-parent: Snail.NET
-nav_exclude: true
+parent: Attributes
+ancestor: Snail.WebApp
+nav_order: 7
 ---
 
 > 源码 `src/Snail.WebApp/Attributes/ResponseAttribute.cs` · 1 个公开类型 / 4 个公开成员 · [返回包目录](../README.html)

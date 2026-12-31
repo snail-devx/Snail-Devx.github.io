@@ -1,8 +1,9 @@
 ---
 layout: default
 title: ICronTasker
-parent: Snail.NET
-nav_exclude: true
+parent: "Common / Interfaces"
+ancestor: Snail.Abstractions
+nav_order: 2
 ---
 
 > 源码 `src/Snail.Abstractions/Common/Interfaces/ICronTasker.cs` · 1 个公开类型 / 5 个公开成员 · [返回包目录](../../README.html)

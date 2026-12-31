@@ -1,8 +1,9 @@
 ---
 layout: default
 title: RunResult
-parent: Snail.NET
-nav_exclude: true
+parent: Common
+ancestor: Snail.Utilities
+nav_order: 11
 ---
 
 > 源码 `src/Snail.Utilities/Common/RunResult.cs` · 2 个公开类型 / 19 个公开成员 · [返回包目录](../README.html)

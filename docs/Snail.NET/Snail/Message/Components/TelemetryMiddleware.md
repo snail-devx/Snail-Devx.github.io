@@ -1,8 +1,9 @@
 ---
 layout: default
 title: TelemetryMiddleware
-parent: Snail.NET
-nav_exclude: true
+parent: "Message / Components"
+ancestor: Snail
+nav_order: 4
 ---
 
 > 源码 `src/Snail/Message/Components/TelemetryMiddleware.cs` · 1 个公开类型 / 6 个公开成员 · [返回包目录](../../README.html)

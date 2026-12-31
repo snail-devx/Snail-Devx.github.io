@@ -1,8 +1,9 @@
 ---
 layout: default
 title: IDbProviderProxy
-parent: Snail.NET
-nav_exclude: true
+parent: "Database / Interfaces"
+ancestor: Snail.Abstractions
+nav_order: 5
 ---
 
 > 源码 `src/Snail.Abstractions/Database/Interfaces/IDbProviderProxy.cs` · 1 个公开类型 / 9 个公开成员 · [返回包目录](../../README.html)

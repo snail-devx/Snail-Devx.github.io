@@ -1,8 +1,9 @@
 ---
 layout: default
 title: IHttpMiddleware
-parent: Snail.NET
-nav_exclude: true
+parent: "Web / Interfaces"
+ancestor: Snail.Abstractions
+nav_order: 1
 ---
 
 > 源码 `src/Snail.Abstractions/Web/Interfaces/IHttpMiddleware.cs` · 1 个公开类型 / 0 个公开成员 · [返回包目录](../../README.html)

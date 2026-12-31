@@ -1,8 +1,9 @@
 ---
 layout: default
 title: AsyncLocalExtensions
-parent: Snail.NET
-nav_exclude: true
+parent: "Threading / Extensions"
+ancestor: Snail.Utilities
+nav_order: 1
 ---
 
 > 源码 `src/Snail.Utilities/Threading/Extensions/AsyncLocalExtensions.cs` · 1 个公开类型 / 1 个公开成员 · [返回包目录](../../README.html)

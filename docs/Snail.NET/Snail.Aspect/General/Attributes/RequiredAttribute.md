@@ -1,8 +1,9 @@
 ---
 layout: default
 title: RequiredAttribute
-parent: Snail.NET
-nav_exclude: true
+parent: "General / Attributes"
+ancestor: Snail.Aspect
+nav_order: 2
 ---
 
 > 源码 `src/Snail.Aspect/General/Attributes/RequiredAttribute.cs` · 1 个公开类型 / 1 个公开成员 · [返回包目录](../../README.html)

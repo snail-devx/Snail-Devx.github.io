@@ -1,8 +1,9 @@
 ---
 layout: default
 title: MessageManager
-parent: Snail.NET
-nav_exclude: true
+parent: Message
+ancestor: Snail
+nav_order: 3
 ---
 
 > 源码 `src/Snail/Message/MessageManager.cs` · 1 个公开类型 / 5 个公开成员 · [返回包目录](../README.html)

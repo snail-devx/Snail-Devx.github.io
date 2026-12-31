@@ -1,8 +1,9 @@
 ---
 layout: default
 title: AppScanAttribute
-parent: Snail.NET
-nav_exclude: true
+parent: "Common / Attributes"
+ancestor: Snail.Abstractions
+nav_order: 1
 ---
 
 > 源码 `src/Snail.Abstractions/Common/Attributes/AppScanAttribute.cs` · 1 个公开类型 / 1 个公开成员 · [返回包目录](../../README.html)

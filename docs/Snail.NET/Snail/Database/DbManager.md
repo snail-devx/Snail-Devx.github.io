@@ -1,8 +1,9 @@
 ---
 layout: default
 title: DbManager
-parent: Snail.NET
-nav_exclude: true
+parent: Database
+ancestor: Snail
+nav_order: 3
 ---
 
 > 源码 `src/Snail/Database/DbManager.cs` · 1 个公开类型 / 4 个公开成员 · [返回包目录](../README.html)

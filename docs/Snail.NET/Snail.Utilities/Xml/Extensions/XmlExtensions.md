@@ -1,8 +1,9 @@
 ---
 layout: default
 title: XmlExtensions
-parent: Snail.NET
-nav_exclude: true
+parent: "Xml / Extensions"
+ancestor: Snail.Utilities
+nav_order: 1
 ---
 
 > 源码 `src/Snail.Utilities/Xml/Extensions/XmlExtensions.cs` · 1 个公开类型 / 8 个公开成员 · [返回包目录](../../README.html)

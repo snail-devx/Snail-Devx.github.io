@@ -1,8 +1,9 @@
 ---
 layout: default
 title: MethodRunContext
-parent: Snail.NET
-nav_exclude: true
+parent: "General / Components"
+ancestor: Snail.Aspect
+nav_order: 1
 ---
 
 > 源码 `src/Snail.Aspect/General/Components/MethodRunContext.cs` · 1 个公开类型 / 4 个公开成员 · [返回包目录](../../README.html)

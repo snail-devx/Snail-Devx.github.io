@@ -1,8 +1,9 @@
 ---
 layout: default
 title: ConstString
-parent: Snail.NET
-nav_exclude: true
+parent: Snail.Abstractions
+ancestor: Snail.Abstractions
+nav_order: 12
 ---
 
 > 源码 `src/Snail.Abstractions/ConstString.cs` · 1 个公开类型 / 22 个公开成员 · [返回包目录](README.html)

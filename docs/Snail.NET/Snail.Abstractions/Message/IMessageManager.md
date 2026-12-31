@@ -1,8 +1,9 @@
 ---
 layout: default
 title: IMessageManager
-parent: Snail.NET
-nav_exclude: true
+parent: Message
+ancestor: Snail.Abstractions
+nav_order: 7
 ---
 
 > 源码 `src/Snail.Abstractions/Message/IMessageManager.cs` · 1 个公开类型 / 0 个公开成员 · [返回包目录](../README.html)

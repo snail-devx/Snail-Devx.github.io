@@ -1,8 +1,9 @@
 ---
 layout: default
 title: IHttpManager
-parent: Snail.NET
-nav_exclude: true
+parent: Web
+ancestor: Snail.Abstractions
+nav_order: 6
 ---
 
 > 源码 `src/Snail.Abstractions/Web/IHttpManager.cs` · 1 个公开类型 / 0 个公开成员 · [返回包目录](../README.html)

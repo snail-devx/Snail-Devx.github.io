@@ -1,8 +1,9 @@
 ---
 layout: default
 title: ReceiverProxy
-parent: Snail.NET
-nav_exclude: true
+parent: Components
+ancestor: Snail.RabbitMQ
+nav_order: 4
 ---
 
 > 源码 `src/Snail.RabbitMQ/Components/ReceiverProxy.cs` · 1 个公开类型 / 2 个公开成员 · [返回包目录](../README.html)

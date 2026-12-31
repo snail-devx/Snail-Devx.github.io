@@ -1,8 +1,9 @@
 ---
 layout: default
 title: StringExtensions
-parent: Snail.NET
-nav_exclude: true
+parent: "Common / Extensions"
+ancestor: Snail.Utilities
+nav_order: 11
 ---
 
 > 源码 `src/Snail.Utilities/Common/Extensions/StringExtensions.cs` · 1 个公开类型 / 22 个公开成员 · [返回包目录](../../README.html)

@@ -1,8 +1,9 @@
 ---
 layout: default
 title: HttpAspectHelper
-parent: Snail.NET
-nav_exclude: true
+parent: "Web / Utils"
+ancestor: Snail.Aspect
+nav_order: 1
 ---
 
 > 源码 `src/Snail.Aspect/Web/Utils/HttpAspectHelper.cs` · 1 个公开类型 / 1 个公开成员 · [返回包目录](../../README.html)

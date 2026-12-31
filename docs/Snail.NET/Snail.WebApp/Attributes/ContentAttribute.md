@@ -1,8 +1,9 @@
 ---
 layout: default
 title: ContentAttribute
-parent: Snail.NET
-nav_exclude: true
+parent: Attributes
+ancestor: Snail.WebApp
+nav_order: 3
 ---
 
 > 源码 `src/Snail.WebApp/Attributes/ContentAttribute.cs` · 1 个公开类型 / 2 个公开成员 · [返回包目录](../README.html)

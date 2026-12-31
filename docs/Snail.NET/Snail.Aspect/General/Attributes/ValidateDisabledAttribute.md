@@ -1,8 +1,9 @@
 ---
 layout: default
 title: ValidateDisabledAttribute
-parent: Snail.NET
-nav_exclude: true
+parent: "General / Attributes"
+ancestor: Snail.Aspect
+nav_order: 4
 ---
 
 > 源码 `src/Snail.Aspect/General/Attributes/ValidateDisabledAttribute.cs` · 1 个公开类型 / 0 个公开成员 · [返回包目录](../../README.html)

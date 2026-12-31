@@ -1,8 +1,9 @@
 ---
 layout: default
 title: ServerManager
-parent: Snail.NET
-nav_exclude: true
+parent: Web
+ancestor: Snail
+nav_order: 5
 ---
 
 > 源码 `src/Snail/Web/ServerManager.cs` · 1 个公开类型 / 3 个公开成员 · [返回包目录](../README.html)

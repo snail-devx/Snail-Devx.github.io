@@ -1,8 +1,9 @@
 ---
 layout: default
 title: ActionLogDescriptor
-parent: Snail.NET
-nav_exclude: true
+parent: DataModels
+ancestor: Snail.WebApp
+nav_order: 2
 ---
 
 > 源码 `src/Snail.WebApp/DataModels/ActionLogDescriptor.cs` · 2 个公开类型 / 4 个公开成员 · [返回包目录](../README.html)

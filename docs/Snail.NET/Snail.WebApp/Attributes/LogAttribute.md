@@ -1,8 +1,9 @@
 ---
 layout: default
 title: LogAttribute
-parent: Snail.NET
-nav_exclude: true
+parent: Attributes
+ancestor: Snail.WebApp
+nav_order: 5
 ---
 
 > 源码 `src/Snail.WebApp/Attributes/LogAttribute.cs` · 1 个公开类型 / 3 个公开成员 · [返回包目录](../README.html)

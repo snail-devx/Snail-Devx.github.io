@@ -1,8 +1,9 @@
 ---
 layout: default
 title: RedisCacheProvider
-parent: Snail.NET
-nav_exclude: true
+parent: Snail.Redis
+ancestor: Snail.Redis
+nav_order: 1
 ---
 
 > 源码 `src/Snail.Redis/RedisCacheProvider.cs` · 1 个公开类型 / 26 个公开成员 · [返回包目录](README.html)

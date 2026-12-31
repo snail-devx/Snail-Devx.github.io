@@ -1,8 +1,9 @@
 ---
 layout: default
 title: ReceiveOptions
-parent: Snail.NET
-nav_exclude: true
+parent: "Message / DataModels"
+ancestor: Snail.Abstractions
+nav_order: 2
 ---
 
 > 源码 `src/Snail.Abstractions/Message/DataModels/ReceiveOptions.cs` · 1 个公开类型 / 6 个公开成员 · [返回包目录](../../README.html)

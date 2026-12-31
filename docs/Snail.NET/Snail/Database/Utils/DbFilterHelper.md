@@ -1,8 +1,9 @@
 ---
 layout: default
 title: DbFilterHelper
-parent: Snail.NET
-nav_exclude: true
+parent: "Database / Utils"
+ancestor: Snail
+nav_order: 1
 ---
 
 > 源码 `src/Snail/Database/Utils/DbFilterHelper.cs` · 1 个公开类型 / 4 个公开成员 · [返回包目录](../../README.html)

@@ -1,8 +1,9 @@
 ---
 layout: default
 title: DIDescriptor
-parent: Snail.NET
-nav_exclude: true
+parent: "Dependency / DataModels"
+ancestor: Snail.Abstractions
+nav_order: 1
 ---
 
 > 源码 `src/Snail.Abstractions/Dependency/DataModels/DIDescriptor.cs` · 3 个公开类型 / 12 个公开成员 · [返回包目录](../../README.html)

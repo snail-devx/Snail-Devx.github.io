@@ -1,6 +1,6 @@
 ---
 layout: default
-title: API 总索引
+title: "API 总索引"
 parent: Snail.NET
 nav_order: 1
 has_toc: false

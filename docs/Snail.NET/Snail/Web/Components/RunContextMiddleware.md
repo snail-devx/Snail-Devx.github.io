@@ -1,8 +1,9 @@
 ---
 layout: default
 title: RunContextMiddleware
-parent: Snail.NET
-nav_exclude: true
+parent: "Web / Components"
+ancestor: Snail
+nav_order: 5
 ---
 
 > 源码 `src/Snail/Web/Components/RunContextMiddleware.cs` · 1 个公开类型 / 2 个公开成员 · [返回包目录](../../README.html)

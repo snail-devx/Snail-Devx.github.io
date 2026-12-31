@@ -1,8 +1,9 @@
 ---
 layout: default
 title: DbProviderAttribute
-parent: Snail.NET
-nav_exclude: true
+parent: "Database / Attributes"
+ancestor: Snail.Abstractions
+nav_order: 3
 ---
 
 > 源码 `src/Snail.Abstractions/Database/Attributes/DbProviderAttribute.cs` · 2 个公开类型 / 10 个公开成员 · [返回包目录](../../README.html)

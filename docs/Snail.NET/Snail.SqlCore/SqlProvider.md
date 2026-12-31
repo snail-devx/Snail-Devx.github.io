@@ -1,8 +1,9 @@
 ---
 layout: default
 title: SqlProvider
-parent: Snail.NET
-nav_exclude: true
+parent: Snail.SqlCore
+ancestor: Snail.SqlCore
+nav_order: 4
 ---
 
 > 源码 `src/Snail.SqlCore/SqlProvider.cs` · 1 个公开类型 / 28 个公开成员 · [返回包目录](README.html)

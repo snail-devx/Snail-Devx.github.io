@@ -1,8 +1,9 @@
 ---
 layout: default
 title: IBootstrapper
-parent: Snail.NET
-nav_exclude: true
+parent: "Common / Interfaces"
+ancestor: Snail.Abstractions
+nav_order: 1
 ---
 
 > 源码 `src/Snail.Abstractions/Common/Interfaces/IBootstrapper.cs` · 1 个公开类型 / 0 个公开成员 · [返回包目录](../../README.html)

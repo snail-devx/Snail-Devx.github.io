@@ -1,8 +1,9 @@
 ---
 layout: default
 title: DIManager
-parent: Snail.NET
-nav_exclude: true
+parent: Dependency
+ancestor: Snail
+nav_order: 3
 ---
 
 > 源码 `src/Snail/Dependency/DIManager.cs` · 1 个公开类型 / 10 个公开成员 · [返回包目录](../README.html)

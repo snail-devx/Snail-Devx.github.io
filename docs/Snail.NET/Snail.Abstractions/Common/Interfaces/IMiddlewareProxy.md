@@ -1,8 +1,9 @@
 ---
 layout: default
 title: IMiddlewareProxy
-parent: Snail.NET
-nav_exclude: true
+parent: "Common / Interfaces"
+ancestor: Snail.Abstractions
+nav_order: 4
 ---
 
 > 源码 `src/Snail.Abstractions/Common/Interfaces/IMiddlewareProxy.cs` · 1 个公开类型 / 0 个公开成员 · [返回包目录](../../README.html)

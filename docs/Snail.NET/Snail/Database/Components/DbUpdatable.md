@@ -1,8 +1,9 @@
 ---
 layout: default
 title: DbUpdatable
-parent: Snail.NET
-nav_exclude: true
+parent: "Database / Components"
+ancestor: Snail
+nav_order: 9
 ---
 
 > 源码 `src/Snail/Database/Components/DbUpdatable.cs` · 1 个公开类型 / 8 个公开成员 · [返回包目录](../../README.html)

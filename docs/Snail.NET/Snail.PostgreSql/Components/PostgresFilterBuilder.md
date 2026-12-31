@@ -1,8 +1,9 @@
 ---
 layout: default
 title: PostgresFilterBuilder
-parent: Snail.NET
-nav_exclude: true
+parent: Components
+ancestor: Snail.PostgreSql
+nav_order: 1
 ---
 
 > 源码 `src/Snail.PostgreSql/Components/PostgresFilterBuilder.cs` · 1 个公开类型 / 2 个公开成员 · [返回包目录](../README.html)

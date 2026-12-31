@@ -1,8 +1,9 @@
 ---
 layout: default
 title: DateTimeExtensions
-parent: Snail.NET
-nav_exclude: true
+parent: "Common / Extensions"
+ancestor: Snail.Utilities
+nav_order: 3
 ---
 
 > 源码 `src/Snail.Utilities/Common/Extensions/DateTimeExtensions.cs` · 1 个公开类型 / 12 个公开成员 · [返回包目录](../../README.html)

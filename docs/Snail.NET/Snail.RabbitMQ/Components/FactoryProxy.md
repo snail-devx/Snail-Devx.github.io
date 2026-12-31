@@ -1,8 +1,9 @@
 ---
 layout: default
 title: FactoryProxy
-parent: Snail.NET
-nav_exclude: true
+parent: Components
+ancestor: Snail.RabbitMQ
+nav_order: 3
 ---
 
 > 源码 `src/Snail.RabbitMQ/Components/FactoryProxy.cs` · 1 个公开类型 / 3 个公开成员 · [返回包目录](../README.html)

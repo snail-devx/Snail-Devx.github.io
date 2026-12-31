@@ -1,8 +1,9 @@
 ---
 layout: default
 title: UriExtensions
-parent: Snail.NET
-nav_exclude: true
+parent: "Web / Extensions"
+ancestor: Snail.Utilities
+nav_order: 2
 ---
 
 > 源码 `src/Snail.Utilities/Web/Extensions/UriExtensions.cs` · 1 个公开类型 / 2 个公开成员 · [返回包目录](../../README.html)

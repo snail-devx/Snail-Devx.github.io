@@ -1,8 +1,9 @@
 ---
 layout: default
 title: MongoHelper
-parent: Snail.NET
-nav_exclude: true
+parent: Utils
+ancestor: Snail.Mongo
+nav_order: 1
 ---
 
 > 源码 `src/Snail.Mongo/Utils/MongoHelper.cs` · 1 个公开类型 / 24 个公开成员 · [返回包目录](../README.html)

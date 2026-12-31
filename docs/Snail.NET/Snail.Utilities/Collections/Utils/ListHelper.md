@@ -1,8 +1,9 @@
 ---
 layout: default
 title: ListHelper
-parent: Snail.NET
-nav_exclude: true
+parent: "Collections / Utils"
+ancestor: Snail.Utilities
+nav_order: 3
 ---
 
 > 源码 `src/Snail.Utilities/Collections/Utils/ListHelper.cs` · 1 个公开类型 / 5 个公开成员 · [返回包目录](../../README.html)

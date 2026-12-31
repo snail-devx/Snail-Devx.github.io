@@ -1,8 +1,9 @@
 ---
 layout: default
 title: SettingFactory
-parent: Snail.NET
-nav_exclude: true
+parent: Setting
+ancestor: Snail
+nav_order: 1
 ---
 
 > 源码 `src/Snail/Setting/SettingFactory.cs` · 1 个公开类型 / 2 个公开成员 · [返回包目录](../README.html)

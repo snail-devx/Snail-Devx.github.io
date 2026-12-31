@@ -1,8 +1,9 @@
 ---
 layout: default
 title: LogLevel
-parent: Snail.NET
-nav_exclude: true
+parent: "Logging / Enumerations"
+ancestor: Snail.Abstractions
+nav_order: 1
 ---
 
 > 源码 `src/Snail.Abstractions/Logging/Enumerations/LogLevel.cs` · 1 个公开类型 / 6 个公开成员 · [返回包目录](../../README.html)

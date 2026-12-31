@@ -1,8 +1,9 @@
 ---
 layout: default
 title: ResponseLogDescriptor
-parent: Snail.NET
-nav_exclude: true
+parent: "Web / DataModels"
+ancestor: Snail
+nav_order: 1
 ---
 
 > 源码 `src/Snail/Web/DataModels/ResponseLogDescriptor.cs` · 1 个公开类型 / 3 个公开成员 · [返回包目录](../../README.html)

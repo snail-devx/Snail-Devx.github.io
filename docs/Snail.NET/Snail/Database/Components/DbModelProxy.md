@@ -1,8 +1,9 @@
 ---
 layout: default
 title: DbModelProxy
-parent: Snail.NET
-nav_exclude: true
+parent: "Database / Components"
+ancestor: Snail
+nav_order: 5
 ---
 
 > 源码 `src/Snail/Database/Components/DbModelProxy.cs` · 1 个公开类型 / 16 个公开成员 · [返回包目录](../../README.html)

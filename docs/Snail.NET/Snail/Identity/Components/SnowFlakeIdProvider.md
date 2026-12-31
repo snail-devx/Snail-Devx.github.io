@@ -1,8 +1,9 @@
 ---
 layout: default
 title: SnowFlakeIdProvider
-parent: Snail.NET
-nav_exclude: true
+parent: "Identity / Components"
+ancestor: Snail
+nav_order: 2
 ---
 
 > 源码 `src/Snail/Identity/Components/SnowFlakeIdProvider.cs` · 1 个公开类型 / 2 个公开成员 · [返回包目录](../../README.html)

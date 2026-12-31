@@ -19,7 +19,7 @@ has_children: true
 本目录由 GitHub Action 从 [Snail.NET/docs](https://github.com/snail-devx/Snail.NET/tree/main/docs) 自动同步，按 NuGet 包镜像源码目录，包含 13 个包、343 个类型文档。
 
 - [API 总索引](/docs/Snail.NET/README.html)：各包定位、类型数与核心入口类速查
-- 左侧导航只列出 13 个包 README，点击包页面内的「源码目录结构」可进入具体类型文档；所有类型也可用顶部全站搜索直接检索
+- 左侧导航完整镜像源码目录树（包 → 子目录 → 类型文档），可逐级展开定位；也可用顶部全站搜索直接检索类名/方法名
 
 ## 手动补充页面
 

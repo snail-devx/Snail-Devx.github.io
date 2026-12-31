@@ -1,8 +1,9 @@
 ---
 layout: default
 title: IMessageProvider
-parent: Snail.NET
-nav_exclude: true
+parent: "Message / Interfaces"
+ancestor: Snail.Abstractions
+nav_order: 3
 ---
 
 > 源码 `src/Snail.Abstractions/Message/Interfaces/IMessageProvider.cs` · 1 个公开类型 / 0 个公开成员 · [返回包目录](../../README.html)

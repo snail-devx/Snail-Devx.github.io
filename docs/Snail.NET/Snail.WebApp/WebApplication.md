@@ -1,8 +1,9 @@
 ---
 layout: default
 title: WebApplication
-parent: Snail.NET
-nav_exclude: true
+parent: Snail.WebApp
+ancestor: Snail.WebApp
+nav_order: 7
 ---
 
 > 源码 `src/Snail.WebApp/WebApplication.cs` · 1 个公开类型 / 5 个公开成员 · [返回包目录](README.html)

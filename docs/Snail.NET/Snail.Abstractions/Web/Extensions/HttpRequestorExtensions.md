@@ -1,8 +1,9 @@
 ---
 layout: default
 title: HttpRequestorExtensions
-parent: Snail.NET
-nav_exclude: true
+parent: "Web / Extensions"
+ancestor: Snail.Abstractions
+nav_order: 4
 ---
 
 > 源码 `src/Snail.Abstractions/Web/Extensions/HttpRequestorExtensions.cs` · 1 个公开类型 / 4 个公开成员 · [返回包目录](../../README.html)

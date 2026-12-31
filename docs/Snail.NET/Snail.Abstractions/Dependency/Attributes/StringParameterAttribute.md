@@ -1,8 +1,9 @@
 ---
 layout: default
 title: StringParameterAttribute
-parent: Snail.NET
-nav_exclude: true
+parent: "Dependency / Attributes"
+ancestor: Snail.Abstractions
+nav_order: 5
 ---
 
 > 源码 `src/Snail.Abstractions/Dependency/Attributes/StringParameterAttribute.cs` · 1 个公开类型 / 3 个公开成员 · [返回包目录](../../README.html)

@@ -1,8 +1,9 @@
 ---
 layout: default
 title: DbTableAttribute
-parent: Snail.NET
-nav_exclude: true
+parent: "Database / Attributes"
+ancestor: Snail.Abstractions
+nav_order: 4
 ---
 
 > 源码 `src/Snail.Abstractions/Database/Attributes/DbTableAttribute.cs` · 1 个公开类型 / 2 个公开成员 · [返回包目录](../../README.html)

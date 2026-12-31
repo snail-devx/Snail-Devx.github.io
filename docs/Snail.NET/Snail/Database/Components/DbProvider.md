@@ -1,8 +1,9 @@
 ---
 layout: default
 title: DbProvider
-parent: Snail.NET
-nav_exclude: true
+parent: "Database / Components"
+ancestor: Snail
+nav_order: 6
 ---
 
 > 源码 `src/Snail/Database/Components/DbProvider.cs` · 1 个公开类型 / 3 个公开成员 · [返回包目录](../../README.html)

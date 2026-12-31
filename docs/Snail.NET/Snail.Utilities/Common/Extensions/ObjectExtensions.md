@@ -1,8 +1,9 @@
 ---
 layout: default
 title: ObjectExtensions
-parent: Snail.NET
-nav_exclude: true
+parent: "Common / Extensions"
+ancestor: Snail.Utilities
+nav_order: 8
 ---
 
 > 源码 `src/Snail.Utilities/Common/Extensions/ObjectExtensions.cs` · 1 个公开类型 / 8 个公开成员 · [返回包目录](../../README.html)

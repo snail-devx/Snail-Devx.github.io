@@ -1,8 +1,9 @@
 ---
 layout: default
 title: ExpireAttribute
-parent: Snail.NET
-nav_exclude: true
+parent: "Distribution / Attributes"
+ancestor: Snail.Aspect
+nav_order: 4
 ---
 
 > 源码 `src/Snail.Aspect/Distribution/Attributes/ExpireAttribute.cs` · 1 个公开类型 / 1 个公开成员 · [返回包目录](../../README.html)

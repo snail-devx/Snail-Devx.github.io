@@ -1,8 +1,9 @@
 ---
 layout: default
 title: SqlFilterBuilder
-parent: Snail.NET
-nav_exclude: true
+parent: Components
+ancestor: Snail.SqlCore
+nav_order: 3
 ---
 
 > 源码 `src/Snail.SqlCore/Components/SqlFilterBuilder.cs` · 1 个公开类型 / 13 个公开成员 · [返回包目录](../README.html)

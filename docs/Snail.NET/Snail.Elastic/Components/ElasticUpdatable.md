@@ -1,8 +1,9 @@
 ---
 layout: default
 title: ElasticUpdatable
-parent: Snail.NET
-nav_exclude: true
+parent: Components
+ancestor: Snail.Elastic
+nav_order: 4
 ---
 
 > 源码 `src/Snail.Elastic/Components/ElasticUpdatable.cs` · 1 个公开类型 / 4 个公开成员 · [返回包目录](../README.html)

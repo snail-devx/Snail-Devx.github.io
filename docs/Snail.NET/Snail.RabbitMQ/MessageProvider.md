@@ -1,8 +1,9 @@
 ---
 layout: default
 title: MessageProvider
-parent: Snail.NET
-nav_exclude: true
+parent: Snail.RabbitMQ
+ancestor: Snail.RabbitMQ
+nav_order: 3
 ---
 
 > 源码 `src/Snail.RabbitMQ/MessageProvider.cs` · 1 个公开类型 / 14 个公开成员 · [返回包目录](README.html)

@@ -1,8 +1,9 @@
 ---
 layout: default
 title: MongoFilterBuilder
-parent: Snail.NET
-nav_exclude: true
+parent: Components
+ancestor: Snail.Mongo
+nav_order: 2
 ---
 
 > 源码 `src/Snail.Mongo/Components/MongoFilterBuilder.cs` · 1 个公开类型 / 11 个公开成员 · [返回包目录](../README.html)

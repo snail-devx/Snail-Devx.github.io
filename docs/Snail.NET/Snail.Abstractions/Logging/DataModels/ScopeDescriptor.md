@@ -1,8 +1,9 @@
 ---
 layout: default
 title: ScopeDescriptor
-parent: Snail.NET
-nav_exclude: true
+parent: "Logging / DataModels"
+ancestor: Snail.Abstractions
+nav_order: 2
 ---
 
 > 源码 `src/Snail.Abstractions/Logging/DataModels/ScopeDescriptor.cs` · 1 个公开类型 / 2 个公开成员 · [返回包目录](../../README.html)

@@ -1,8 +1,9 @@
 ---
 layout: default
 title: IIdentifiableExtensions
-parent: Snail.NET
-nav_exclude: true
+parent: "Common / Extensions"
+ancestor: Snail.Utilities
+nav_order: 6
 ---
 
 > 源码 `src/Snail.Utilities/Common/Extensions/IIdentifiableExtensions.cs` · 1 个公开类型 / 3 个公开成员 · [返回包目录](../../README.html)

@@ -1,8 +1,9 @@
 ---
 layout: default
 title: LogDescriptor
-parent: Snail.NET
-nav_exclude: true
+parent: "Logging / DataModels"
+ancestor: Snail.Abstractions
+nav_order: 1
 ---
 
 > 源码 `src/Snail.Abstractions/Logging/DataModels/LogDescriptor.cs` · 2 个公开类型 / 12 个公开成员 · [返回包目录](../../README.html)

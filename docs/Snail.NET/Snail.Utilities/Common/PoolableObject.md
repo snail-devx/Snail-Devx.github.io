@@ -1,8 +1,9 @@
 ---
 layout: default
 title: PoolableObject
-parent: Snail.NET
-nav_exclude: true
+parent: Common
+ancestor: Snail.Utilities
+nav_order: 9
 ---
 
 > 源码 `src/Snail.Utilities/Common/PoolableObject.cs` · 2 个公开类型 / 5 个公开成员 · [返回包目录](../README.html)

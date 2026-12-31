@@ -1,8 +1,9 @@
 ---
 layout: default
 title: ExceptionHelper
-parent: Snail.NET
-nav_exclude: true
+parent: "Common / Utils"
+ancestor: Snail.Utilities
+nav_order: 4
 ---
 
 > 源码 `src/Snail.Utilities/Common/Utils/ExceptionHelper.cs` · 1 个公开类型 / 8 个公开成员 · [返回包目录](../../README.html)

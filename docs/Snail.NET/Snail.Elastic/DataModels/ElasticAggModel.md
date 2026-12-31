@@ -1,8 +1,9 @@
 ---
 layout: default
 title: ElasticAggModel
-parent: Snail.NET
-nav_exclude: true
+parent: DataModels
+ancestor: Snail.Elastic
+nav_order: 1
 ---
 
 > 源码 `src/Snail.Elastic/DataModels/ElasticAggModel.cs` · 14 个公开类型 / 41 个公开成员 · [返回包目录](../README.html)

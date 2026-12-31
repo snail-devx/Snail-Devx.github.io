@@ -1,8 +1,9 @@
 ---
 layout: default
 title: InjectAttribute
-parent: Snail.NET
-nav_exclude: true
+parent: "Dependency / Attributes"
+ancestor: Snail.Abstractions
+nav_order: 3
 ---
 
 > 源码 `src/Snail.Abstractions/Dependency/Attributes/InjectAttribute.cs` · 1 个公开类型 / 3 个公开成员 · [返回包目录](../../README.html)

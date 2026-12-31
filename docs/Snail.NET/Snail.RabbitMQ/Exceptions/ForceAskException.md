@@ -1,8 +1,9 @@
 ---
 layout: default
 title: ForceAskException
-parent: Snail.NET
-nav_exclude: true
+parent: Exceptions
+ancestor: Snail.RabbitMQ
+nav_order: 1
 ---
 
 > 源码 `src/Snail.RabbitMQ/Exceptions/ForceAskException.cs` · 1 个公开类型 / 1 个公开成员 · [返回包目录](../README.html)

@@ -1,8 +1,9 @@
 ---
 layout: default
 title: DIManagerExtensions
-parent: Snail.NET
-nav_exclude: true
+parent: "Dependency / Extensions"
+ancestor: Snail.Abstractions
+nav_order: 3
 ---
 
 > 源码 `src/Snail.Abstractions/Dependency/Extensions/DIManagerExtensions.cs` · 1 个公开类型 / 23 个公开成员 · [返回包目录](../../README.html)

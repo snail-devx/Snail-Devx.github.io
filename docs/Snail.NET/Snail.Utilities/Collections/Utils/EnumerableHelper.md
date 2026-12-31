@@ -1,8 +1,9 @@
 ---
 layout: default
 title: EnumerableHelper
-parent: Snail.NET
-nav_exclude: true
+parent: "Collections / Utils"
+ancestor: Snail.Utilities
+nav_order: 2
 ---
 
 > 源码 `src/Snail.Utilities/Collections/Utils/EnumerableHelper.cs` · 1 个公开类型 / 4 个公开成员 · [返回包目录](../../README.html)

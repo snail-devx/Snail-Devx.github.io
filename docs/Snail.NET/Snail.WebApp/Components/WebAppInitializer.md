@@ -1,8 +1,9 @@
 ---
 layout: default
 title: WebAppInitializer
-parent: Snail.NET
-nav_exclude: true
+parent: Components
+ancestor: Snail.WebApp
+nav_order: 7
 ---
 
 > 源码 `src/Snail.WebApp/Components/WebAppInitializer.cs` · 1 个公开类型 / 1 个公开成员 · [返回包目录](../README.html)

@@ -1,8 +1,9 @@
 ---
 layout: default
 title: ObjectHelper
-parent: Snail.NET
-nav_exclude: true
+parent: "Common / Utils"
+ancestor: Snail.Utilities
+nav_order: 5
 ---
 
 > 源码 `src/Snail.Utilities/Common/Utils/ObjectHelper.cs` · 1 个公开类型 / 2 个公开成员 · [返回包目录](../../README.html)

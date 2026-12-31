@@ -1,8 +1,9 @@
 ---
 layout: default
 title: LockAspectAttribute
-parent: Snail.NET
-nav_exclude: true
+parent: "Distribution / Attributes"
+ancestor: Snail.Aspect
+nav_order: 5
 ---
 
 > 源码 `src/Snail.Aspect/Distribution/Attributes/LockAspectAttribute.cs` · 1 个公开类型 / 4 个公开成员 · [返回包目录](../../README.html)

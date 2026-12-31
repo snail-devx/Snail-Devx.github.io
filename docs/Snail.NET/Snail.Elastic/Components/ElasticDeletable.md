@@ -1,8 +1,9 @@
 ---
 layout: default
 title: ElasticDeletable
-parent: Snail.NET
-nav_exclude: true
+parent: Components
+ancestor: Snail.Elastic
+nav_order: 1
 ---
 
 > 源码 `src/Snail.Elastic/Components/ElasticDeletable.cs` · 1 个公开类型 / 4 个公开成员 · [返回包目录](../README.html)

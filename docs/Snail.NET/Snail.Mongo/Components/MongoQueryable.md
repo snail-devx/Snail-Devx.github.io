@@ -1,8 +1,9 @@
 ---
 layout: default
 title: MongoQueryable
-parent: Snail.NET
-nav_exclude: true
+parent: Components
+ancestor: Snail.Mongo
+nav_order: 3
 ---
 
 > 源码 `src/Snail.Mongo/Components/MongoQueryable.cs` · 1 个公开类型 / 9 个公开成员 · [返回包目录](../README.html)

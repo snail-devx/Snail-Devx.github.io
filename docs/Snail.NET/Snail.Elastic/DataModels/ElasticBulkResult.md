@@ -1,8 +1,9 @@
 ---
 layout: default
 title: ElasticBulkResult
-parent: Snail.NET
-nav_exclude: true
+parent: DataModels
+ancestor: Snail.Elastic
+nav_order: 3
 ---
 
 > 源码 `src/Snail.Elastic/DataModels/ElasticBulkResult.cs` · 4 个公开类型 / 18 个公开成员 · [返回包目录](../README.html)

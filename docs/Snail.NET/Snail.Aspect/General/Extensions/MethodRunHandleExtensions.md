@@ -1,8 +1,9 @@
 ---
 layout: default
 title: MethodRunHandleExtensions
-parent: Snail.NET
-nav_exclude: true
+parent: "General / Extensions"
+ancestor: Snail.Aspect
+nav_order: 1
 ---
 
 > 源码 `src/Snail.Aspect/General/Extensions/MethodRunHandleExtensions.cs` · 1 个公开类型 / 2 个公开成员 · [返回包目录](../../README.html)

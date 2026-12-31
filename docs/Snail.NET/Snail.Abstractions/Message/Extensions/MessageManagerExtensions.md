@@ -1,8 +1,9 @@
 ---
 layout: default
 title: MessageManagerExtensions
-parent: Snail.NET
-nav_exclude: true
+parent: "Message / Extensions"
+ancestor: Snail.Abstractions
+nav_order: 2
 ---
 
 > 源码 `src/Snail.Abstractions/Message/Extensions/MessageManagerExtensions.cs` · 1 个公开类型 / 12 个公开成员 · [返回包目录](../../README.html)

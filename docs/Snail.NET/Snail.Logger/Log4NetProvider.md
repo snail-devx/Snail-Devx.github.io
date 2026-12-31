@@ -1,8 +1,9 @@
 ---
 layout: default
 title: Log4NetProvider
-parent: Snail.NET
-nav_exclude: true
+parent: Snail.Logger
+ancestor: Snail.Logger
+nav_order: 1
 ---
 
 > 源码 `src/Snail.Logger/Log4NetProvider.cs` · 1 个公开类型 / 2 个公开成员 · [返回包目录](README.html)

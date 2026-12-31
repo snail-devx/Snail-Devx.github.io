@@ -1,8 +1,9 @@
 ---
 layout: default
 title: ElasticProvider
-parent: Snail.NET
-nav_exclude: true
+parent: Snail.Elastic
+ancestor: Snail.Elastic
+nav_order: 5
 ---
 
 > 源码 `src/Snail.Elastic/ElasticProvider.cs` · 1 个公开类型 / 10 个公开成员 · [返回包目录](README.html)

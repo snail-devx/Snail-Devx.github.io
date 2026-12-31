@@ -1,8 +1,9 @@
 ---
 layout: default
 title: HttpProxy
-parent: Snail.NET
-nav_exclude: true
+parent: "Web / Components"
+ancestor: Snail
+nav_order: 4
 ---
 
 > 源码 `src/Snail/Web/Components/HttpProxy.cs` · 1 个公开类型 / 3 个公开成员 · [返回包目录](../../README.html)

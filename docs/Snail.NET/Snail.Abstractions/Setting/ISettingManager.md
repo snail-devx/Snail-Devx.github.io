@@ -1,8 +1,9 @@
 ---
 layout: default
 title: ISettingManager
-parent: Snail.NET
-nav_exclude: true
+parent: Setting
+ancestor: Snail.Abstractions
+nav_order: 4
 ---
 
 > 源码 `src/Snail.Abstractions/Setting/ISettingManager.cs` · 1 个公开类型 / 0 个公开成员 · [返回包目录](../README.html)

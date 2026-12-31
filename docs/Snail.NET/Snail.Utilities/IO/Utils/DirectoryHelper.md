@@ -1,8 +1,9 @@
 ---
 layout: default
 title: DirectoryHelper
-parent: Snail.NET
-nav_exclude: true
+parent: "IO / Utils"
+ancestor: Snail.Utilities
+nav_order: 1
 ---
 
 > 源码 `src/Snail.Utilities/IO/Utils/DirectoryHelper.cs` · 1 个公开类型 / 1 个公开成员 · [返回包目录](../../README.html)

@@ -1,8 +1,9 @@
 ---
 layout: default
 title: DbDeletable
-parent: Snail.NET
-nav_exclude: true
+parent: "Database / Components"
+ancestor: Snail
+nav_order: 2
 ---
 
 > 源码 `src/Snail/Database/Components/DbDeletable.cs` · 1 个公开类型 / 5 个公开成员 · [返回包目录](../../README.html)

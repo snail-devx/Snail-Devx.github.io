@@ -1,8 +1,9 @@
 ---
 layout: default
 title: ILocker
-parent: Snail.NET
-nav_exclude: true
+parent: Distribution
+ancestor: Snail.Abstractions
+nav_order: 6
 ---
 
 > 源码 `src/Snail.Abstractions/Distribution/ILocker.cs` · 1 个公开类型 / 0 个公开成员 · [返回包目录](../README.html)

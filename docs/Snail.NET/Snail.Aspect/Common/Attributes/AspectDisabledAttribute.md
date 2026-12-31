@@ -1,8 +1,9 @@
 ---
 layout: default
 title: AspectDisabledAttribute
-parent: Snail.NET
-nav_exclude: true
+parent: "Common / Attributes"
+ancestor: Snail.Aspect
+nav_order: 2
 ---
 
 > 源码 `src/Snail.Aspect/Common/Attributes/AspectDisabledAttribute.cs` · 1 个公开类型 / 0 个公开成员 · [返回包目录](../../README.html)

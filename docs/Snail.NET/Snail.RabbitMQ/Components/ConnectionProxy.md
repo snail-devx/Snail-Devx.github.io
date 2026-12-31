@@ -1,8 +1,9 @@
 ---
 layout: default
 title: ConnectionProxy
-parent: Snail.NET
-nav_exclude: true
+parent: Components
+ancestor: Snail.RabbitMQ
+nav_order: 2
 ---
 
 > 源码 `src/Snail.RabbitMQ/Components/ConnectionProxy.cs` · 1 个公开类型 / 4 个公开成员 · [返回包目录](../README.html)

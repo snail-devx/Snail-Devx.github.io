@@ -1,8 +1,9 @@
 ---
 layout: default
 title: ActionAttributeTask
-parent: Snail.NET
-nav_exclude: true
+parent: DataModels
+ancestor: Snail.WebApp
+nav_order: 1
 ---
 
 > 源码 `src/Snail.WebApp/DataModels/ActionAttributeTask.cs` · 1 个公开类型 / 0 个公开成员 · [返回包目录](../README.html)

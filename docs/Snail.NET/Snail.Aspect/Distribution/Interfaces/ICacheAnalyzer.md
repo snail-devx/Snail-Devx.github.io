@@ -1,8 +1,9 @@
 ---
 layout: default
 title: ICacheAnalyzer
-parent: Snail.NET
-nav_exclude: true
+parent: "Distribution / Interfaces"
+ancestor: Snail.Aspect
+nav_order: 1
 ---
 
 > 源码 `src/Snail.Aspect/Distribution/Interfaces/ICacheAnalyzer.cs` · 1 个公开类型 / 0 个公开成员 · [返回包目录](../../README.html)

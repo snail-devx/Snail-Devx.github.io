@@ -1,8 +1,9 @@
 ---
 layout: default
 title: ElasticFilterBuilder
-parent: Snail.NET
-nav_exclude: true
+parent: Components
+ancestor: Snail.Elastic
+nav_order: 2
 ---
 
 > 源码 `src/Snail.Elastic/Components/ElasticFilterBuilder.cs` · 1 个公开类型 / 11 个公开成员 · [返回包目录](../README.html)

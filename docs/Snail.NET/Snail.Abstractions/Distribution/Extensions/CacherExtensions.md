@@ -1,8 +1,9 @@
 ---
 layout: default
 title: CacherExtensions
-parent: Snail.NET
-nav_exclude: true
+parent: "Distribution / Extensions"
+ancestor: Snail.Abstractions
+nav_order: 1
 ---
 
 > 源码 `src/Snail.Abstractions/Distribution/Extensions/CacherExtensions.cs` · 1 个公开类型 / 13 个公开成员 · [返回包目录](../../README.html)

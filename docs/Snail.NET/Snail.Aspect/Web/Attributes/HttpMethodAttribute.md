@@ -1,8 +1,9 @@
 ---
 layout: default
 title: HttpMethodAttribute
-parent: Snail.NET
-nav_exclude: true
+parent: "Web / Attributes"
+ancestor: Snail.Aspect
+nav_order: 3
 ---
 
 > 源码 `src/Snail.Aspect/Web/Attributes/HttpMethodAttribute.cs` · 1 个公开类型 / 2 个公开成员 · [返回包目录](../../README.html)

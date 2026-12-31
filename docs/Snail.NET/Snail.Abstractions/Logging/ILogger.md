@@ -1,8 +1,9 @@
 ---
 layout: default
 title: ILogger
-parent: Snail.NET
-nav_exclude: true
+parent: Logging
+ancestor: Snail.Abstractions
+nav_order: 6
 ---
 
 > 源码 `src/Snail.Abstractions/Logging/ILogger.cs` · 1 个公开类型 / 0 个公开成员 · [返回包目录](../README.html)
