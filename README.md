@@ -23,7 +23,7 @@ nav_order: 2
 ## 主题与宽度定制
 
 - 配色：`_config.yml` 中 `color_scheme: dark`（可改为 `light`）
-- 宽屏布局：`_sass/custom/setup.scss` 覆盖主题的 `$content-width` / `$nav-width`，当前正文 68rem（1088px）、侧栏 14rem（224px），宽屏铺开减少留白
+- 全宽布局：`_sass/custom/custom.scss` 去掉正文 `max-width`，侧栏固定宽度、正文自动铺满剩余视口宽度；侧栏宽度由 `_sass/custom/setup.scss` 的 `$nav-width` 控制
 
 **不要添加 `.nojekyll` 文件**，否则 Jekyll 不会运行，Markdown 也不会被渲染。
 
