@@ -14,3 +14,13 @@
     margin-left: $nav-width;
   }
 }
+
+// 左侧目录树完整显示：禁止长目录名/类型名换行，超长时允许横向滚动兜底
+.site-nav {
+  overflow-x: auto;
+}
+
+.site-nav .nav-list .nav-list-item .nav-list-link {
+  white-space: nowrap;
+  text-wrap: nowrap;
+}

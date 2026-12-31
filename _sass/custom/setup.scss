@@ -1,4 +1,4 @@
-// 覆盖 just-the-docs 默认布局宽度，让宽屏下铺开、减少两侧留白
-$nav-width: 14rem;      // 默认 16.5rem（224px）
-$nav-width-md: 13.5rem; // 默认 15.5rem（216px）
+// 覆盖 just-the-docs 默认布局宽度：侧栏加宽以完整显示多级目录树，宽屏下正文铺开
+$nav-width: 24rem;      // 默认 16.5rem（264px）；384px 可容纳 5 层缩进 + 28 字符标题单行显示
+$nav-width-md: 24rem;   // 与桌面端保持一致，避免断点切换时侧栏宽度跳动
 $content-width: 68rem;  // 默认 50rem（1088px）
