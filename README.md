@@ -1,6 +1,6 @@
 # snail-devx.github.io
 
-`snail-devx` 的 GitHub Pages 用户级站点，纯 Markdown 编写，使用 [just-the-docs](https://just-the-docs.com/) 远程主题（左侧导航 + 全站搜索 + 明暗切换）：<https://snail-devx.github.io/>
+`snail-devx` 的 GitHub Pages 用户级站点，纯 Markdown 编写，使用 [just-the-docs](https://just-the-docs.com/) 远程主题（左侧导航 + 全站搜索 + 深色配色）：<https://snail-devx.github.io/>
 
 > 当前 GitHub 仓库名为 `Snail-Devx.github.io`，建议改为全小写 `snail-devx.github.io` 以严格符合 Pages 用户级站点命名要求。
 
@@ -18,7 +18,12 @@ nav_order: 2
 这里写正文。
 ```
 
-加上 `nav_order` 就会自动出现在左侧导航中；页面地址即文件名（如 `about.md` → `/about.html`）。站点标题、描述、主题、搜索、顶部链接都在 `_config.yml` 中配置。
+加上 `nav_order` 就会自动出现在左侧导航中；页面地址即文件名（如 `about.md` → `/about.html`）。站点标题、描述、主题、搜索、顶部链接、深色配色都在 `_config.yml` 中配置。
+
+## 主题与宽度定制
+
+- 配色：`_config.yml` 中 `color_scheme: dark`（可改为 `light`）
+- 宽屏布局：`_sass/custom/setup.scss` 覆盖主题的 `$content-width` / `$nav-width`，当前正文 68rem（1088px）、侧栏 14rem（224px），宽屏铺开减少留白
 
 **不要添加 `.nojekyll` 文件**，否则 Jekyll 不会运行，Markdown 也不会被渲染。
 
