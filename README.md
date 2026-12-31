@@ -20,6 +20,8 @@ nav_order: 2
 
 加上 `nav_order` 就会自动出现在左侧导航中；页面地址即文件名（如 `about.md` → `/about.html`）。站点标题、描述、主题、搜索、顶部链接、深色配色都在 `_config.yml` 中配置。
 
+**目录与文件命名统一用全小写**（如 `docs/snail.net/`、`docs/snail.js/`）：GitHub Pages 的 URL 区分大小写，而 Windows 本地不区分，混用大写容易造成「本地正常、线上 404」。导航标题仍可使用 `Snail.NET` / `Snail.js` 等规范写法。
+
 ## 主题与宽度定制
 
 - 配色：`_config.yml` 中 `color_scheme: dark`（可改为 `light`）
