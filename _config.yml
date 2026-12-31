@@ -1,0 +1,6 @@
+title: snail-devx
+description: 个人主页 · GitHub Pages 用户级站点
+theme: jekyll-theme-minimal
+
+# 说明：GitHub Pages 默认使用 Jekyll 将 .md 渲染为网页。
+# 不要添加 .nojekyll 文件，否则 Markdown 不会被转换。

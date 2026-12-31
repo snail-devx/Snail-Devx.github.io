@@ -4,6 +4,11 @@ Thumbs.db
 .idea/
 .vscode/
 
-# Local build / dependencies
+# Jekyll build output
 _site/
+.jekyll-cache/
+.sass-cache/
+.bundle/
+
+# Local build / dependencies
 node_modules/
