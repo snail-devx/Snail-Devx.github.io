@@ -11,7 +11,6 @@ has_children: true
 
 - [Snail.NET](https://github.com/snail-devx/Snail.NET)
 - [Snail.js](https://github.com/snail-devx/Snail.js)
-- [Snail.sh](https://github.com/snail-devx/Snail.sh)
 
 ## 新增文档
 
