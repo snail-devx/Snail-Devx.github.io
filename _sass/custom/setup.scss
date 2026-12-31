@@ -6,3 +6,7 @@ $content-width: 68rem;  // 决定 md 断点（68rem = 1088px）
 // 左侧目录树自适应范围
 $nav-min-width: 18rem;  // 最小宽度 288px，已能单行容纳当前最深目录项
 $nav-max-width: 40rem;  // 最大宽度 640px，防止极长标题过度挤占正文
+
+// 右侧固定「本页大纲」
+$page-toc-width: 15rem;       // 大纲宽度 240px
+$page-toc-breakpoint: 80rem;  // 达到 1280px 才固定到右侧，窄屏回退到正文顶部

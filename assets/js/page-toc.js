@@ -59,6 +59,7 @@
   details.appendChild(list);
   nav.appendChild(details);
   main.insertBefore(nav, main.firstChild);
+  document.body.classList.add("has-page-toc");
 
   // 滚动时高亮当前所在章节
   var ticking = false;

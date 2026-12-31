@@ -89,3 +89,26 @@
     }
   }
 }
+
+// 宽屏固定到视口右侧，正文为大纲留出空间；窄屏回退为正文顶部折叠块
+@media (min-width: $page-toc-breakpoint) {
+  body.has-page-toc .main-content-wrap {
+    padding-right: calc(#{$page-toc-width} + #{$sp-8});
+  }
+
+  body.has-page-toc .page-toc {
+    position: fixed;
+    top: calc(#{$header-height} + #{$sp-6});
+    right: $sp-6;
+    width: $page-toc-width;
+    max-height: calc(100vh - #{$header-height} - #{$sp-10});
+    margin-bottom: 0;
+    overflow-y: auto;
+
+    .page-toc-list {
+      margin-top: $sp-2;
+      padding-left: $sp-3;
+      border-left: $border $border-color;
+    }
+  }
+}
