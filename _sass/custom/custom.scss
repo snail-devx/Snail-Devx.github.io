@@ -36,14 +36,49 @@
   }
 }
 
-// 左侧目录树完整显示：禁止长目录名/类型名换行，超长时允许横向滚动兜底
+// 左侧目录树：字体与配色对齐右侧大纲（素净灰白，去掉蓝色链接与渐变高亮），禁止长标题换行
 .site-nav {
   overflow-x: auto;
 }
 
-.site-nav .nav-list .nav-list-item .nav-list-link {
+.site-nav .nav-list .nav-list-item {
+  @include fs-3;
+}
+
+.site-nav .nav-list .nav-list-item .nav-list-link,
+.site-nav .nav-list.nav-category-list > .nav-list-item > .nav-list > .nav-list-item > .nav-list-link {
+  color: $body-text-color;
+  background-image: none;
   white-space: nowrap;
   text-wrap: nowrap;
+
+  &:hover {
+    color: $body-heading-color;
+    background-image: none;
+    background-color: rgba($body-text-color, 0.06);
+  }
+
+  &.active {
+    color: $body-heading-color;
+    font-weight: 600;
+    background-image: none;
+    background-color: rgba($body-text-color, 0.08);
+  }
+}
+
+.site-nav .nav-list .nav-list-item .nav-list-expander {
+  color: $nav-child-link-color;
+  background-image: none;
+
+  &:hover {
+    color: $body-heading-color;
+    background-image: none;
+    background-color: rgba($body-text-color, 0.06);
+  }
+}
+
+.site-nav .nav-category {
+  color: $nav-child-link-color;
 }
 
 // 全站细滚动条：与右侧大纲一致，素净灰调、不抢占视觉空间
