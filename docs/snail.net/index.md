@@ -14,16 +14,23 @@ has_children: true
 - 项目文档：[语雀 · Snail.NET](https://www.yuque.com/snail-devx/.net)
 - 更新说明：[语雀 · 更新日志](https://www.yuque.com/snail-devx/.net/stqfep9vlhtaswnb)
 
-## 子页面
+## API 文档
 
-在本目录新增 `.md` 文件，front matter 中加上 `parent: Snail.NET` 和 `nav_order`，即会自动挂到左侧「Snail.NET」栏目下：
+`api/` 目录由 GitHub Action 从 [Snail.NET/docs](https://github.com/snail-devx/Snail.NET/tree/main/docs) 自动同步，按 NuGet 包镜像源码目录，包含 13 个包、343 个类型文档。
+
+- [API 总索引](/docs/snail.net/api/README.html)：各包定位、类型数与核心入口类速查
+- 左侧导航只列出 13 个包 README，点击包页面内的「源码目录结构」可进入具体类型文档；所有类型也可用顶部全站搜索直接检索
+
+## 手动补充页面
+
+如需在本栏目下写手写文档，直接在本目录新建 `.md` 文件并加上 `parent: Snail.NET` 与 `nav_order`（不要放进 `api/`，该目录会被 Action 覆盖）：
 
 ```markdown
 ---
 layout: default
 title: 页面标题
 parent: Snail.NET
-nav_order: 1
+nav_order: 2
 ---
 
 正文……

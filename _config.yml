@@ -23,4 +23,11 @@ exclude:
   - README.md
   - "*.code-workspace"
 
+# 由 GitHub Action 从 Snail.NET/docs 同步过来的 API 文档默认布局
+defaults:
+  - scope:
+      path: "docs/snail.net/api"
+    values:
+      layout: default
+
 # 注意：不要添加 .nojekyll，否则 Jekyll 不会运行，Markdown 也不会被渲染。
