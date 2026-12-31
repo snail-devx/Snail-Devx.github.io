@@ -106,30 +106,53 @@ body.has-page-toc .page-toc {
 
   .page-toc-list {
     margin: $sp-2 0 0;
-    padding-left: $sp-3;
-    border-left: $border $border-color;
+    padding-left: 0;
     list-style: none;
+  }
+
+  .page-toc-sublist {
+    margin-top: $sp-1;
+    margin-left: $sp-2;
+    padding-left: $sp-2;
+    border-left: $border $border-color;
+
+    &[hidden] {
+      display: none;
+    }
   }
 
   .page-toc-item {
     margin: $sp-1 0;
+  }
 
-    &.page-toc-h3 {
-      padding-left: $sp-3;
-    }
+  .page-toc-row {
+    display: flex;
+    align-items: baseline;
+  }
 
-    &.page-toc-h4 {
-      padding-left: $sp-6;
-    }
+  .page-toc-toggle {
+    flex: 0 0 auto;
+    width: $sp-4;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: $nav-child-link-color;
+    cursor: pointer;
+    @include fs-2;
+    line-height: 1.6;
 
-    a {
-      @include fs-3;
+    &:hover {
       color: $link-color;
+    }
+  }
 
-      &.active {
-        font-weight: 600;
-        text-decoration: underline;
-      }
+  .page-toc-row a {
+    @include fs-3;
+    color: $link-color;
+
+    &.active {
+      font-weight: 600;
+      text-decoration: underline;
     }
   }
 }
