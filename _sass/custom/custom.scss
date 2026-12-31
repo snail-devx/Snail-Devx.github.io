@@ -83,17 +83,15 @@ body.has-page-toc .page-toc {
   padding: $sp-3 $sp-4;
   overflow-y: auto;
   border: $border $border-color;
-  border-left: 3px solid rgba($link-color, 0.55);
   border-right: 0;
   border-radius: $border-radius 0 0 $border-radius;
-  background-color: $base-button-color;
-  box-shadow: -4px 0 16px rgba(0, 0, 0, 0.28);
+  background-color: $body-background-color;
   transition: width 0.2s ease, padding 0.2s ease;
 
   summary {
     cursor: pointer;
     font-weight: 600;
-    color: $body-heading-color;
+    color: $nav-child-link-color;
     @include fs-3;
     letter-spacing: 0.04em;
     padding-bottom: $sp-2;
@@ -107,7 +105,7 @@ body.has-page-toc .page-toc {
 
     &::after {
       content: " -";
-      color: $link-color;
+      color: $nav-child-link-color;
     }
   }
 
@@ -126,7 +124,7 @@ body.has-page-toc .page-toc {
     margin-top: $sp-1;
     margin-left: $sp-2;
     padding-left: $sp-3;
-    border-left: 1px solid rgba($link-color, 0.28);
+    border-left: 1px solid $border-color;
 
     &[hidden] {
       display: none;
@@ -155,7 +153,7 @@ body.has-page-toc .page-toc {
     border: 0;
     border-radius: $border-radius;
     background: none;
-    color: $link-color;
+    color: $nav-child-link-color;
     cursor: pointer;
     @include fs-3;
     font-weight: 600;
@@ -163,7 +161,8 @@ body.has-page-toc .page-toc {
     text-align: center;
 
     &:hover {
-      background-color: rgba($link-color, 0.14);
+      background-color: rgba($body-text-color, 0.08);
+      color: $body-heading-color;
     }
   }
 
@@ -172,21 +171,21 @@ body.has-page-toc .page-toc {
     flex: 1 1 auto;
     padding: $sp-1 $sp-2;
     border-radius: $border-radius;
-    color: $link-color;
+    color: $body-text-color;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
 
     &:hover {
-      background-color: rgba($link-color, 0.1);
+      background-color: rgba($body-text-color, 0.06);
+      color: $body-heading-color;
       text-decoration: none;
     }
 
     &.active {
       color: $body-heading-color;
       font-weight: 600;
-      background-color: rgba($link-color, 0.18);
-      box-shadow: inset 2px 0 0 $link-color;
+      background-color: rgba($body-text-color, 0.08);
       text-decoration: none;
     }
   }
@@ -196,7 +195,6 @@ body.has-page-toc .page-toc {
 body.has-page-toc.page-toc-collapsed .page-toc {
   width: var(--page-toc-collapsed-width);
   padding: $sp-3 $sp-2;
-  border-left: 3px solid $link-color;
 
   summary {
     padding-bottom: 0;
