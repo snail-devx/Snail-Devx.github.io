@@ -1,4 +1,8 @@
-// 覆盖 just-the-docs 默认布局宽度：侧栏加宽以完整显示多级目录树，宽屏下正文铺开
-$nav-width: 24rem;      // 默认 16.5rem（264px）；384px 可容纳 5 层缩进 + 28 字符标题单行显示
-$nav-width-md: 24rem;   // 与桌面端保持一致，避免断点切换时侧栏宽度跳动
-$content-width: 68rem;  // 默认 50rem（1088px）
+// 覆盖 just-the-docs 默认布局宽度：侧栏自适应、正文铺开
+$nav-width: 20rem;      // 主题内部参考宽度（搜索结果宽度、lg 断点等）
+$nav-width-md: 20rem;   // 与桌面端保持一致，避免断点切换跳动
+$content-width: 68rem;  // 决定 md 断点（68rem = 1088px）
+
+// 左侧目录树自适应范围
+$nav-min-width: 18rem;  // 最小宽度 288px，已能单行容纳当前最深目录项
+$nav-max-width: 40rem;  // 最大宽度 640px，防止极长标题过度挤占正文
