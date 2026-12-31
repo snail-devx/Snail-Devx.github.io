@@ -35,12 +35,9 @@ nav_order: 2
 
 ## Snail.NET API 文档自动同步
 
-`docs/Snail.NET/`（不含 `index.md`）由本站的 `.github/workflows/sync-snailnet-docs.yml` 主动从 [Snail.NET](https://github.com/snail-devx/Snail.NET) 的 `docs/` 拉取：清空并复制文档，再运行 `scripts/prepare-api-docs.py` 注入 front matter、改写 `.md` 链接为 `.html`，有变化才提交到本站 `main`。
+`docs/Snail.NET/`（不含 `index.md`）由 [Snail.NET](https://github.com/snail-devx/Snail.NET) 仓库的 `.github/workflows/sync-docs.yml` 推送同步：`Snail.NET/docs` 推送到 `main` 后触发，清空并复制文档，再运行 `scripts/prepare-api-docs.py` 注入 front matter、改写 `.md` 链接为 `.html`，有变化才提交到本站 `main`。
 
-触发方式与零 PAT 设计：
-- 本站每 5 分钟用自带的 `GITHUB_TOKEN` 查一次 `Snail.NET/docs` 的最新提交 SHA（GitHub Actions 定时触发最短间隔为 5 分钟），与 `.github/sync-state/snailnet-docs-sha` 记录的上次同步 SHA 比对；**无变化直接退出**，有变化才拉取、加工并提交
-- 也可在本站 **Actions → Sync Snail.NET docs → Run workflow** 手动立即同步
-- 全程只用本站自动提供的 `GITHUB_TOKEN`，**无需任何 PAT**；`GITHUB_TOKEN` 的推送不会再次触发本工作流，不会形成循环，但会触发 Pages 重新构建
+前置条件：Snail.NET 仓库需配置 Actions Secret `PAGES_SYNC_TOKEN`（fine-grained PAT，仅授权本站 `Snail-Devx.github.io`，`Contents: Read and write`）。也可在 Snail.NET 的 **Actions → Sync docs to GitHub Pages → Run workflow** 手动触发。
 
 ## 日常更新
 

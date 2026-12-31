@@ -23,7 +23,6 @@ exclude:
   - README.md
   - "*.code-workspace"
   - scripts/
-  - .github/
 
 # 由 GitHub Action 从 Snail.NET/docs 同步过来的 API 文档默认布局
 defaults:
