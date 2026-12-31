@@ -46,24 +46,68 @@
   text-wrap: nowrap;
 }
 
-// 页内章节大纲（由 assets/js/page-toc.js 自动生成，可折叠）
-.page-toc {
-  margin-bottom: $sp-6;
+// 页内章节大纲（由 assets/js/page-toc.js 自动生成）：始终固定在右侧，可收起吸附到边缘
+body {
+  --page-toc-width: #{$page-toc-width};
+  --page-toc-collapsed-width: #{$page-toc-collapsed-width};
+}
+
+@media (max-width: 80rem) {
+  body {
+    --page-toc-width: #{$page-toc-width-md};
+  }
+}
+
+@media (max-width: 48rem) {
+  body {
+    --page-toc-width: #{$page-toc-width-sm};
+  }
+}
+
+body.has-page-toc .main-content-wrap {
+  padding-right: calc(var(--page-toc-width) + #{$sp-8});
+}
+
+body.has-page-toc.page-toc-collapsed .main-content-wrap {
+  padding-right: calc(var(--page-toc-collapsed-width) + #{$sp-4});
+}
+
+body.has-page-toc .page-toc {
+  position: fixed;
+  top: calc(#{$header-height} + #{$sp-6});
+  right: 0;
+  z-index: 0;
+  width: var(--page-toc-width);
+  max-height: calc(100vh - 11rem); // 底部给右下角搜索按钮留空
+  margin-bottom: 0;
   padding: $sp-3 $sp-4;
+  overflow-y: auto;
   border: $border $border-color;
-  border-radius: $border-radius;
+  border-right: 0;
+  border-radius: $border-radius 0 0 $border-radius;
   background-color: $table-background-color;
+  transition: width 0.2s ease, padding 0.2s ease;
 
   summary {
     cursor: pointer;
     font-weight: 600;
     color: $body-heading-color;
     @include fs-3;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::after {
+      content: " ▾";
+    }
   }
 
   .page-toc-list {
-    margin: $sp-3 0 0;
-    padding-left: $sp-4;
+    margin: $sp-2 0 0;
+    padding-left: $sp-3;
+    border-left: $border $border-color;
     list-style: none;
   }
 
@@ -71,11 +115,11 @@
     margin: $sp-1 0;
 
     &.page-toc-h3 {
-      padding-left: $sp-4;
+      padding-left: $sp-3;
     }
 
     &.page-toc-h4 {
-      padding-left: $sp-8;
+      padding-left: $sp-6;
     }
 
     a {
@@ -90,25 +134,33 @@
   }
 }
 
-// 宽屏固定到视口右侧，正文为大纲留出空间；窄屏回退为正文顶部折叠块
-@media (min-width: $page-toc-breakpoint) {
-  body.has-page-toc .main-content-wrap {
-    padding-right: calc(#{$page-toc-width} + #{$sp-8});
+// 收起后吸附为右侧竖条，点击「本页大纲」随时展开
+body.has-page-toc.page-toc-collapsed .page-toc {
+  width: var(--page-toc-collapsed-width);
+  padding: $sp-3 $sp-2;
+
+  summary {
+    writing-mode: vertical-rl;
+    letter-spacing: 0.12em;
+    text-align: center;
+
+    &::after {
+      content: " ▸";
+    }
+  }
+}
+
+@media (max-width: 48rem) {
+  body.has-page-toc .page-toc {
+    top: calc(#{$header-height} + #{$sp-4});
+    padding: $sp-2 $sp-3;
+
+    .page-toc-item a {
+      @include fs-2;
+    }
   }
 
-  body.has-page-toc .page-toc {
-    position: fixed;
-    top: calc(#{$header-height} + #{$sp-6});
-    right: $sp-6;
-    width: $page-toc-width;
-    max-height: calc(100vh - #{$header-height} - #{$sp-10});
-    margin-bottom: 0;
-    overflow-y: auto;
-
-    .page-toc-list {
-      margin-top: $sp-2;
-      padding-left: $sp-3;
-      border-left: $border $border-color;
-    }
+  body.has-page-toc.page-toc-collapsed .page-toc {
+    padding: $sp-2 $sp-1;
   }
 }

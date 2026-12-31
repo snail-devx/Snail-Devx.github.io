@@ -32,9 +32,15 @@
   nav.className = "page-toc";
   nav.setAttribute("aria-label", "本页大纲");
 
+  var STORAGE_KEY = "page-toc-collapsed";
+  var collapsed = false;
+  try {
+    collapsed = localStorage.getItem(STORAGE_KEY) === "1";
+  } catch (e) {}
+
   var details = document.createElement("details");
   details.className = "page-toc-details";
-  details.open = true;
+  details.open = !collapsed;
 
   var summary = document.createElement("summary");
   summary.textContent = "本页大纲";
@@ -60,6 +66,16 @@
   nav.appendChild(details);
   main.insertBefore(nav, main.firstChild);
   document.body.classList.add("has-page-toc");
+
+  function syncCollapsed() {
+    var isCollapsed = !details.open;
+    document.body.classList.toggle("page-toc-collapsed", isCollapsed);
+    try {
+      localStorage.setItem(STORAGE_KEY, isCollapsed ? "1" : "0");
+    } catch (e) {}
+  }
+  details.addEventListener("toggle", syncCollapsed);
+  syncCollapsed();
 
   // 滚动时高亮当前所在章节
   var ticking = false;
