@@ -1,0 +1,201 @@
+---
+layout: default
+title: Snail.Abstractions
+parent: Snail.NET
+nav_order: 3
+has_toc: false
+---
+
+# Snail.Abstractions
+
+> 抽象层：定义应用生命周期、依赖注入、扫描、数据库、缓存、锁、日志、消息、HTTP、ID 生成、配置、校验与错误码等全部契约、特性标签和模型。
+
+> 公开类型 **136** 个 · 公开成员 **376** 个 · 类文档 **128** 个 · 源码 `src/Snail.Abstractions/`
+
+> 目录结构镜像源码：每个含公开类型的 `.cs` 对应一个同名 `.md`，文件内直接平铺类型与成员说明。返回总索引：[Snail.NET 源码 API 文档](../README.html)
+
+## 源码目录结构
+
+- Common/
+  - Attributes/
+    - [AppScanAttribute.md](Common/Attributes/AppScanAttribute.html) — 1 个类型 / 1 个成员
+  - DataModels/
+    - [CronTaskProxy.md](Common/DataModels/CronTaskProxy.html) — 1 个类型 / 6 个成员
+  - Extensions/
+    - [ApplicationExtensions.md](Common/Extensions/ApplicationExtensions.html) — 1 个类型 / 3 个成员
+    - [RunContextExtensions.md](Common/Extensions/RunContextExtensions.html) — 1 个类型 / 4 个成员
+  - Interfaces/
+    - [IBootstrapper.md](Common/Interfaces/IBootstrapper.html) — 1 个类型 / 0 个成员
+    - [ICronTasker.md](Common/Interfaces/ICronTasker.html) — 1 个类型 / 5 个成员
+    - [IInitializer.md](Common/Interfaces/IInitializer.html) — 1 个类型 / 0 个成员
+    - [IMiddlewareProxy.md](Common/Interfaces/IMiddlewareProxy.html) — 1 个类型 / 0 个成员
+    - [ITypeInferrer.md](Common/Interfaces/ITypeInferrer.html) — 1 个类型 / 0 个成员
+- Database/
+  - Attributes/
+    - [DbCacheAttribute.md](Database/Attributes/DbCacheAttribute.html) — 1 个类型 / 5 个成员
+    - [DbFieldAttribute.md](Database/Attributes/DbFieldAttribute.html) — 1 个类型 / 4 个成员
+    - [DbProviderAttribute.md](Database/Attributes/DbProviderAttribute.html) — 2 个类型 / 10 个成员
+    - [DbTableAttribute.md](Database/Attributes/DbTableAttribute.html) — 1 个类型 / 2 个成员
+  - DataModels/
+    - [DbModelField.md](Database/DataModels/DbModelField.html) — 1 个类型 / 4 个成员
+    - [DbModelTable.md](Database/DataModels/DbModelTable.html) — 1 个类型 / 5 个成员
+    - [DbQueryResult.md](Database/DataModels/DbQueryResult.html) — 1 个类型 / 5 个成员
+    - [DbServerDescriptor.md](Database/DataModels/DbServerDescriptor.html) — 1 个类型 / 2 个成员
+    - [DbServerOptions.md](Database/DataModels/DbServerOptions.html) — 1 个类型 / 3 个成员
+  - Enumerations/
+    - [DbCacheType.md](Database/Enumerations/DbCacheType.html) — 1 个类型 / 2 个成员
+    - [DbMatchType.md](Database/Enumerations/DbMatchType.html) — 1 个类型 / 2 个成员
+    - [DbType.md](Database/Enumerations/DbType.html) — 1 个类型 / 6 个成员
+  - Extensions/
+    - [DbManagerExtensions.md](Database/Extensions/DbManagerExtensions.html) — 1 个类型 / 3 个成员
+    - [DbModelExtensions.md](Database/Extensions/DbModelExtensions.html) — 1 个类型 / 2 个成员
+    - [DbProviderExtensions.md](Database/Extensions/DbProviderExtensions.html) — 1 个类型 / 7 个成员
+    - [DbQueryableExtensions.md](Database/Extensions/DbQueryableExtensions.html) — 1 个类型 / 3 个成员
+  - Interfaces/
+    - [IDbCacheAnalyzer.md](Database/Interfaces/IDbCacheAnalyzer.html) — 1 个类型 / 0 个成员
+    - [IDbDeletable.md](Database/Interfaces/IDbDeletable.html) — 1 个类型 / 0 个成员
+    - [IDbModelProxy.md](Database/Interfaces/IDbModelProxy.html) — 1 个类型 / 0 个成员
+    - [IDbProvider.md](Database/Interfaces/IDbProvider.html) — 1 个类型 / 0 个成员
+    - [IDbProviderProxy.md](Database/Interfaces/IDbProviderProxy.html) — 1 个类型 / 9 个成员
+    - [IDbQueryable.md](Database/Interfaces/IDbQueryable.html) — 1 个类型 / 0 个成员
+    - [IDbRouting.md](Database/Interfaces/IDbRouting.html) — 1 个类型 / 0 个成员
+    - [IDbServerOptions.md](Database/Interfaces/IDbServerOptions.html) — 1 个类型 / 0 个成员
+    - [IDbUpdatable.md](Database/Interfaces/IDbUpdatable.html) — 1 个类型 / 0 个成员
+  - [IDbManager.md](Database/IDbManager.html) — 1 个类型 / 0 个成员
+- Dependency/
+  - Attributes/
+    - [AccessorAttribute.md](Dependency/Attributes/AccessorAttribute.html) — 1 个类型 / 5 个成员
+    - [ComponentAttribute.md](Dependency/Attributes/ComponentAttribute.html) — 2 个类型 / 5 个成员
+    - [InjectAttribute.md](Dependency/Attributes/InjectAttribute.html) — 1 个类型 / 3 个成员
+    - [ParameterAttribute.md](Dependency/Attributes/ParameterAttribute.html) — 1 个类型 / 4 个成员
+    - [StringParameterAttribute.md](Dependency/Attributes/StringParameterAttribute.html) — 1 个类型 / 3 个成员
+  - DataModels/
+    - [DIDescriptor.md](Dependency/DataModels/DIDescriptor.html) — 3 个类型 / 12 个成员
+    - [Parameter.md](Dependency/DataModels/Parameter.html) — 1 个类型 / 5 个成员
+  - Enumerations/
+    - [LifeTimeType.md](Dependency/Enumerations/LifeTimeType.html) — 1 个类型 / 3 个成员
+  - Extensions/
+    - [ApplicationExtensions.md](Dependency/Extensions/ApplicationExtensions.html) — 1 个类型 / 2 个成员
+    - [CustomAttributeExtensions.md](Dependency/Extensions/CustomAttributeExtensions.html) — 1 个类型 / 5 个成员
+    - [DIManagerExtensions.md](Dependency/Extensions/DIManagerExtensions.html) — 1 个类型 / 23 个成员
+  - Interfaces/
+    - [IComponent.md](Dependency/Interfaces/IComponent.html) — 1 个类型 / 0 个成员
+    - [IInject.md](Dependency/Interfaces/IInject.html) — 1 个类型 / 0 个成员
+    - [IParameter.md](Dependency/Interfaces/IParameter.html) — 2 个类型 / 1 个成员
+  - [IDIManager.md](Dependency/IDIManager.html) — 1 个类型 / 0 个成员
+- Distribution/
+  - Attributes/
+    - [CacheAttribute.md](Distribution/Attributes/CacheAttribute.html) — 1 个类型 / 1 个成员
+    - [CacherAttribute.md](Distribution/Attributes/CacherAttribute.html) — 1 个类型 / 0 个成员
+    - [LockerAttribute.md](Distribution/Attributes/LockerAttribute.html) — 1 个类型 / 0 个成员
+  - Exceptions/
+    - [LockException.md](Distribution/Exceptions/LockException.html) — 1 个类型 / 3 个成员
+  - Extensions/
+    - [CacherExtensions.md](Distribution/Extensions/CacherExtensions.html) — 1 个类型 / 13 个成员
+    - [LockerExtensions.md](Distribution/Extensions/LockerExtensions.html) — 1 个类型 / 8 个成员
+  - Interfaces/
+    - [ICacheProvider.md](Distribution/Interfaces/ICacheProvider.html) — 1 个类型 / 0 个成员
+    - [ILockProvider.md](Distribution/Interfaces/ILockProvider.html) — 1 个类型 / 0 个成员
+  - [ICacher.md](Distribution/ICacher.html) — 1 个类型 / 0 个成员
+  - [ILocker.md](Distribution/ILocker.html) — 1 个类型 / 0 个成员
+- ErrorCode/
+  - DataModels/
+    - [ErrorCodeDescriptor.md](ErrorCode/DataModels/ErrorCodeDescriptor.html) — 1 个类型 / 3 个成员
+  - Exceptions/
+    - [ErrorCodeException.md](ErrorCode/Exceptions/ErrorCodeException.html) — 1 个类型 / 3 个成员
+  - Extensions/
+    - [ErrorCodeExtensions.md](ErrorCode/Extensions/ErrorCodeExtensions.html) — 1 个类型 / 5 个成员
+  - Interfaces/
+    - [IErrorCode.md](ErrorCode/Interfaces/IErrorCode.html) — 1 个类型 / 0 个成员
+  - [IErrorCodeManager.md](ErrorCode/IErrorCodeManager.html) — 1 个类型 / 0 个成员
+- Identity/
+  - Extensions/
+    - [ApplicationExtensions.md](Identity/Extensions/ApplicationExtensions.html) — 1 个类型 / 1 个成员
+  - Interfaces/
+    - [IIdProvider.md](Identity/Interfaces/IIdProvider.html) — 1 个类型 / 0 个成员
+  - [IIdGenerator.md](Identity/IIdGenerator.html) — 1 个类型 / 0 个成员
+- Logging/
+  - Attributes/
+    - [LoggerAttribute.md](Logging/Attributes/LoggerAttribute.html) — 1 个类型 / 0 个成员
+  - DataModels/
+    - [LogDescriptor.md](Logging/DataModels/LogDescriptor.html) — 2 个类型 / 12 个成员
+    - [ScopeDescriptor.md](Logging/DataModels/ScopeDescriptor.html) — 1 个类型 / 2 个成员
+  - Enumerations/
+    - [LogLevel.md](Logging/Enumerations/LogLevel.html) — 1 个类型 / 6 个成员
+  - Extensions/
+    - [ApplicationExtensions.md](Logging/Extensions/ApplicationExtensions.html) — 1 个类型 / 6 个成员
+    - [LoggerExtensions.md](Logging/Extensions/LoggerExtensions.html) — 1 个类型 / 7 个成员
+  - Interfaces/
+    - [ILogProvider.md](Logging/Interfaces/ILogProvider.html) — 1 个类型 / 0 个成员
+  - [ILogger.md](Logging/ILogger.html) — 1 个类型 / 0 个成员
+- Message/
+  - Attributes/
+    - [MessengerAttribute.md](Message/Attributes/MessengerAttribute.html) — 1 个类型 / 0 个成员
+    - [MQReceiverAttribute.md](Message/Attributes/MQReceiverAttribute.html) — 1 个类型 / 4 个成员
+    - [PubSubReceiverAttribute.md](Message/Attributes/PubSubReceiverAttribute.html) — 1 个类型 / 4 个成员
+    - [ReceiverAttribute.md](Message/Attributes/ReceiverAttribute.html) — 1 个类型 / 7 个成员
+  - DataModels/
+    - [MessageDescriptor.md](Message/DataModels/MessageDescriptor.html) — 1 个类型 / 5 个成员
+    - [ReceiveOptions.md](Message/DataModels/ReceiveOptions.html) — 1 个类型 / 6 个成员
+    - [SendOptions.md](Message/DataModels/SendOptions.html) — 1 个类型 / 4 个成员
+  - Delegates/
+    - [ReceiveDelegate.md](Message/Delegates/ReceiveDelegate.html) — 1 个类型 / 0 个成员
+    - [SendDelegate.md](Message/Delegates/SendDelegate.html) — 1 个类型 / 0 个成员
+  - Enumerations/
+    - [MessageType.md](Message/Enumerations/MessageType.html) — 1 个类型 / 2 个成员
+  - Extensions/
+    - [ApplicationExtensions.md](Message/Extensions/ApplicationExtensions.html) — 1 个类型 / 1 个成员
+    - [MessageManagerExtensions.md](Message/Extensions/MessageManagerExtensions.html) — 1 个类型 / 12 个成员
+    - [MessageOptionsExtensions.md](Message/Extensions/MessageOptionsExtensions.html) — 1 个类型 / 3 个成员
+    - [MessengerExtensions.md](Message/Extensions/MessengerExtensions.html) — 1 个类型 / 2 个成员
+  - Interfaces/
+    - [IMessageMiddleware.md](Message/Interfaces/IMessageMiddleware.html) — 3 个类型 / 0 个成员
+    - [IMessageOptions.md](Message/Interfaces/IMessageOptions.html) — 1 个类型 / 0 个成员
+    - [IMessageProvider.md](Message/Interfaces/IMessageProvider.html) — 1 个类型 / 0 个成员
+    - [IMessageSerializer.md](Message/Interfaces/IMessageSerializer.html) — 1 个类型 / 0 个成员
+    - [IReceiveOptions.md](Message/Interfaces/IReceiveOptions.html) — 1 个类型 / 0 个成员
+    - [IReceiver.md](Message/Interfaces/IReceiver.html) — 1 个类型 / 0 个成员
+    - [ISendOptions.md](Message/Interfaces/ISendOptions.html) — 1 个类型 / 0 个成员
+  - [IMessageManager.md](Message/IMessageManager.html) — 1 个类型 / 0 个成员
+  - [IMessenger.md](Message/IMessenger.html) — 1 个类型 / 0 个成员
+- Setting/
+  - Delegates/
+    - [SettingUserDelegate.md](Setting/Delegates/SettingUserDelegate.html) — 1 个类型 / 0 个成员
+  - Enumerations/
+    - [SettingType.md](Setting/Enumerations/SettingType.html) — 1 个类型 / 2 个成员
+  - Extensions/
+    - [ApplicationExtensions.md](Setting/Extensions/ApplicationExtensions.html) — 1 个类型 / 7 个成员
+    - [SettingManagerExtensions.md](Setting/Extensions/SettingManagerExtensions.html) — 1 个类型 / 1 个成员
+  - [ISettingManager.md](Setting/ISettingManager.html) — 1 个类型 / 0 个成员
+- Validation/
+  - Extensions/
+    - [ValidatorExtensions.md](Validation/Extensions/ValidatorExtensions.html) — 1 个类型 / 0 个成员
+  - [IValidator.md](Validation/IValidator.html) — 1 个类型 / 0 个成员
+- Web/
+  - Attributes/
+    - [HttpLogAttribute.md](Web/Attributes/HttpLogAttribute.html) — 1 个类型 / 4 个成员
+    - [HttpRequestorAttribute.md](Web/Attributes/HttpRequestorAttribute.html) — 1 个类型 / 0 个成员
+    - [ServerAttribute.md](Web/Attributes/ServerAttribute.html) — 1 个类型 / 4 个成员
+  - DataModels/
+    - [HttpOptions.md](Web/DataModels/HttpOptions.html) — 1 个类型 / 3 个成员
+    - [HttpResult.md](Web/DataModels/HttpResult.html) — 1 个类型 / 21 个成员
+    - [ServerDescriptor.md](Web/DataModels/ServerDescriptor.html) — 1 个类型 / 4 个成员
+    - [ServerOptions.md](Web/DataModels/ServerOptions.html) — 1 个类型 / 7 个成员
+  - Delegates/
+    - [HttpDelegate.md](Web/Delegates/HttpDelegate.html) — 1 个类型 / 0 个成员
+  - Extensions/
+    - [ApplicationExtensions.md](Web/Extensions/ApplicationExtensions.html) — 1 个类型 / 1 个成员
+    - [HttpContentExtensions.md](Web/Extensions/HttpContentExtensions.html) — 1 个类型 / 1 个成员
+    - [HttpManagerExtensions.md](Web/Extensions/HttpManagerExtensions.html) — 1 个类型 / 5 个成员
+    - [HttpRequestorExtensions.md](Web/Extensions/HttpRequestorExtensions.html) — 1 个类型 / 4 个成员
+    - [ServerManagerExtensions.md](Web/Extensions/ServerManagerExtensions.html) — 1 个类型 / 3 个成员
+  - Interfaces/
+    - [IHttpMiddleware.md](Web/Interfaces/IHttpMiddleware.html) — 1 个类型 / 0 个成员
+    - [IHttpOptions.md](Web/Interfaces/IHttpOptions.html) — 1 个类型 / 0 个成员
+    - [IHttpProvider.md](Web/Interfaces/IHttpProvider.html) — 1 个类型 / 0 个成员
+    - [IServerOptions.md](Web/Interfaces/IServerOptions.html) — 1 个类型 / 3 个成员
+  - [IHttpManager.md](Web/IHttpManager.html) — 1 个类型 / 0 个成员
+  - [IHttpRequestor.md](Web/IHttpRequestor.html) — 1 个类型 / 0 个成员
+  - [IServerManager.md](Web/IServerManager.html) — 1 个类型 / 0 个成员
+- [ConstString.md](ConstString.html) — 1 个类型 / 22 个成员
+- [IApplication.md](IApplication.html) — 1 个类型 / 0 个成员
