@@ -46,6 +46,30 @@
   text-wrap: nowrap;
 }
 
+// 全站细滚动条：与右侧大纲一致，素净灰调、不抢占视觉空间
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba($body-text-color, 0.25) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba($body-text-color, 0.25);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba($body-text-color, 0.4);
+}
+
 // 页内章节大纲（由 assets/js/page-toc.js 自动生成）：始终固定在右侧，可收起吸附到边缘
 body {
   --page-toc-width: #{$page-toc-width};
@@ -87,25 +111,6 @@ body.has-page-toc .page-toc {
   border-radius: $border-radius 0 0 $border-radius;
   background-color: $body-background-color;
   transition: width 0.2s ease, padding 0.2s ease;
-  scrollbar-width: thin;
-  scrollbar-color: rgba($body-text-color, 0.25) transparent;
-
-  &::-webkit-scrollbar {
-    width: 4px;
-  }
-
-  &::-webkit-scrollbar-track {
-    background: transparent;
-  }
-
-  &::-webkit-scrollbar-thumb {
-    background-color: rgba($body-text-color, 0.25);
-    border-radius: 4px;
-  }
-
-  &::-webkit-scrollbar-thumb:hover {
-    background-color: rgba($body-text-color, 0.4);
-  }
 
   // 无标题，仅保留右上角极简 -/+ 用于收起/展开
   summary {
