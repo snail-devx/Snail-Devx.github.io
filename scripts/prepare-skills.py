@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""将上游 skills/<name>/ 打包为带时间戳的 zip，放入 Pages 仓库 skills/<name>/ 目录，
+"""将上游 skills/<name>/ 打包为 <技能名>_yyyyMMddHHmmss.zip，放入 Pages 仓库 skills/<name>/ 目录，
 并幂等更新 skills/index.md 的下载区块（按来源仓库分章节，附提交消息作为更新说明）。
 
 用法：
@@ -27,6 +27,8 @@ MANIFEST = ".skills-manifest.json"
 FIXED_TIME = (1980, 1, 1, 0, 0, 0)  # 固定 zip 条目时间戳，保证相同内容产出相同文件
 DEFAULT_SOURCE = "snail-devx/Snail.NET"
 HISTORY_LIMIT = 10
+LEGACY_ZIP_RE = re.compile(r"^(?P<name>.+)-(?P<date>\d{8})-(?P<time>\d{6})(?:-\d{3})?\.zip$")
+ZIP_NAME_RE = re.compile(r"^.+_\d{14}\.zip$")
 
 
 def iter_files(skill_dir):
@@ -115,6 +117,48 @@ def load_manifest(path, default_source):
                 "history": [],
             }
     return migrated
+
+
+def migrate_legacy_zips(manifest, dst_root):
+    """把旧格式 <技能名>-yyyyMMdd-HHmmss.zip 迁移为 <技能名>_yyyyMMddHHmmss.zip，保留历史包链接。"""
+    changed = False
+
+    def fix_entry(entry, name):
+        nonlocal changed
+        old_zip = entry.get("zip", "")
+        m = LEGACY_ZIP_RE.match(old_zip)
+        if not m:
+            return
+        new_zip = "{}_{}{}.zip".format(name, m.group("date"), m.group("time"))
+        old_path = os.path.join(dst_root, name, old_zip)
+        new_path = os.path.join(dst_root, name, new_zip)
+        if os.path.isfile(old_path) and not os.path.exists(new_path):
+            os.rename(old_path, new_path)
+        entry["zip"] = new_zip
+        changed = True
+
+    for src in manifest.get("sources", {}).values():
+        for name, rec in src.get("skills", {}).items():
+            fix_entry(rec, name)
+            for h in rec.get("history", []) or []:
+                if isinstance(h, dict):
+                    fix_entry(h, name)
+    return changed
+
+
+def next_zip_name(name, skill_dst, now):
+    """生成 <技能名>_yyyyMMddHHmmss.zip；同秒冲突时顺延秒数，始终严格保持格式。"""
+    for offset in range(60):
+        ts = (now + timedelta(seconds=offset)).strftime("%Y%m%d%H%M%S")
+        candidate = "{}_{}.zip".format(name, ts)
+        if not os.path.exists(os.path.join(skill_dst, candidate)):
+            return candidate
+    raise RuntimeError("无法为技能 {} 生成唯一的压缩包名称".format(name))
+
+
+def zip_pack_date(zip_name):
+    m = re.search(r"_(\d{4})(\d{2})(\d{2})\.zip$", zip_name)
+    return "{}-{}-{}".format(m.group(1), m.group(2), m.group(3)) if m else ""
 
 
 def normalize_notes(value):
@@ -221,6 +265,8 @@ def main():
     notes_by_skill = sync_info.get("skills", {}) if isinstance(sync_info.get("skills"), dict) else {}
 
     manifest = load_manifest(manifest_path, source_repo)
+    if migrate_legacy_zips(manifest, dst_root):
+        print("已将旧格式压缩包迁移为 <技能名>_yyyyMMddHHmmss.zip")
     sources = manifest.setdefault("sources", {})
     src_state = sources.setdefault(source_repo, {"last_source_commit": None, "skills": {}})
     src_state.setdefault("skills", {})
@@ -228,8 +274,6 @@ def main():
         src_state["last_source_commit"] = head_commit
 
     now = datetime.now(timezone(timedelta(hours=8)))
-    stamp = now.strftime("%Y%m%d-%H%M%S")
-    today = now.strftime("%Y-%m-%d")
 
     for name in sorted(os.listdir(src_root)):
         skill_dir = os.path.join(src_root, name)
@@ -252,17 +296,13 @@ def main():
         display = fm_scalar(fm, "display-name") or fm_scalar(fm, "name") or name
 
         if reused:
-            pack_date = record.get("date", today)
             if not record.get("notes") and notes:
                 record["notes"] = notes
             print("复用: {}/{}".format(name, zip_name))
         else:
             os.makedirs(skill_dst, exist_ok=True)
-            new_zip = "{}-{}.zip".format(name, stamp)
+            new_zip = next_zip_name(name, skill_dst, now)
             new_path = os.path.join(skill_dst, new_zip)
-            if os.path.exists(new_path):
-                new_zip = "{}-{}-{}.zip".format(name, stamp, now.strftime("%f")[:3])
-                new_path = os.path.join(skill_dst, new_zip)
             zip_skill(skill_dir, new_path, name)
             history = list(record.get("history", []))
             if zip_name and record.get("hash"):
@@ -274,13 +314,12 @@ def main():
             record = {
                 "zip": new_zip,
                 "hash": digest,
-                "date": today,
+                "date": zip_pack_date(new_zip),
                 "display": display,
                 "notes": notes,
                 "history": history,
                 "size_kb": round(os.path.getsize(new_path) / 1024, 1),
             }
-            pack_date = today
             print("打包: {}/{} ({})".format(name, new_zip, digest[:8]))
 
         record["display"] = display
@@ -301,6 +340,14 @@ def main():
     for key in list(src_state["skills"].keys()):
         if key not in valid:
             del src_state["skills"][key]
+
+    # 校验所有当前与历史压缩包名均符合 <技能名>_yyyyMMddHHmmss.zip
+    for src in manifest.get("sources", {}).values():
+        for rec in src.get("skills", {}).values():
+            for entry in [rec] + list(rec.get("history", []) or []):
+                z = entry.get("zip", "")
+                if z and not ZIP_NAME_RE.match(z):
+                    raise RuntimeError("压缩包命名不符合规则: {}".format(z))
 
     with open(manifest_path, "w", encoding="utf-8", newline="\n") as f:
         json.dump(manifest, f, ensure_ascii=False, indent=2, sort_keys=True)

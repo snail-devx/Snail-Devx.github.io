@@ -29,7 +29,7 @@ nav_order: 1
 
 ### [Snail.NET](https://github.com/snail-devx/Snail.NET)
 
-- **Snail.NET**：[snail-net-20270101-220451.zip](snail-net/snail-net-20270101-220451.zip)（83.4 KB，2027-01-01）
+- **Snail.NET**：[snail-net_20270101220451.zip](snail-net/snail-net_20270101220451.zip)（83.4 KB，2027-01-01）
   - 更新说明：
     - `9a5221f` docs: 新增 snail-net 外部使用技能与 WebApi 基架物料
 

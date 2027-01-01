@@ -44,7 +44,7 @@ nav_order: 2
 
 ## Snail.NET 技能自动同步
 
-`skills/<技能名>/` 下的技能压缩包由 [Snail.NET](https://github.com/snail-devx/Snail.NET) 仓库的 `.github/workflows/sync-skill.yml` 推送同步：`Snail.NET/skills/**` 推送到 `main` 后触发，先用本站 `scripts/collect-skill-commits.py` 从上游 git 历史中提取各技能目录的提交消息（以 `更新说明` 形式写入 `skills/index.md`），再调用 `scripts/prepare-skills.py` 将每个含 `SKILL.md` 的技能目录打包为 `<技能名>-YYYYMMDD-HHMMSS.zip`（北京时间，排除 `obj/`、`bin/` 等编译产物），按技能名分目录存放并保留历史版本；技能内容无变化时复用已有包，有变化才生成新包并把旧包归入「历史版本」。
+`skills/<技能名>/` 下的技能压缩包由 [Snail.NET](https://github.com/snail-devx/Snail.NET) 仓库的 `.github/workflows/sync-skill.yml` 推送同步：`Snail.NET/skills/**` 推送到 `main` 后触发，先用本站 `scripts/collect-skill-commits.py` 从上游 git 历史中提取各技能目录的提交消息（以 `更新说明` 形式写入 `skills/index.md`），再调用 `scripts/prepare-skills.py` 将每个含 `SKILL.md` 的技能目录打包为 `<技能名>_yyyyMMddHHmmss.zip`（如 `snail-net_20270101220451.zip`，北京时间，排除 `obj/`、`bin/` 等编译产物），按技能名分目录存放并保留历史版本；技能内容无变化时复用已有包，有变化才生成新包并把旧包归入「历史版本」。
 
 `skills/index.md` 中 `<!-- skills-downloads:start -->` 与 `<!-- skills-downloads:end -->` 之间的区块由脚本幂等生成：**按来源仓库分章节**，每个技能列出最新下载包、来自上游提交消息的「更新说明」以及历史版本。与文档同步共用 `PAGES_SYNC_TOKEN` 及并发组 `sync-to-pages`，避免同时推送冲突。也可在 Snail.NET 的 **Actions → Sync skills to GitHub Pages → Run workflow** 手动触发。
 
