@@ -12,3 +12,5 @@ _site/
 
 # Local build / dependencies
 node_modules/
+__pycache__/
+*.pyc
