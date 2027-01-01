@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""将上游 skills/<name>/ 打包为 <技能名>_yyyyMMddHHmmss.zip，放入 Pages 仓库 skills/<name>/ 目录，
+"""将上游 skills/<name>/ 打包为 <技能名>_yyyyMMdd_HHmmss.zip，放入 Pages 仓库 skills/<name>/ 目录，
 并幂等更新 skills/index.md 的下载区块（按来源仓库分章节，附提交消息作为更新说明）。
 
 用法：
@@ -27,8 +27,8 @@ MANIFEST = ".skills-manifest.json"
 FIXED_TIME = (1980, 1, 1, 0, 0, 0)  # 固定 zip 条目时间戳，保证相同内容产出相同文件
 DEFAULT_SOURCE = "snail-devx/Snail.NET"
 HISTORY_LIMIT = 10
-LEGACY_ZIP_RE = re.compile(r"^(?P<name>.+)-(?P<date>\d{8})-(?P<time>\d{6})(?:-\d{3})?\.zip$")
-ZIP_NAME_RE = re.compile(r"^.+_\d{14}\.zip$")
+LEGACY_ZIP_RE = re.compile(r"^(?P<name>.+)[_-](?P<date>\d{8})[_-]?(?P<time>\d{6})(?:-\d{3})?\.zip$")
+ZIP_NAME_RE = re.compile(r"^.+_\d{8}_\d{6}\.zip$")
 
 
 def iter_files(skill_dir):
@@ -120,16 +120,18 @@ def load_manifest(path, default_source):
 
 
 def migrate_legacy_zips(manifest, dst_root):
-    """把旧格式 <技能名>-yyyyMMdd-HHmmss.zip 迁移为 <技能名>_yyyyMMddHHmmss.zip，保留历史包链接。"""
+    """把旧格式压缩包迁移为 <技能名>_yyyyMMdd_HHmmss.zip，保留历史包链接。"""
     changed = False
 
     def fix_entry(entry, name):
         nonlocal changed
         old_zip = entry.get("zip", "")
+        if not old_zip or ZIP_NAME_RE.match(old_zip):
+            return
         m = LEGACY_ZIP_RE.match(old_zip)
         if not m:
             return
-        new_zip = "{}_{}{}.zip".format(name, m.group("date"), m.group("time"))
+        new_zip = "{}_{}_{}.zip".format(name, m.group("date"), m.group("time"))
         old_path = os.path.join(dst_root, name, old_zip)
         new_path = os.path.join(dst_root, name, new_zip)
         if os.path.isfile(old_path) and not os.path.exists(new_path):
@@ -147,9 +149,9 @@ def migrate_legacy_zips(manifest, dst_root):
 
 
 def next_zip_name(name, skill_dst, now):
-    """生成 <技能名>_yyyyMMddHHmmss.zip；同秒冲突时顺延秒数，始终严格保持格式。"""
+    """生成 <技能名>_yyyyMMdd_HHmmss.zip；同秒冲突时顺延秒数，始终严格保持格式。"""
     for offset in range(60):
-        ts = (now + timedelta(seconds=offset)).strftime("%Y%m%d%H%M%S")
+        ts = (now + timedelta(seconds=offset)).strftime("%Y%m%d_%H%M%S")
         candidate = "{}_{}.zip".format(name, ts)
         if not os.path.exists(os.path.join(skill_dst, candidate)):
             return candidate
@@ -157,7 +159,7 @@ def next_zip_name(name, skill_dst, now):
 
 
 def zip_pack_date(zip_name):
-    m = re.search(r"_(\d{4})(\d{2})(\d{2})\.zip$", zip_name)
+    m = re.search(r"_(\d{4})(\d{2})(\d{2})_\d{6}\.zip$", zip_name)
     return "{}-{}-{}".format(m.group(1), m.group(2), m.group(3)) if m else ""
 
 
@@ -266,7 +268,7 @@ def main():
 
     manifest = load_manifest(manifest_path, source_repo)
     if migrate_legacy_zips(manifest, dst_root):
-        print("已将旧格式压缩包迁移为 <技能名>_yyyyMMddHHmmss.zip")
+        print("已将旧格式压缩包迁移为 <技能名>_yyyyMMdd_HHmmss.zip")
     sources = manifest.setdefault("sources", {})
     src_state = sources.setdefault(source_repo, {"last_source_commit": None, "skills": {}})
     src_state.setdefault("skills", {})
@@ -341,7 +343,7 @@ def main():
         if key not in valid:
             del src_state["skills"][key]
 
-    # 校验所有当前与历史压缩包名均符合 <技能名>_yyyyMMddHHmmss.zip
+    # 校验所有当前与历史压缩包名均符合 <技能名>_yyyyMMdd_HHmmss.zip
     for src in manifest.get("sources", {}).values():
         for rec in src.get("skills", {}).values():
             for entry in [rec] + list(rec.get("history", []) or []):
