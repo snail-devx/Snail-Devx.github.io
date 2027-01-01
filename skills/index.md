@@ -29,9 +29,11 @@ nav_order: 1
 
 ### [Snail.NET](https://github.com/snail-devx/Snail.NET)
 
-- **Snail.NET**：[snail-net_20270101220451.zip](snail-net/snail-net_20270101220451.zip)（83.4 KB，2027-01-01）
+- **Snail.NET**：[snail-net_20270101221136.zip](snail-net/snail-net_20270101221136.zip)（83.2 KB）
   - 更新说明：
     - `9a5221f` docs: 新增 snail-net 外部使用技能与 WebApi 基架物料
+  - 历史版本：
+    - [snail-net_20270101220451.zip](snail-net/snail-net_20270101220451.zip)（2027-01-01；更新说明：`9a5221f` docs: 新增 snail-net 外部使用技能与 WebApi 基架物料）
 
 > 压缩包按来源仓库分章节、按技能名分目录存放并保留历史版本；下载链接始终指向最新包，「更新说明」取自来源仓库对应技能的提交消息。
 
