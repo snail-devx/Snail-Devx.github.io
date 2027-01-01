@@ -42,11 +42,15 @@ nav_order: 2
 
 前置条件：Snail.NET 仓库需配置 Actions Secret `PAGES_SYNC_TOKEN`（fine-grained PAT，仅授权本站 `Snail-Devx.github.io`，`Contents: Read and write`）。也可在 Snail.NET 的 **Actions → Sync docs to GitHub Pages → Run workflow** 手动触发。
 
+## Snail.NET 技能自动同步
+
+`skills/` 下的技能压缩包由 [Snail.NET](https://github.com/snail-devx/Snail.NET) 仓库的 `.github/workflows/sync-skill.yml` 推送同步：`Snail.NET/skills/**` 推送到 `main` 后触发，调用本站 `scripts/prepare-skills.py` 将每个含 `SKILL.md` 的技能目录打包为 `<技能名>.zip`（排除 `obj/`、`bin/` 等编译产物）放到 `skills/`，并幂等更新 `skills/index.md` 中 `<!-- skills-downloads:start -->` 与 `<!-- skills-downloads:end -->` 之间的下载链接。与文档同步共用 `PAGES_SYNC_TOKEN` 及并发组 `sync-to-pages`，避免同时推送冲突。也可在 Snail.NET 的 **Actions → Sync skills to GitHub Pages → Run workflow** 手动触发。
+
 ## 日常更新
 
 ```bash
 git add .
-git commit -m "update site"
+git commit -m "更新站点内容"
 git push
 ```
 
