@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
 """将上游 skills/<name>/ 打包为带时间戳的 zip，放入 Pages 仓库 skills/<name>/ 目录，
-并幂等更新 skills/index.md 的下载区块。
+并幂等更新 skills/index.md 的下载区块（按来源仓库分章节，附提交消息作为更新说明）。
 
 用法：
-    python scripts/prepare-skills.py <上游 skills 目录> <Pages skills 目录>
+    python scripts/prepare-skills.py <上游 skills 目录> <Pages skills 目录> \
+        [--source-repo owner/repo] [--sync-info path]
+
+--sync-info 为 collect-skill-commits.py 生成的 JSON，包含 source_repo、head_commit 与各技能提交消息。
 """
 
+import argparse
 import hashlib
 import json
 import os
@@ -21,6 +25,8 @@ START = "<!-- skills-downloads:start -->"
 END = "<!-- skills-downloads:end -->"
 MANIFEST = ".skills-manifest.json"
 FIXED_TIME = (1980, 1, 1, 0, 0, 0)  # 固定 zip 条目时间戳，保证相同内容产出相同文件
+DEFAULT_SOURCE = "snail-devx/Snail.NET"
+HISTORY_LIMIT = 10
 
 
 def iter_files(skill_dir):
@@ -84,11 +90,121 @@ def fm_scalar(fm, key):
     return " ".join(p for p in parts if p).strip("\"'")
 
 
+def load_manifest(path, default_source):
+    """读取清单，兼容旧版平铺结构（顶层键为技能名），迁移到按来源仓库分组的 v2 结构。"""
+    raw = {}
+    if os.path.isfile(path):
+        try:
+            with open(path, encoding="utf-8") as f:
+                raw = json.load(f)
+        except (ValueError, OSError):
+            raw = {}
+    if not isinstance(raw, dict):
+        raw = {}
+    if "sources" in raw and isinstance(raw["sources"], dict):
+        return raw
+    migrated = {"version": 2, "sources": {default_source: {"last_source_commit": None, "skills": {}}}}
+    for name, rec in raw.items():
+        if isinstance(rec, dict) and rec.get("zip"):
+            migrated["sources"][default_source]["skills"][name] = {
+                "zip": rec.get("zip", ""),
+                "hash": rec.get("hash", ""),
+                "date": rec.get("date", ""),
+                "display": name,
+                "notes": [],
+                "history": [],
+            }
+    return migrated
+
+
+def normalize_notes(value):
+    if isinstance(value, str):
+        return [value.strip()] if value.strip() else []
+    if isinstance(value, list):
+        return [str(x).strip() for x in value if str(x).strip()]
+    return []
+
+
+def md_text(text):
+    """转义提交消息中的 Markdown 特殊字符，避免破坏列表结构。"""
+    return re.sub(r"([*_\[\]<>|`])", r"\\\1", str(text).strip())
+
+
+def format_commit(line):
+    parts = str(line).strip().split(" ", 1)
+    if len(parts) == 2 and re.fullmatch(r"[0-9a-fA-F]{4,40}", parts[0]):
+        return "`{}` {}".format(parts[0], md_text(parts[1]))
+    return md_text(line)
+
+
+def render_block(manifest):
+    lines = ["## 来源仓库", ""]
+    sources = manifest.get("sources", {})
+    if not sources:
+        lines.append("暂无可下载技能。")
+        lines.append("")
+        return "\n".join(lines)
+
+    for source_repo in sorted(sources):
+        repo_name = source_repo.split("/")[-1] or source_repo
+        lines.append("### [{}](https://github.com/{})".format(repo_name, source_repo))
+        lines.append("")
+        skills = sources[source_repo].get("skills", {})
+        if not skills:
+            lines.append("暂无可下载技能。")
+            lines.append("")
+            continue
+        for name in sorted(skills):
+            rec = skills[name]
+            zip_name = rec.get("zip", "")
+            if not zip_name:
+                continue
+            display = rec.get("display") or name
+            zip_rel = "{}/{}".format(name, zip_name)
+            meta = []
+            size_kb = rec.get("size_kb")
+            if size_kb is not None:
+                meta.append("{:.1f} KB".format(size_kb))
+            if rec.get("date"):
+                meta.append(rec["date"])
+            meta_text = "（{}）".format("，".join(meta)) if meta else ""
+            lines.append("- **{}**：[{}]({}){}".format(md_text(display), zip_name, zip_rel, meta_text))
+            notes = normalize_notes(rec.get("notes"))
+            if notes:
+                lines.append("  - 更新说明：")
+                for note in notes:
+                    lines.append("    - {}".format(format_commit(note)))
+            history = rec.get("history", [])
+            if isinstance(history, list) and history:
+                lines.append("  - 历史版本：")
+                for h in history[-HISTORY_LIMIT:][::-1]:
+                    h_zip = h.get("zip", "")
+                    if not h_zip:
+                        continue
+                    h_notes = normalize_notes(h.get("notes"))
+                    h_meta = []
+                    if h.get("date"):
+                        h_meta.append(h["date"])
+                    if h_notes:
+                        h_meta.append("更新说明：{}".format(" / ".join(format_commit(n) for n in h_notes)))
+                    h_meta_text = "（{}）".format("；".join(h_meta)) if h_meta else ""
+                    lines.append("    - [{}]({}/{}){}".format(h_zip, name, h_zip, h_meta_text))
+        lines.append("")
+
+    lines.append("> 压缩包按来源仓库分章节、按技能名分目录存放并保留历史版本；下载链接始终指向最新包，「更新说明」取自来源仓库对应技能的提交消息。")
+    lines.append("")
+    return "\n".join(lines)
+
+
 def main():
-    if len(sys.argv) != 3:
-        print("用法: python prepare-skills.py <上游 skills 目录> <Pages skills 目录>")
-        sys.exit(2)
-    src_root, dst_root = sys.argv[1], sys.argv[2]
+    parser = argparse.ArgumentParser(description="打包技能并更新 Pages 技能文档")
+    parser.add_argument("src_root", help="上游 skills 目录")
+    parser.add_argument("dst_root", help="Pages skills 目录")
+    parser.add_argument("--source-repo", default=DEFAULT_SOURCE, help="来源仓库 owner/repo")
+    parser.add_argument("--sync-info", help="collect-skill-commits.py 生成的 JSON 路径")
+    args = parser.parse_args()
+
+    src_root, dst_root = args.src_root, args.dst_root
     if not os.path.isdir(src_root):
         print("上游目录不存在: {}".format(src_root))
         sys.exit(1)
@@ -96,18 +212,24 @@ def main():
     index_path = os.path.join(dst_root, "index.md")
     manifest_path = os.path.join(dst_root, MANIFEST)
 
-    manifest = {}
-    if os.path.isfile(manifest_path):
-        try:
-            with open(manifest_path, encoding="utf-8") as f:
-                manifest = json.load(f)
-        except (ValueError, OSError):
-            manifest = {}
+    sync_info = {}
+    if args.sync_info:
+        with open(args.sync_info, encoding="utf-8") as f:
+            sync_info = json.load(f)
+    source_repo = sync_info.get("source_repo") or args.source_repo or DEFAULT_SOURCE
+    head_commit = sync_info.get("head_commit") or ""
+    notes_by_skill = sync_info.get("skills", {}) if isinstance(sync_info.get("skills"), dict) else {}
+
+    manifest = load_manifest(manifest_path, source_repo)
+    sources = manifest.setdefault("sources", {})
+    src_state = sources.setdefault(source_repo, {"last_source_commit": None, "skills": {}})
+    src_state.setdefault("skills", {})
+    if head_commit:
+        src_state["last_source_commit"] = head_commit
 
     now = datetime.now(timezone(timedelta(hours=8)))
     stamp = now.strftime("%Y%m%d-%H%M%S")
     today = now.strftime("%Y-%m-%d")
-    entries = []
 
     for name in sorted(os.listdir(src_root)):
         skill_dir = os.path.join(src_root, name)
@@ -117,7 +239,7 @@ def main():
 
         digest = content_hash(skill_dir)
         skill_dst = os.path.join(dst_root, name)
-        record = manifest.get(name, {})
+        record = src_state["skills"].get(name, {})
         zip_name = record.get("zip", "")
         zip_path = os.path.join(skill_dst, zip_name) if zip_name else ""
         reused = (
@@ -125,25 +247,46 @@ def main():
             and zip_name
             and os.path.isfile(zip_path)
         )
+        notes = normalize_notes(notes_by_skill.get(name, []))
+        fm = parse_front_matter(open(skill_md, encoding="utf-8").read())
+        display = fm_scalar(fm, "display-name") or fm_scalar(fm, "name") or name
 
         if reused:
             pack_date = record.get("date", today)
+            if not record.get("notes") and notes:
+                record["notes"] = notes
+            print("复用: {}/{}".format(name, zip_name))
         else:
             os.makedirs(skill_dst, exist_ok=True)
-            zip_name = "{}-{}.zip".format(name, stamp)
-            zip_path = os.path.join(skill_dst, zip_name)
-            if os.path.exists(zip_path):
-                zip_name = "{}-{}-{}.zip".format(name, stamp, now.strftime("%f")[:3])
-                zip_path = os.path.join(skill_dst, zip_name)
-            zip_skill(skill_dir, zip_path, name)
-            manifest[name] = {"zip": zip_name, "hash": digest, "date": today}
+            new_zip = "{}-{}.zip".format(name, stamp)
+            new_path = os.path.join(skill_dst, new_zip)
+            if os.path.exists(new_path):
+                new_zip = "{}-{}-{}.zip".format(name, stamp, now.strftime("%f")[:3])
+                new_path = os.path.join(skill_dst, new_zip)
+            zip_skill(skill_dir, new_path, name)
+            history = list(record.get("history", []))
+            if zip_name and record.get("hash"):
+                history.append({
+                    "zip": zip_name,
+                    "date": record.get("date", ""),
+                    "notes": normalize_notes(record.get("notes")),
+                })
+            record = {
+                "zip": new_zip,
+                "hash": digest,
+                "date": today,
+                "display": display,
+                "notes": notes,
+                "history": history,
+                "size_kb": round(os.path.getsize(new_path) / 1024, 1),
+            }
             pack_date = today
+            print("打包: {}/{} ({})".format(name, new_zip, digest[:8]))
 
-        fm = parse_front_matter(open(skill_md, encoding="utf-8").read())
-        display = fm_scalar(fm, "display-name") or fm_scalar(fm, "name") or name
-        size_kb = os.path.getsize(zip_path) / 1024
-        entries.append((display, name, zip_name, size_kb, pack_date))
-        print("{}: {}/{} ({})".format("复用" if reused else "打包", name, zip_name, digest[:8]))
+        record["display"] = display
+        if record.get("size_kb") is None:
+            record["size_kb"] = round(os.path.getsize(zip_path) / 1024, 1)
+        src_state["skills"][name] = record
 
     # 迁移：清理旧版平铺在 skills/ 根目录下的 <name>.zip
     for filename in os.listdir(dst_root):
@@ -151,29 +294,19 @@ def main():
         if filename.endswith(".zip") and os.path.isfile(path):
             os.remove(path)
     # 清理上游已移除技能的清单条目（历史 zip 保留）
-    valid = {e[1] for e in entries}
-    for key in list(manifest.keys()):
+    valid = set()
+    for entry in os.listdir(src_root):
+        if os.path.isfile(os.path.join(src_root, entry, "SKILL.md")):
+            valid.add(entry)
+    for key in list(src_state["skills"].keys()):
         if key not in valid:
-            del manifest[key]
+            del src_state["skills"][key]
 
     with open(manifest_path, "w", encoding="utf-8", newline="\n") as f:
         json.dump(manifest, f, ensure_ascii=False, indent=2, sort_keys=True)
         f.write("\n")
 
-    lines = ["## 可下载技能", ""]
-    if entries:
-        for display, name, zip_name, size_kb, pack_date in entries:
-            lines.append(
-                "- **{}**：[{}]({}/{})（{:.1f} KB，{}，含 `SKILL.md`、`references/`、`assets/`）".format(
-                    display, zip_name, name, zip_name, size_kb, pack_date
-                )
-            )
-    else:
-        lines.append("暂无可下载技能。")
-    lines.append("")
-    lines.append("> 压缩包按技能名分目录存放并保留历史版本，下载链接始终指向最新打包结果（由 Snail.NET 仓库自动更新）。")
-    block = "\n".join(lines)
-
+    block = render_block(manifest)
     old = open(index_path, encoding="utf-8").read() if os.path.isfile(index_path) else ""
     if START in old and END in old:
         before, rest = old.split(START, 1)

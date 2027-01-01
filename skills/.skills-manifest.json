@@ -1,7 +1,21 @@
 {
-  "snail-net": {
-    "date": "2027-01-01",
-    "hash": "bcca0ddcf2bd2253b004020021f8f47a820bc5eac5d520103a90c9d004eb68d5",
-    "zip": "snail-net-20270101-220451.zip"
-  }
+  "sources": {
+    "snail-devx/Snail.NET": {
+      "last_source_commit": "6a6b24719d99d720bb5b2067f465d7e9c4eba8f7",
+      "skills": {
+        "snail-net": {
+          "date": "2027-01-01",
+          "display": "Snail.NET",
+          "hash": "bcca0ddcf2bd2253b004020021f8f47a820bc5eac5d520103a90c9d004eb68d5",
+          "history": [],
+          "notes": [
+            "9a5221f docs: 新增 snail-net 外部使用技能与 WebApi 基架物料"
+          ],
+          "size_kb": 83.4,
+          "zip": "snail-net-20270101-220451.zip"
+        }
+      }
+    }
+  },
+  "version": 2
 }
