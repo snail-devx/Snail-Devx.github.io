@@ -23,3 +23,11 @@ nav_order: 1
 
 正文……
 ```
+
+<!-- skills-downloads:start -->
+## 可下载技能
+
+- **Snail.NET**：[snail-net.zip](snail-net.zip)（83.4 KB，含 `SKILL.md`、`references/`、`assets/`）
+
+> 最近同步：2027-01-01，由 Snail.NET 仓库自动打包更新。
+<!-- skills-downloads:end -->
