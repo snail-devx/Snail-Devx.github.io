@@ -107,8 +107,8 @@
 
   .tray{width:100%;background:rgba(255,255,255,.9);border-radius:22px;padding:12px 8px;box-shadow:var(--shadow);border:3px solid #fff}
   .tray-label{font-size:12px;color:var(--muted);text-align:center;margin:0 0 9px;font-weight:700}
-  .tray-items{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-flex-wrap:wrap;flex-wrap:wrap}
-  .tool{width:74px;height:74px;max-width:74px;margin:4px;border-radius:16px;border:3px solid #F4E2D0;
+  .tray-items{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-flex-wrap:nowrap;flex-wrap:nowrap}
+  .tool{width:74px;height:74px;max-width:74px;margin:2px;border-radius:16px;border:3px solid #F4E2D0;
     background:#FFFBF6;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;
     cursor:pointer;position:relative;transition:.15s;touch-action:none}
   .tool .pic{width:76%;height:76%}
@@ -182,14 +182,15 @@
   body.wide .app>*{margin-bottom:8px}
   body.wide .topbar{width:100%;margin-bottom:10px}
   body.wide .board-wrap{position:absolute;left:12px;top:72px;margin:0}
-  body.wide .toolbar,body.wide .tip,body.wide .tray,body.wide .actions,body.wide .msg,body.wide .help{margin-left:540px;width:400px}
+  body.wide .toolbar,body.wide .tip,body.wide .actions,body.wide .msg,body.wide .help{margin-left:540px;width:400px}
   body.wide .toolbar{margin-top:0}
   body.wide .row-top,body.wide .row-sub{margin:3px 0}
   body.wide .deco.d2{display:none}
   body.wide .row-sub .seg button{font-size:15px}
   body.wide .row-sub .icon-btn.primary{font-size:15px;padding:0 16px}
   body.wide .tip{padding:7px 10px;font-size:13px}
-  body.wide .tray{padding:10px 6px}
+  body.wide .tray{position:absolute;padding:10px 6px;margin:0}
+  body.wide .tray-label{margin:0 0 6px}
   body.wide .help{margin-top:4px}
   @media(max-width:380px){
     .brand h1{font-size:20px}.seg button{padding:6px 9px;font-size:12px}
@@ -249,8 +250,8 @@
 
   <div class="actions">
     <button class="action-btn hint" id="hintBtn">💡 帮帮我</button>
-    <button class="action-btn undo" id="undoBtn">↩ 退一步</button>
     <button class="action-btn clear" id="clearBtn">🧽 擦掉重来</button>
+    <button class="action-btn undo" id="undoBtn">↩ 退一步</button>
   </div>
 
   <div class="msg" id="msg"></div>
@@ -560,21 +561,31 @@
     // 棋盘固定大小（仅受可用宽度限制，不按屏幕高度压缩）
     const availW=(wide?520:Math.min(vw,520)-padL-padR)-extraW;
     const px=Math.max(180,Math.min(availW,maxPx));
-    const toolPx=N===3?(compact?84:92):(N<=5?(compact?68:74):(N<=7?(compact?56:60):(compact?46:50)));
-    trayEl.setAttribute("data-toolpx",String(toolPx));
     boardEl.style.width=px+"px";boardEl.style.maxWidth=maxPx+"px";
     boardEl.style.height=px+"px";boardEl.style.maxHeight=maxPx+"px";
-    // 横屏两栏：右侧区域紧贴棋盘，充分利用整行宽度
-    const rightEls=[document.querySelector(".toolbar"),tipEl,document.querySelector(".tray"),document.querySelector(".actions"),msgEl,document.querySelector(".help")];
+    const wrapW=wrap.offsetWidth||(px+extraW),wrapH=wrap.offsetHeight||(px+extraW);
+    // 图案托盘与棋盘同宽，图标与棋盘格子同尺寸，N 个一行放全
+    const trayBox=trayEl.parentNode,ts=getStyle(trayBox);
+    const trayPad=pxOf(ts&&ts.paddingLeft)+pxOf(ts&&ts.paddingRight)+pxOf(ts&&ts.borderLeftWidth)+pxOf(ts&&ts.borderRightWidth);
+    const boardPad=pxOf(bs&&bs.paddingLeft)+pxOf(bs&&bs.paddingRight);
+    const cellInner=(px-boardPad)/N;
+    const toolPx=Math.max(24,Math.min(Math.floor(cellInner),Math.floor((wrapW-trayPad-4*N)/N)));
+    trayBox.style.width=wrapW+"px";
+    trayEl.setAttribute("data-toolpx",String(toolPx));
+    // 横屏两栏：棋盘与托盘在左列，工具栏/提示/操作按钮在右列
+    const rightEls=[document.querySelector(".toolbar"),tipEl,document.querySelector(".actions"),msgEl,document.querySelector(".help")];
     if(wide){
-      const wrapW=wrap.offsetWidth||(px+30);
       const leftEdge=padL+wrapW+20;
       const rightW=Math.max(300,app.clientWidth-padL-padR-leftEdge);
+      trayBox.style.left=padL+"px";
+      trayBox.style.top=(72+wrapH+12)+"px";
+      trayBox.style.margin="0";
       for(let i=0;i<rightEls.length;i++){
         rightEls[i].style.marginLeft=leftEdge+"px";
         rightEls[i].style.width=rightW+"px";
       }
     }else{
+      trayBox.style.left="";trayBox.style.top="";trayBox.style.margin="";
       for(let i=0;i<rightEls.length;i++){
         rightEls[i].style.marginLeft="";
         rightEls[i].style.width="";
