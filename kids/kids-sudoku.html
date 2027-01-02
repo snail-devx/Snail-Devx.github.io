@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>小小数独 · 给小朋友的图案游戏</title>
+<style>
+  :root{
+    --bg1:#FFF7E8; --bg2:#FFE9F0; --ink:#4A3B35; --muted:#9A857C;
+    --card:#FFFFFF; --line:#F0DFCF; --accent:#FF8A65; --accent2:#4DB6AC;
+    --softA:#FFF1E3; --softB:#FFF9F1; --warn:#FFB74D;
+    --shadow:0 10px 30px rgba(180,120,80,.14);
+  }
+  *{-webkit-box-sizing:border-box;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;min-height:100%}
+  body{
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+    color:var(--ink);
+    background:linear-gradient(160deg,var(--bg1) 0%,#FFF3E6 48%,var(--bg2) 100%);
+    min-height:100vh;overflow-x:hidden;
+    display:-webkit-box;display:-webkit-flex;display:flex;-webkit-justify-content:center;justify-content:center;
+  }
+  .deco{position:fixed;pointer-events:none;opacity:.55;z-index:0}
+  .deco.d1{top:24px;left:5%;font-size:44px;animation:float 6s ease-in-out infinite}
+  .deco.d2{top:120px;right:6%;font-size:36px;animation:float 7s ease-in-out infinite 1s}
+  .deco.d3{bottom:60px;left:8%;font-size:40px;animation:float 8s ease-in-out infinite 2s}
+  .deco.d4{bottom:40px;right:7%;font-size:34px;animation:float 7s ease-in-out infinite .5s}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-14px) rotate(6deg)}}
+
+  .app{position:relative;z-index:1;width:100%;max-width:520px;padding:18px 16px 34px;
+    display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-orient:vertical;-webkit-flex-direction:column;flex-direction:column;-webkit-box-align:center;-webkit-align-items:center;align-items:center}
+  .app>*{margin-bottom:12px}
+  .app>*:last-child{margin-bottom:0}
+  .topbar{width:100%;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between}
+  .brand{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center}
+  .brand-icon{width:46px;height:46px;margin-right:10px;border-radius:16px;background:linear-gradient(135deg,#FFB74D,#FF8A65);
+    display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;
+    font-size:26px;box-shadow:0 6px 16px rgba(255,138,101,.35)}
+  .brand h1{font-size:24px;margin:0;letter-spacing:1px;line-height:1.15}
+  .brand p{font-size:12px;margin:2px 0 0;color:var(--muted)}
+  .star-badge{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;background:#FFF6D6;border:2px solid #FFE08A;
+    border-radius:999px;padding:7px 13px;font-weight:800;font-size:17px;color:#C98A18;box-shadow:0 4px 10px rgba(230,180,60,.18)}
+  .star-badge .star{font-size:20px;margin-right:5px}
+
+  .toolbar{width:100%;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center}
+  .toolbar>*{margin:4px}
+  .seg{display:-webkit-box;display:-webkit-flex;display:flex;background:rgba(255,255,255,.85);border:2px solid var(--line);border-radius:999px;padding:3px;box-shadow:0 3px 10px rgba(180,120,80,.07)}
+  .seg button{border:0;background:transparent;color:var(--muted);font-weight:700;font-size:13px;padding:7px 12px;margin:0 1px;border-radius:999px;cursor:pointer;transition:.18s;font-family:inherit}
+  .seg button.on{background:var(--accent);color:#fff;box-shadow:0 3px 8px rgba(255,138,101,.35)}
+  .row-top{width:100%;margin:4px 0;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center}
+  .switchers{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;margin-left:4px;-webkit-flex-shrink:0;flex-shrink:0}
+  .icon-btn.big{width:46px;height:46px;font-size:22px;margin:0 2px}
+  #sizeSeg{flex:1 1 auto;border-radius:18px;padding:4px;
+    display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;
+    -webkit-box-pack:center;-webkit-justify-content:center;justify-content:center}
+  #sizeSeg button{min-width:44px;height:44px;padding:0 8px;margin:1px;line-height:44px;
+    font-size:18px;font-weight:800;border-radius:12px;text-align:center}
+  .icon-btn{width:38px;height:38px;border-radius:50%;border:2px solid var(--line);background:#fff;cursor:pointer;
+    font-size:18px;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;
+    box-shadow:0 3px 10px rgba(180,120,80,.07);transition:.18s}
+  .icon-btn:active{transform:scale(.92)}
+  .icon-btn.off{opacity:.45}
+  .icon-btn.primary{background:var(--accent2);border-color:var(--accent2);color:#fff;font-weight:800;font-size:14px;width:auto;border-radius:999px;padding:0 14px}
+
+  .tip{font-size:14px;color:#8B6F63;background:rgba(255,255,255,.75);border:2px dashed #F2DDC7;
+    border-radius:16px;padding:8px 14px;text-align:center;line-height:1.5;width:100%}
+  .tip b{color:var(--accent)}
+
+  .board-wrap{position:relative;background:var(--card);border-radius:26px;padding:12px;box-shadow:var(--shadow);border:3px solid #fff}
+  .board{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;
+    width:84vw;max-width:368px;height:84vw;max-height:368px;
+    background:#EEDBC7;border-radius:18px;padding:5px}
+  .cell{position:relative;border:3px solid #EEDBC7;border-radius:11px;cursor:pointer;
+    display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;
+    transition:transform .14s,background .18s,box-shadow .18s;user-select:none;-webkit-user-select:none;overflow:hidden}
+  .cell.bandA{background:var(--softA)} .cell.bandB{background:var(--softB)}
+  .cell.given{background:#FFE7D1;cursor:default}
+  .cell.given.bandB{background:#FFEDDD}
+  .cell.peer{box-shadow:0 0 0 3px #B2DFDB inset}
+  .cell.selected{box-shadow:0 0 0 4px var(--accent2) inset;transform:scale(1.02);z-index:2}
+  .cell.conflict{background:#FFE0B2 !important;animation:shake .36s ease}
+  .cell.pop{animation:pop .35s ease}
+  .cell.hint{animation:hintGlow 1s ease}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+  @keyframes pop{0%{transform:scale(.72)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+  @keyframes hintGlow{0%,100%{background:var(--softA)}50%{background:#C8E6C9}}
+  .pic{width:82%;height:82%;object-fit:contain;display:block;pointer-events:none}
+  .emoji{line-height:1;pointer-events:none}
+  .cell .num{font-weight:900;line-height:1;pointer-events:none}
+  .cell .dots{display:-webkit-box;display:-webkit-flex;display:flex;position:absolute;bottom:7px;pointer-events:none}
+  .cell .dots i{width:5px;height:5px;margin:0 1px;border-radius:50%;background:#FFAB91;display:block}
+  .cell .badge{position:absolute;top:4px;right:5px;width:7px;height:7px;border-radius:50%;background:#FFAB91}
+  .board[data-n="3"] .pic{width:84%;height:84%}
+  .board[data-n="3"] .cell{border-radius:14px}
+  .board[data-n="3"] .cell .dots{bottom:12px}
+  .board[data-n="3"] .cell .dots i{width:8px;height:8px;margin:0 2px}
+  .board[data-n="3"] .cell .badge{top:6px;right:7px;width:10px;height:10px}
+  .tray[data-n="3"] .tool .dots i{width:6px;height:6px;margin:0 2px}
+
+  .tray{width:100%;background:rgba(255,255,255,.9);border-radius:22px;padding:12px 8px;box-shadow:var(--shadow);border:3px solid #fff}
+  .tray-label{font-size:12px;color:var(--muted);text-align:center;margin:0 0 9px;font-weight:700}
+  .tray-items{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-flex-wrap:wrap;flex-wrap:wrap}
+  .tool{width:74px;height:74px;max-width:74px;margin:4px;border-radius:16px;border:3px solid #F4E2D0;
+    background:#FFFBF6;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;
+    cursor:pointer;position:relative;transition:.15s;touch-action:none}
+  .tool .pic{width:76%;height:76%}
+  .tool .num{font-weight:900;line-height:1}
+  .tool .dots{position:absolute;bottom:5px;display:-webkit-box;display:-webkit-flex;display:flex}
+  .tool .dots i{width:4px;height:4px;margin:0 1px;border-radius:50%;background:#FFAB91;display:block}
+  .tool:hover{transform:translateY(-3px)}
+  .tool.active{border-color:var(--accent2);background:#E0F2F1;box-shadow:0 0 0 4px rgba(77,182,172,.22);transform:translateY(-4px)}
+
+  .actions{width:100%;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center}
+  .action-btn{border:0;border-radius:999px;padding:10px 18px;margin:4px 5px;font-size:14px;font-weight:800;font-family:inherit;
+    cursor:pointer;transition:.16s;box-shadow:0 5px 14px rgba(180,120,80,.16)}
+  .action-btn:active{transform:scale(.95)}
+  .action-btn.hint{background:#FFF0C2;color:#B77B12}
+  .action-btn.undo{background:#E0F2F1;color:#2E8B83;border:2px solid #B2DFDB}
+  .action-btn.clear{background:#FFF;color:#9A857C;border:2px solid var(--line)}
+
+  .msg{min-height:30px;text-align:center;font-size:16px;font-weight:800;color:var(--accent2);transition:.2s}
+  .msg.show{animation:pop .35s ease}
+
+  .overlay{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(74,59,53,.42);display:none;
+    -webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;
+    z-index:20;padding:20px}
+  .overlay.show{display:-webkit-box;display:-webkit-flex;display:flex}
+  .modal{background:#fff;border-radius:30px;padding:30px 26px;text-align:center;max-width:340px;width:100%;
+    box-shadow:0 20px 60px rgba(80,50,30,.28);animation:pop .45s ease}
+  .modal .big{font-size:64px;line-height:1}
+  .modal h2{font-size:26px;margin:12px 0 6px;color:var(--accent)}
+  .modal p{color:var(--muted);font-size:15px;margin:0 0 20px;line-height:1.6}
+  .modal .action-btn.hint{background:var(--accent);color:#fff;font-size:17px;padding:13px 30px}
+  .confetti{position:fixed;top:0;right:0;bottom:0;left:0;pointer-events:none;z-index:25;overflow:hidden}
+  .confetti i{position:absolute;top:-20px;font-size:22px;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.3}}
+
+  .help{font-size:12px;color:var(--muted);text-align:center;line-height:1.6;max-width:400px}
+  @media(max-width:380px){
+    .brand h1{font-size:20px}.seg button{padding:6px 9px;font-size:12px}
+    .board[data-n="3"] .cell{border-width:3px;border-radius:11px}
+    .board[data-n="3"] .cell .dots{bottom:8px}
+    .board[data-n="3"] .cell .dots i{width:6px;height:6px}
+  }
+</style>
+</head>
+<body>
+<div class="deco d1">☁️</div><div class="deco d2">⭐</div>
+<div class="deco d3">🌈</div><div class="deco d4">🎈</div>
+
+<div class="app">
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-icon">🧩</div>
+      <div><h1>小小数独</h1><p id="subTitle">4×4 · 找一找，摆一摆，不重复</p></div>
+    </div>
+    <div class="star-badge" title="得到的小星星"><span class="star">⭐</span><span id="starCount">0</span></div>
+  </div>
+
+  <div class="toolbar">
+    <div class="row-top">
+      <div class="seg" id="sizeSeg"></div>
+      <div class="switchers">
+        <button class="icon-btn big" id="soundBtn" title="音效开关">🔊</button>
+        <button class="icon-btn big" id="voiceBtn" title="语音表扬开关">🗣️</button>
+      </div>
+    </div>
+    <div class="seg" id="themeSeg">
+      <button data-theme="animals" class="on">🐶 小动物</button>
+      <button data-theme="fruits">🍎 水果</button>
+      <button data-theme="numbers">🔢 数字</button>
+    </div>
+    <div class="seg" id="diffSeg">
+      <button data-diff="easy" class="on">轻松</button>
+      <button data-diff="hard">挑战</button>
+    </div>
+    <button class="icon-btn primary" id="newBtn" title="换一题">↻ 新的一题</button>
+  </div>
+
+  <div class="tip" id="tip"></div>
+
+  <div class="board-wrap">
+    <div class="board" id="board"></div>
+  </div>
+
+  <div class="tray">
+    <p class="tray-label" id="trayLabel">点一个图案，再点空格子放进去 ✨</p>
+    <div class="tray-items" id="tray"></div>
+  </div>
+
+  <div class="actions">
+    <button class="action-btn hint" id="hintBtn">💡 帮帮我</button>
+    <button class="action-btn undo" id="undoBtn">↩ 退一步</button>
+    <button class="action-btn clear" id="clearBtn">🧽 擦掉重来</button>
+  </div>
+
+  <div class="msg" id="msg"></div>
+  <div class="help">3×3 适合刚开始的小朋友，4×4 适合 4 岁左右；6×6 到 10×10 适合大一点的孩子和大人。<br>没有时间限制，答错也不会扣分，可以先点图案再点格子，也可以反过来。</div>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <div class="big">🎉⭐🎉</div>
+    <h2>太棒啦！</h2>
+    <p>全部摆对啦，你真是个小小聪明豆！<br>奖励你一颗小星星 ⭐</p>
+    <button class="action-btn hint" id="againBtn">再玩一题 →</button>
+  </div>
+</div>
+<div class="confetti" id="confetti"></div>
+
+<script>
+(function(){
+  "use strict";
+  const NAMES = ["animals","fruits","numbers"];
+  const BOX = {3:[1,3],4:[2,2],5:[1,5],6:[2,3],7:[1,7],8:[2,4],9:[3,3],10:[2,5]};
+  const NUM_COLORS = ["#FF7043","#29B6F6","#66BB6A","#AB47BC","#FF9800","#EC407A","#26A69A","#5C6BC0","#8D6E63","#7E57C2"];
+  const EMOJI = {
+    animals:["🐶","🐱","🐰","🐻","🐼","🦊","🐸","🐨","🐯","🦁"],
+    fruits:["🍎","🍌","🍇","🍓","🍊","🍉","🍒","🍑","🥝","🍍"]
+  };
+  const ANIMAL_KEYS = ["dog","cat","rabbit","bear","panda","fox","frog","koala","tiger","lion"];
+  const FRUIT_KEYS = ["apple","banana","grape","strawberry","orange","watermelon","cherry","peach","kiwi","pineapple"];
+  const PRAISE = ["真棒呀！","太厉害啦！","答对咯！","好聪明哦！","完全正确！"];
+  const RETRY = ["再试一下哦～","看看旁边有没有一样的～","换个图案试试～"];
+  const VOICE_PRAISE = ["真棒！","太厉害啦！","答对咯！"];
+
+  /* ---------- 可爱图案（100×100 SVG） ---------- */
+  const SVGS = {
+    dog:`<svg viewBox="0 0 100 100"><ellipse cx="22" cy="52" rx="13" ry="24" fill="#B67A4C" transform="rotate(-14 22 52)"/><ellipse cx="78" cy="52" rx="13" ry="24" fill="#B67A4C" transform="rotate(14 78 52)"/><circle cx="50" cy="52" r="33" fill="#F7D9AE"/><ellipse cx="50" cy="66" rx="17" ry="13" fill="#FFF1DC"/><circle cx="38" cy="47" r="4.5" fill="#4A3B35"/><circle cx="62" cy="47" r="4.5" fill="#4A3B35"/><circle cx="39.5" cy="45.5" r="1.6" fill="#fff"/><circle cx="63.5" cy="45.5" r="1.6" fill="#fff"/><ellipse cx="50" cy="60" rx="6" ry="4.5" fill="#4A3B35"/><path d="M50 64 Q44 72 39 68 M50 64 Q56 72 61 68" stroke="#4A3B35" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="30" cy="57" r="4" fill="#FFB6A3" opacity=".7"/><circle cx="70" cy="57" r="4" fill="#FFB6A3" opacity=".7"/></svg>`,
+    cat:`<svg viewBox="0 0 100 100"><path d="M22 44 L25 16 L45 32 Z" fill="#FFA96B"/><path d="M78 44 L75 16 L55 32 Z" fill="#FFA96B"/><path d="M27 39 L29 23 L40 33 Z" fill="#FFD1C0"/><path d="M73 39 L71 23 L60 33 Z" fill="#FFD1C0"/><circle cx="50" cy="56" r="32" fill="#FFBE86"/><ellipse cx="50" cy="68" rx="16" ry="12" fill="#FFF3E6"/><circle cx="38" cy="52" r="4.5" fill="#4A3B35"/><circle cx="62" cy="52" r="4.5" fill="#4A3B35"/><circle cx="39.5" cy="50.5" r="1.6" fill="#fff"/><circle cx="63.5" cy="50.5" r="1.6" fill="#fff"/><path d="M46 64 L54 64 L50 68 Z" fill="#F27C7C"/><path d="M50 68 Q44 74 39 70 M50 68 Q56 74 61 70" stroke="#4A3B35" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M18 58 L34 60 M18 66 L34 64 M82 58 L66 60 M82 66 L66 64" stroke="#C98A55" stroke-width="2.2" stroke-linecap="round"/></svg>`,
+    rabbit:`<svg viewBox="0 0 100 100"><ellipse cx="37" cy="26" rx="10" ry="23" fill="#FFFDF9" stroke="#EADFD4" stroke-width="2" transform="rotate(-10 37 26)"/><ellipse cx="63" cy="26" rx="10" ry="23" fill="#FFFDF9" stroke="#EADFD4" stroke-width="2" transform="rotate(10 63 26)"/><ellipse cx="37" cy="27" rx="5" ry="15" fill="#FFC6D1" transform="rotate(-10 37 27)"/><ellipse cx="63" cy="27" rx="5" ry="15" fill="#FFC6D1" transform="rotate(10 63 27)"/><circle cx="50" cy="63" r="30" fill="#FFFDF9" stroke="#EADFD4" stroke-width="2"/><circle cx="39" cy="59" r="4.5" fill="#4A3B35"/><circle cx="61" cy="59" r="4.5" fill="#4A3B35"/><circle cx="40.5" cy="57.5" r="1.6" fill="#fff"/><circle cx="62.5" cy="57.5" r="1.6" fill="#fff"/><path d="M46 70 L54 70 L50 74 Z" fill="#F48FB1"/><path d="M50 74 Q45 80 40 77 M50 74 Q55 80 60 77" stroke="#4A3B35" stroke-width="2.3" fill="none" stroke-linecap="round"/><circle cx="29" cy="68" r="4.5" fill="#FFD6E0"/><circle cx="71" cy="68" r="4.5" fill="#FFD6E0"/></svg>`,
+    bear:`<svg viewBox="0 0 100 100"><circle cx="27" cy="30" r="13" fill="#B9855E"/><circle cx="73" cy="30" r="13" fill="#B9855E"/><circle cx="27" cy="30" r="7" fill="#E8C4A6"/><circle cx="73" cy="30" r="7" fill="#E8C4A6"/><circle cx="50" cy="55" r="32" fill="#C9966B"/><ellipse cx="50" cy="68" rx="17" ry="13" fill="#F6E2CC"/><circle cx="38" cy="50" r="4.5" fill="#4A3B35"/><circle cx="62" cy="50" r="4.5" fill="#4A3B35"/><circle cx="39.5" cy="48.5" r="1.6" fill="#fff"/><circle cx="63.5" cy="48.5" r="1.6" fill="#fff"/><ellipse cx="50" cy="63" rx="6" ry="4.5" fill="#4A3B35"/><path d="M50 67 Q45 73 40 70 M50 67 Q55 73 60 70" stroke="#4A3B35" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="29" cy="60" r="4" fill="#E8A398" opacity=".65"/><circle cx="71" cy="60" r="4" fill="#E8A398" opacity=".65"/></svg>`,
+    panda:`<svg viewBox="0 0 100 100"><circle cx="26" cy="30" r="13" fill="#4A3B35"/><circle cx="74" cy="30" r="13" fill="#4A3B35"/><circle cx="50" cy="55" r="33" fill="#FFFDF9" stroke="#E5DDD5" stroke-width="2"/><ellipse cx="37" cy="50" rx="9" ry="11" fill="#4A3B35" transform="rotate(-18 37 50)"/><ellipse cx="63" cy="50" rx="9" ry="11" fill="#4A3B35" transform="rotate(18 63 50)"/><circle cx="38" cy="49" r="3.6" fill="#fff"/><circle cx="62" cy="49" r="3.6" fill="#fff"/><ellipse cx="50" cy="65" rx="6" ry="4.5" fill="#4A3B35"/><path d="M50 69 Q45 75 40 72 M50 69 Q55 75 60 72" stroke="#4A3B35" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="27" cy="64" r="4" fill="#FFB6A3" opacity=".6"/><circle cx="73" cy="64" r="4" fill="#FFB6A3" opacity=".6"/></svg>`,
+    fox:`<svg viewBox="0 0 100 100"><path d="M20 46 L23 14 L47 33 Z" fill="#F27C3B"/><path d="M80 46 L77 14 L53 33 Z" fill="#F27C3B"/><path d="M25 40 L27 23 L41 34 Z" fill="#FFD8C2"/><path d="M75 40 L73 23 L59 34 Z" fill="#FFD8C2"/><path d="M18 44 Q50 29 82 44 Q80 72 50 86 Q20 72 18 44 Z" fill="#FF8A50"/><path d="M30 62 Q50 55 70 62 Q62 80 50 86 Q38 80 30 62 Z" fill="#FFF5EA"/><circle cx="37" cy="51" r="4.2" fill="#4A3B35"/><circle cx="63" cy="51" r="4.2" fill="#4A3B35"/><circle cx="38.5" cy="49.6" r="1.5" fill="#fff"/><circle cx="64.5" cy="49.6" r="1.5" fill="#fff"/><ellipse cx="50" cy="66" rx="5.5" ry="4" fill="#4A3B35"/></svg>`,
+    frog:`<svg viewBox="0 0 100 100"><circle cx="32" cy="33" r="14" fill="#81C784"/><circle cx="68" cy="33" r="14" fill="#81C784"/><circle cx="32" cy="33" r="9" fill="#fff"/><circle cx="68" cy="33" r="9" fill="#fff"/><circle cx="33" cy="33" r="4.2" fill="#4A3B35"/><circle cx="67" cy="33" r="4.2" fill="#4A3B35"/><circle cx="50" cy="61" r="30" fill="#81C784"/><path d="M28 66 Q50 80 72 66" stroke="#4A3B35" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="30" cy="60" r="4.5" fill="#FFAB91" opacity=".7"/><circle cx="70" cy="60" r="4.5" fill="#FFAB91" opacity=".7"/><ellipse cx="50" cy="52" rx="3" ry="2" fill="#5D9B60" opacity=".8"/></svg>`,
+    koala:`<svg viewBox="0 0 100 100"><circle cx="23" cy="40" r="18" fill="#B0BEC5"/><circle cx="77" cy="40" r="18" fill="#B0BEC5"/><circle cx="23" cy="40" r="10" fill="#F8C8D2"/><circle cx="77" cy="40" r="10" fill="#F8C8D2"/><circle cx="50" cy="57" r="31" fill="#CFD8DC"/><circle cx="37" cy="47" r="4.2" fill="#4A3B35"/><circle cx="63" cy="47" r="4.2" fill="#4A3B35"/><circle cx="38.5" cy="45.6" r="1.5" fill="#fff"/><circle cx="64.5" cy="45.6" r="1.5" fill="#fff"/><ellipse cx="50" cy="59" rx="10" ry="14" fill="#4A3B35"/><ellipse cx="47" cy="54" rx="2.4" ry="4" fill="#6D5C54" opacity=".7"/><path d="M50 73 Q45 78 41 75 M50 73 Q55 78 59 75" stroke="#4A3B35" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>`,
+    tiger:`<svg viewBox="0 0 100 100"><circle cx="27" cy="30" r="12" fill="#FFA726"/><circle cx="73" cy="30" r="12" fill="#FFA726"/><circle cx="27" cy="30" r="6" fill="#FFE0B2"/><circle cx="73" cy="30" r="6" fill="#FFE0B2"/><circle cx="50" cy="55" r="32" fill="#FFB74D"/><path d="M41 26 L45 40 L50 26 L55 40 L59 26" stroke="#4A3B35" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M19 50 L30 52 M19 60 L30 58 M81 50 L70 52 M81 60 L70 58" stroke="#4A3B35" stroke-width="3.2" stroke-linecap="round"/><ellipse cx="50" cy="68" rx="18" ry="13" fill="#FFF5EA"/><circle cx="38" cy="51" r="4.3" fill="#4A3B35"/><circle cx="62" cy="51" r="4.3" fill="#4A3B35"/><path d="M45 64 L55 64 L50 68 Z" fill="#E57373"/><path d="M50 68 Q45 74 40 71 M50 68 Q55 74 60 71" stroke="#4A3B35" stroke-width="2.3" fill="none" stroke-linecap="round"/></svg>`,
+    lion:`<svg viewBox="0 0 100 100"><g fill="#E68A2E"><circle cx="50" cy="16" r="14"/><circle cx="74" cy="25" r="14"/><circle cx="84" cy="49" r="14"/><circle cx="74" cy="74" r="14"/><circle cx="50" cy="84" r="14"/><circle cx="26" cy="74" r="14"/><circle cx="16" cy="49" r="14"/><circle cx="26" cy="25" r="14"/></g><circle cx="50" cy="51" r="29" fill="#FFD54F"/><circle cx="29" cy="33" r="7" fill="#E68A2E"/><circle cx="71" cy="33" r="7" fill="#E68A2E"/><circle cx="39" cy="48" r="4.3" fill="#4A3B35"/><circle cx="61" cy="48" r="4.3" fill="#4A3B35"/><ellipse cx="50" cy="63" rx="12" ry="9" fill="#FFF3E0"/><path d="M45 60 L55 60 L50 64 Z" fill="#4A3B35"/><path d="M50 64 Q45 70 41 67 M50 64 Q55 70 59 67" stroke="#4A3B35" stroke-width="2.3" fill="none" stroke-linecap="round"/></svg>`,
+    apple:`<svg viewBox="0 0 100 100"><path d="M50 30 Q52 18 60 14" stroke="#8D6E4C" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M53 25 Q66 14 76 24 Q66 34 53 25 Z" fill="#66BB6A"/><path d="M50 32 C36 22 18 30 20 52 C22 76 38 90 50 86 C62 90 78 76 80 52 C82 30 64 22 50 32 Z" fill="#F4514E"/><path d="M30 44 Q32 36 40 35" stroke="#FFB3AE" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`,
+    banana:`<svg viewBox="0 0 100 100"><path d="M20 34 C24 68 50 84 80 66 C66 78 38 80 24 58 C18 48 17 40 20 34 Z" fill="#FFCA28"/><path d="M20 34 C28 60 52 74 80 66 C60 73 34 62 25 40 Z" fill="#FFE082"/><path d="M18 32 L25 30 L24 38 Z" fill="#8D6E4C"/><circle cx="81" cy="65" r="3.5" fill="#8D6E4C"/></svg>`,
+    grape:`<svg viewBox="0 0 100 100"><path d="M50 28 Q52 16 60 13" stroke="#8D6E4C" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M52 23 Q65 12 74 22 Q63 31 52 23 Z" fill="#66BB6A"/><g fill="#9C6ADE"><circle cx="38" cy="38" r="11"/><circle cx="62" cy="38" r="11"/><circle cx="50" cy="36" r="11"/><circle cx="32" cy="56" r="11"/><circle cx="50" cy="55" r="11"/><circle cx="68" cy="56" r="11"/><circle cx="41" cy="72" r="11"/><circle cx="59" cy="72" r="11"/><circle cx="50" cy="86" r="10"/></g><g fill="#C4A4F0" opacity=".8"><circle cx="35" cy="34" r="3"/><circle cx="47" cy="32" r="3"/><circle cx="59" cy="34" r="3"/><circle cx="29" cy="52" r="3"/><circle cx="47" cy="51" r="3"/></g></svg>`,
+    strawberry:`<svg viewBox="0 0 100 100"><path d="M50 32 C28 28 20 44 26 62 C32 80 45 90 50 90 C55 90 68 80 74 62 C80 44 72 28 50 32 Z" fill="#EF5350"/><path d="M50 30 L34 22 L42 32 L30 36 L45 38 L50 46 L55 38 L70 36 L58 32 L66 22 Z" fill="#66BB6A"/><g fill="#FFE0B2"><circle cx="38" cy="50" r="2.3"/><circle cx="56" cy="48" r="2.3"/><circle cx="46" cy="62" r="2.3"/><circle cx="64" cy="62" r="2.3"/><circle cx="36" cy="70" r="2.3"/><circle cx="54" cy="76" r="2.3"/></g></svg>`,
+    orange:`<svg viewBox="0 0 100 100"><path d="M50 27 Q50 16 58 13" stroke="#8D6E4C" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M52 22 Q66 11 76 20 Q64 31 52 22 Z" fill="#66BB6A"/><circle cx="50" cy="57" r="31" fill="#FF9800"/><path d="M30 45 Q33 36 42 35" stroke="#FFCC80" stroke-width="5" fill="none" stroke-linecap="round"/><g fill="#F57C00" opacity=".55"><circle cx="62" cy="46" r="1.8"/><circle cx="68" cy="58" r="1.8"/><circle cx="60" cy="70" r="1.8"/><circle cx="42" cy="65" r="1.8"/></g></svg>`,
+    watermelon:`<svg viewBox="0 0 100 100"><path d="M14 36 L86 36 L50 88 Z" fill="#EF5350"/><path d="M11 31 Q50 23 89 31 L85 41 Q50 33 15 41 Z" fill="#43A047"/><path d="M18 41 Q50 34 82 41" stroke="#A5D6A7" stroke-width="2" fill="none"/><g fill="#4A3B35"><ellipse cx="40" cy="52" rx="2.4" ry="3.6" transform="rotate(-18 40 52)"/><ellipse cx="60" cy="52" rx="2.4" ry="3.6" transform="rotate(18 60 52)"/><ellipse cx="50" cy="64" rx="2.4" ry="3.6"/><ellipse cx="42" cy="72" rx="2" ry="3"/><ellipse cx="58" cy="72" rx="2" ry="3"/></g></svg>`,
+    cherry:`<svg viewBox="0 0 100 100"><path d="M33 57 Q40 25 50 20 Q60 25 67 57" stroke="#6D4C41" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M50 20 Q64 10 74 19 Q61 28 50 20 Z" fill="#66BB6A"/><circle cx="33" cy="69" r="17" fill="#E53935"/><circle cx="67" cy="69" r="17" fill="#E53935"/><circle cx="27" cy="62" r="3.5" fill="#FFCDD2" opacity=".85"/><circle cx="61" cy="62" r="3.5" fill="#FFCDD2" opacity=".85"/></svg>`,
+    peach:`<svg viewBox="0 0 100 100"><path d="M50 30 C30 26 18 44 24 64 C30 84 44 90 50 90 C56 90 70 84 76 64 C82 44 70 26 50 30 Z" fill="#FFAB91"/><path d="M50 34 Q56 62 50 88" stroke="#F48FB1" stroke-width="2.5" fill="none"/><path d="M50 30 Q52 20 58 17" stroke="#8D6E4C" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M53 25 Q66 13 76 22 Q64 32 53 25 Z" fill="#66BB6A"/><path d="M30 50 Q32 42 40 41" stroke="#FFE0B2" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`,
+    kiwi:`<svg viewBox="0 0 100 100"><ellipse cx="50" cy="54" rx="31" ry="35" fill="#A1887F"/><ellipse cx="50" cy="54" rx="26" ry="30" fill="#9CCC65"/><ellipse cx="50" cy="54" rx="9" ry="12" fill="#FFF9C4"/><g fill="#4A3B35"><circle cx="50" cy="31" r="2"/><circle cx="64" cy="35" r="2"/><circle cx="72" cy="48" r="2"/><circle cx="70" cy="64" r="2"/><circle cx="60" cy="76" r="2"/><circle cx="40" cy="76" r="2"/><circle cx="30" cy="64" r="2"/><circle cx="28" cy="48" r="2"/><circle cx="36" cy="35" r="2"/></g></svg>`,
+    pineapple:`<svg viewBox="0 0 100 100"><path d="M50 32 L34 10 L46 24 L50 5 L54 24 L66 10 Z" fill="#66BB6A"/><ellipse cx="50" cy="62" rx="23" ry="29" fill="#FFCA28"/><g stroke="#E6A400" stroke-width="2" opacity=".8"><path d="M29 50 L71 78 M30 66 L62 88 M38 38 L73 62 M71 50 L29 78 M70 66 L38 88 M62 38 L27 62"/></g><path d="M40 44 Q43 38 50 37" stroke="#FFF3C4" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`
+  };
+
+  // 微信等内置浏览器对 innerHTML 内联 SVG 支持不稳定：
+  // 使用带完整 xmlns 的 SVG data URI 图片，加载失败自动降级为系统 emoji
+  function picHTML(svg,fb){
+    const full=svg.replace("<svg ","<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"100\" ");
+    const src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(full);
+    return '<img class="pic" src="'+src+'" data-fb="'+fb+'" alt="'+fb+'">';
+  }
+  function emojiSizeFor(img){
+    const isCell=img.parentNode&&img.parentNode.className&&img.parentNode.className.indexOf("cell")>=0;
+    const px=isCell?(boardEl.clientWidth/N):(parseFloat(img.parentNode.style.width)||74);
+    return Math.max(14,Math.round(px*0.62));
+  }
+  function replaceWithEmoji(img){
+    if(!img.parentNode)return;
+    const s=document.createElement("span");
+    s.className="emoji";s.textContent=img.getAttribute("data-fb")||"⭐";
+    s.style.fontSize=emojiSizeFor(img)+"px";
+    img.parentNode.replaceChild(s,img);
+  }
+  function attachFallbacks(root){
+    const imgs=root.getElementsByTagName("img");
+    for(let i=0;i<imgs.length;i++){
+      const img=imgs[i];
+      if(!img.getAttribute("data-fb"))continue;
+      img.onerror=function(){replaceWithEmoji(this);};
+      if(img.complete&&img.naturalWidth===0)replaceWithEmoji(img);
+    }
+  }
+
+  /* ---------- N×N 数独生成与唯一解校验 ---------- */
+  let N=4, boxRows=2, boxCols=2;
+  function shuffleRange(n){
+    const r=[];for(let i=0;i<n;i++)r.push(i);
+    for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=r[i];r[i]=r[j];r[j]=t;}
+    return r;
+  }
+  function generateSolution(){
+    const rowBands=N/boxRows, colStacks=N/boxCols;
+    const band=shuffleRange(rowBands), stack=shuffleRange(colStacks), sym=shuffleRange(N);
+    const rows=[],cols=[];
+    for(let b=0;b<rowBands;b++){
+      const within=shuffleRange(boxRows);
+      for(let k=0;k<boxRows;k++)rows.push(band[b]*boxRows+within[k]);
+    }
+    for(let s=0;s<colStacks;s++){
+      const within=shuffleRange(boxCols);
+      for(let k=0;k<boxCols;k++)cols.push(stack[s]*boxCols+within[k]);
+    }
+    const out=[];
+    for(let r=0;r<N;r++)for(let c=0;c<N;c++){
+      const br=rows[r],bc=cols[c];
+      out.push(sym[(br*boxCols+Math.floor(br/boxRows)+bc)%N]);
+    }
+    return out;
+  }
+  function countSolutions(grid,limit,deadline){
+    const full=(1<<N)-1;
+    let count=0,nodes=0,aborted=false;
+    function usedMask(idx){
+      const r=(idx/N)|0,c=idx%N;let used=0;
+      for(let i=0;i<N;i++){used|=1<<grid[r*N+i];used|=1<<grid[i*N+c];}
+      const br=((r/boxRows)|0)*boxRows,bc=((c/boxCols)|0)*boxCols;
+      for(let i=br;i<br+boxRows;i++)for(let j=bc;j<bc+boxCols;j++)used|=1<<grid[i*N+j];
+      return used;
+    }
+    function go(){
+      if(count>=limit||aborted)return;
+      if(++nodes>60000||((nodes&127)===0&&deadline&&Date.now()>deadline)){aborted=true;return;}
+      let best=-1,bestOpts=0,bestCnt=99;
+      for(let idx=0;idx<N*N;idx++){
+        if(grid[idx]>=0)continue;
+        const opts=(~usedMask(idx))&full;
+        let cnt=0;for(let v=0;v<N;v++)if(opts&(1<<v))cnt++;
+        if(cnt===0)return;
+        if(cnt<bestCnt){bestCnt=cnt;best=idx;bestOpts=opts;if(cnt===1)break;}
+      }
+      if(best<0){count++;return;}
+      for(let v=0;v<N;v++)if(bestOpts&(1<<v)){
+        grid[best]=v;go();grid[best]=-1;
+        if(count>=limit||aborted)return;
+      }
+    }
+    go();return {count:count,aborted:aborted};
+  }
+  function makePuzzle(solution,clues){
+    const g=solution.slice(),total=N*N;
+    let left=total;
+    const deadline=Date.now()+700;
+    const order=shuffleRange(total);
+    for(let k=0;k<total;k++){
+      if(left<=clues)break;
+      const idx=order[k],old=g[idx];
+      g[idx]=-1;
+      const res=countSolutions(g,2,deadline);
+      if(res.aborted){g[idx]=old;break;}
+      if(res.count===1)left--;
+      else g[idx]=old;
+    }
+    return g;
+  }
+  function conflictAt(board,index){
+    const v=board[index];if(v<0)return false;
+    const r=(index/N)|0,c=index%N;
+    for(let i=0;i<N;i++){
+      if(i!==c&&board[r*N+i]===v)return true;
+      if(i!==r&&board[i*N+c]===v)return true;
+    }
+    const br=((r/boxRows)|0)*boxRows,bc=((c/boxCols)|0)*boxCols;
+    for(let i=br;i<br+boxRows;i++)for(let j=bc;j<bc+boxCols;j++){
+      const k=i*N+j;if(k!==index&&board[k]===v)return true;
+    }
+    return false;
+  }
+
+  /* ---------- 音效与语音 ---------- */
+  let audioCtx=null;
+  function tone(freq,dur,delay,type){
+    if(!soundOn)return;
+    try{
+      audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+      if(audioCtx.state==="suspended")audioCtx.resume();
+      const t=audioCtx.currentTime+(delay||0),o=audioCtx.createOscillator(),g=audioCtx.createGain();
+      o.type=type||"sine";o.frequency.setValueAtTime(freq,t);
+      g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.16,t+0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+      o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+dur+0.02);
+    }catch(e){}
+  }
+  const sfx={
+    pick(){tone(660,.09,0,"triangle");},
+    place(){tone(523.25,.12,0,"sine");tone(783.99,.14,.07,"sine");},
+    wrong(){tone(392,.14,0,"sine");tone(330,.18,.1,"sine");},
+    win(){[523.25,659.25,783.99,1046.5].forEach((f,i)=>tone(f,.24,i*.11,"triangle"));},
+    star(){tone(1046.5,.2,0,"triangle");}
+  };
+  function speak(text){
+    if(!voiceOn||!("speechSynthesis" in window))return;
+    try{window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);
+      u.lang="zh-CN";u.rate=.95;u.pitch=1.25;window.speechSynthesis.speak(u);}catch(e){}
+  }
+
+  /* ---------- 状态 ---------- */
+  let theme="animals", difficulty="easy", soundOn=true, voiceOn=true;
+  let stars=0, solution=null, given=null, board=null, selected=-1, activeTool=null, completed=false;
+  let history=[];
+  try{stars=parseInt(localStorage.getItem("kidSudokuStars")||"0",10)||0;}catch(e){}
+  try{const t=localStorage.getItem("kidSudokuTheme");if(NAMES.indexOf(t)>=0)theme=t;}catch(e){}
+  try{const s=parseInt(localStorage.getItem("kidSudokuSize")||"4",10);if(BOX[s])N=s;}catch(e){}
+  try{const q=(location.search.match(/[?&]n=(\d+)/)||[])[1];if(q&&BOX[parseInt(q,10)])N=parseInt(q,10);}catch(e){}
+
+  const boardEl=document.getElementById("board");
+  const trayEl=document.getElementById("tray");
+  const msgEl=document.getElementById("msg");
+  const overlay=document.getElementById("overlay");
+  const starEl=document.getElementById("starCount");
+  const tipEl=document.getElementById("tip");
+  const subEl=document.getElementById("subTitle");
+  const sizeSeg=document.getElementById("sizeSeg");
+  const cells=[];
+
+  function symbolHTML(v,showDots,isTray){
+    if(theme==="numbers"){
+      const numSize=N===3?(isTray?48:84):(isTray?(N<=5?30:(N<=7?26:22)):(N<=5?52:(N<=7?38:28)));
+      return '<span class="num" style="color:'+NUM_COLORS[v]+';font-size:'+numSize+'px">'+(v+1)+'</span>'+
+        (showDots?'<span class="dots">'+'<i></i>'.repeat(v+1)+'</span>':'');
+    }
+    const key=theme==="fruits"?FRUIT_KEYS[v]:ANIMAL_KEYS[v];
+    return picHTML(SVGS[key],EMOJI[theme][v]);
+  }
+  function updateChrome(){
+    boxRows=BOX[N][0];boxCols=BOX[N][1];
+    const maxPx=N===3?420:(N<=5?368:(N<=7?420:480));
+    const vw=document.documentElement.clientWidth||window.innerWidth||360;
+    const avail=Math.min(vw,520)-66; // 扣除页面与棋盘外框的留白
+    const px=Math.max(180,Math.min(avail,maxPx));
+    boardEl.style.width=px+"px";boardEl.style.maxWidth=maxPx+"px";
+    boardEl.style.height=px+"px";boardEl.style.maxHeight=maxPx+"px";
+    boardEl.setAttribute("data-n",String(N));
+    trayEl.setAttribute("data-n",String(N));
+    subEl.textContent=N===3?"3×3 启蒙版 · 只有 3 种图案":(N+"×"+N+" · 找一找，摆一摆，不重复");
+    const boxDesc=boxRows===1?"每一<b>横排</b>、每一<b>竖列</b>":"每一<b>横排</b>、每一<b>竖列</b>、每个<b>小方格</b>";
+    let tipHTML=boxDesc+"里，"+N+" 种图案都要各有一个哦～";
+    if(N===3){
+      const icons=theme==="numbers"?["1","2","3"]:(theme==="fruits"?EMOJI.fruits:EMOJI.animals).slice(0,3);
+      tipHTML+=" "+icons.join(" ");
+    }
+    tipEl.innerHTML=tipHTML;
+    const toolPx=N===3?92:(N<=5?74:(N<=7?60:50));
+    trayEl.setAttribute("data-toolpx",String(toolPx));
+    document.querySelectorAll("#sizeSeg button").forEach(function(b){
+      b.className=(parseInt(b.dataset.n,10)===N)?"on":"";
+    });
+  }
+  function buildBoard(){
+    boardEl.innerHTML="";cells.length=0;
+    for(let i=0;i<N*N;i++){
+      const r=(i/N)|0,c=i%N,d=document.createElement("div");
+      d.className="cell "+(((((r/boxRows)|0)+((c/boxCols)|0))%2===0)?"bandA":"bandB");
+      d.style.width=(100/N)+"%";d.style.height=(100/N)+"%";
+      if(N>4){
+        if(c>0&&c%boxCols===0){d.style.borderLeftWidth="4px";d.style.borderLeftColor="#D5B89B";}
+        if(r>0&&r%boxRows===0){d.style.borderTopWidth="4px";d.style.borderTopColor="#D5B89B";}
+      }
+      d.dataset.i=i;
+      boardEl.appendChild(d);cells.push(d);
+    }
+  }
+  function renderBoard(){
+    const showDots=theme==="numbers"&&N<=4;
+    const sr=selected>=0?((selected/N)|0):-1, sc=selected>=0?(selected%N):-1;
+    for(let i=0;i<N*N;i++){
+      const r=(i/N)|0,c=i%N,isGiven=given[i]>=0,v=board[i],el=cells[i];
+      el.className="cell "+(((((r/boxRows)|0)+((c/boxCols)|0))%2===0)?"bandA":"bandB");
+      if(isGiven)el.className+=" given";
+      if(N===3&&selected>=0&&i!==selected&&(r===sr||c===sc))el.className+=" peer";
+      if(i===selected)el.className+=" selected";
+      el.innerHTML=v>=0?symbolHTML(v,showDots,false):"";
+      if(isGiven){const b=document.createElement("span");b.className="badge";el.appendChild(b);}
+    }
+    attachFallbacks(boardEl);
+  }
+  function renderTray(){
+    trayEl.innerHTML="";
+    const tp=parseInt(trayEl.getAttribute("data-toolpx")||"74",10);
+    for(let v=0;v<N;v++){
+      const b=document.createElement("button");
+      b.className="tool"+(activeTool===v?" active":"");
+      b.dataset.v=v;
+      b.draggable=true;
+      b.style.width=tp+"px";b.style.height=tp+"px";b.style.maxWidth=tp+"px";
+      b.innerHTML=symbolHTML(v,theme==="numbers"&&N<=4,true);
+      b.title="图案 "+(v+1);
+      trayEl.appendChild(b);
+    }
+    attachFallbacks(trayEl);
+  }
+  function showMsg(text,good){
+    msgEl.textContent=text;
+    msgEl.style.color=good?"var(--accent2)":"var(--warn)";
+    msgEl.className="msg";void msgEl.offsetWidth;msgEl.className="msg show";
+  }
+  function setStars(n){
+    stars=n;starEl.textContent=stars;
+    try{localStorage.setItem("kidSudokuStars",String(stars));}catch(e){}
+  }
+  function isSolved(){
+    for(let i=0;i<N*N;i++)if(board[i]<0||conflictAt(board,i))return false;
+    return true;
+  }
+  function place(index,v){
+    if(completed||index<0)return;
+    if(given[index]>=0){sfx.pick();showMsg("这个图案是原来就有的哦～",false);return;}
+    const prev=board[index];
+    board[index]=v;
+    renderBoard();
+    if(conflictAt(board,index)){
+      board[index]=-1;selected=index;
+      renderBoard();
+      cells[index].className+=" conflict";
+      sfx.wrong();showMsg(RETRY[Math.floor(Math.random()*RETRY.length)],false);
+      if(Math.random()<.5)speak("再试一下哦");
+      return;
+    }
+    history.push({i:index,prev:prev});
+    cells[index].className+=" pop";
+    sfx.place();
+    activeTool=null;selected=-1;
+    renderBoard();renderTray();
+    if(isSolved())finish();
+    else{showMsg(PRAISE[Math.floor(Math.random()*PRAISE.length)],true);
+      if(Math.random()<.35)speak(VOICE_PRAISE[Math.floor(Math.random()*VOICE_PRAISE.length)]);}
+  }
+  function finish(){
+    completed=true;
+    setStars(stars+1);
+    sfx.win();sfx.star();
+    speak("太棒啦！全部摆对了！");
+    showMsg("全部摆对啦！⭐",true);
+    confettiBurst();
+    setTimeout(function(){overlay.className="overlay show";},500);
+  }
+  function confettiBurst(){
+    const box=document.getElementById("confetti");
+    const chars=["⭐","🎉","🌈","🎈","✨","🍬"];
+    for(let i=0;i<28;i++){
+      const s=document.createElement("i");
+      s.textContent=chars[i%chars.length];
+      s.style.left=Math.random()*100+"vw";
+      s.style.animationDuration=(1.8+Math.random()*1.6)+"s";
+      s.style.animationDelay=(Math.random()*.7)+"s";
+      box.appendChild(s);
+      setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s);},4200);
+    }
+  }
+  function newGame(){
+    updateChrome();
+    const total=N*N;
+    const clues=N===3?(difficulty==="easy"?6:4):(difficulty==="easy"?Math.round(total*0.62):Math.round(total*0.38));
+    solution=generateSolution();
+    given=makePuzzle(solution,clues);
+    board=given.slice();
+    selected=-1;activeTool=null;completed=false;history=[];
+    overlay.className="overlay";
+    buildBoard();renderBoard();renderTray();
+    showMsg(N+"×"+N+" 新的一题来啦，开始吧！",true);
+  }
+
+  /* ---------- 事件 ---------- */
+  for(let n=3;n<=10;n++){
+    const b=document.createElement("button");
+    b.dataset.n=n;b.textContent=n;
+    sizeSeg.appendChild(b);
+  }
+  sizeSeg.addEventListener("click",function(e){
+    const b=e.target.closest("button");if(!b)return;
+    N=parseInt(b.dataset.n,10);
+    try{localStorage.setItem("kidSudokuSize",String(N));}catch(err){}
+    newGame();
+  });
+  boardEl.addEventListener("click",function(e){
+    const el=e.target.closest(".cell");if(!el||completed)return;
+    const i=+el.dataset.i;
+    if(given[i]>=0){selected=-1;sfx.pick();renderBoard();showMsg("这个图案是原来就有的哦～",false);return;}
+    if(activeTool!==null&&activeTool!==undefined){place(i,activeTool);return;}
+    selected=(selected===i?-1:i);
+    sfx.pick();renderBoard();
+  });
+  trayEl.addEventListener("click",function(e){
+    const el=e.target.closest(".tool");if(!el||completed)return;
+    const v=+el.dataset.v;
+    activeTool=(activeTool===v?null:v);
+    sfx.pick();
+    if(activeTool!==null&&selected>=0&&given[selected]<0){
+      const target=selected;place(target,activeTool);
+    }else renderTray();
+  });
+  trayEl.addEventListener("dragstart",function(e){
+    const el=e.target.closest(".tool");if(!el)return;
+    e.dataTransfer.setData("text/plain",el.dataset.v);
+  });
+  boardEl.addEventListener("dragover",function(e){if(e.target.closest(".cell"))e.preventDefault();});
+  boardEl.addEventListener("drop",function(e){
+    const el=e.target.closest(".cell");if(!el||completed)return;
+    e.preventDefault();
+    const v=parseInt(e.dataTransfer.getData("text/plain"),10);
+    if(!isNaN(v))place(+el.dataset.i,v);
+  });
+  document.getElementById("themeSeg").addEventListener("click",function(e){
+    const b=e.target.closest("button");if(!b)return;
+    theme=b.dataset.theme;
+    document.querySelectorAll("#themeSeg button").forEach(function(x){x.className=(x===b)?"on":"";});
+    try{localStorage.setItem("kidSudokuTheme",theme);}catch(err){}
+    updateChrome();renderBoard();renderTray();sfx.pick();
+  });
+  document.getElementById("diffSeg").addEventListener("click",function(e){
+    const b=e.target.closest("button");if(!b)return;
+    difficulty=b.dataset.diff;
+    document.querySelectorAll("#diffSeg button").forEach(function(x){x.className=(x===b)?"on":"";});
+    newGame();
+  });
+  document.getElementById("newBtn").addEventListener("click",newGame);
+  document.getElementById("againBtn").addEventListener("click",newGame);
+  document.getElementById("hintBtn").addEventListener("click",function(){
+    if(completed)return;
+    for(let i=0;i<N*N;i++)if(board[i]<0){
+      history.push({i:i,prev:board[i]});
+      board[i]=solution[i];selected=-1;activeTool=null;
+      renderBoard();renderTray();
+      cells[i].className+=" hint pop";
+      sfx.star();showMsg("看，这里放这个就对啦 💡",true);
+      speak("看这里哦");
+      if(isSolved())finish();
+      return;
+    }
+  });
+  document.getElementById("undoBtn").addEventListener("click",function(){
+    if(completed)return;
+    if(history.length===0){sfx.pick();showMsg("还没有可以退的哦～",false);return;}
+    const last=history.pop();
+    if(last.all){board=last.all.slice();}
+    else board[last.i]=last.prev;
+    selected=-1;activeTool=null;
+    renderBoard();renderTray();
+    sfx.pick();showMsg("退一步啦～",true);
+  });
+  document.getElementById("clearBtn").addEventListener("click",function(){
+    if(completed)return;
+    let changed=false;
+    const snapshot=board.slice();
+    for(let i=0;i<N*N;i++)if(given[i]<0&&board[i]>=0){board[i]=-1;changed=true;}
+    if(changed)history.push({all:snapshot});
+    selected=-1;activeTool=null;renderBoard();renderTray();
+    sfx.pick();showMsg("擦干净啦，重新摆一摆～",true);
+  });
+  window.addEventListener("resize",function(){updateChrome();});
+  document.getElementById("soundBtn").addEventListener("click",function(e){
+    soundOn=!soundOn;e.currentTarget.className="icon-btn big"+(soundOn?"":" off");
+    e.currentTarget.textContent=soundOn?"🔊":"🔇";if(soundOn)sfx.pick();
+  });
+  document.getElementById("voiceBtn").addEventListener("click",function(e){
+    voiceOn=!voiceOn;e.currentTarget.className="icon-btn big"+(voiceOn?"":" off");
+    if(voiceOn)speak("你好呀");else if("speechSynthesis" in window)window.speechSynthesis.cancel();
+  });
+
+  /* ---------- 启动 ---------- */
+  setStars(stars);
+  document.querySelectorAll("#themeSeg button").forEach(function(b){b.className=(b.dataset.theme===theme)?"on":"";});
+  newGame();
+})();
+</script>
+</body>
+</html>

@@ -48,6 +48,10 @@ nav_order: 2
 
 `skills/index.md` 中 `<!-- skills-downloads:start -->` 与 `<!-- skills-downloads:end -->` 之间的区块由脚本幂等生成：**按来源仓库分章节**，每个技能列出最新下载包、来自上游提交消息的「更新说明」以及历史版本。与文档同步共用 `PAGES_SYNC_TOKEN` 及并发组 `sync-to-pages`，避免同时推送冲突。也可在 Snail.NET 的 **Actions → Sync skills to GitHub Pages → Run workflow** 手动触发。
 
+## Kids 资源
+
+`kids/` 存放给小朋友使用的资源，主要是独立 HTML 页面（如 `kids/kids-sudoku.html`）。新增资源后，在 `kids/index.md` 的「互动游戏」中补一条相对链接即可（如 `[名称](文件名.html)`）；若新增 `.md` 页面，front matter 加 `parent: Kids` 与 `nav_order` 即会自动挂入左侧导航。
+
 ## 日常更新
 
 ```bash
