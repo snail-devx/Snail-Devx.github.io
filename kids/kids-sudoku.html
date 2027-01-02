@@ -47,14 +47,22 @@
   .seg{display:-webkit-box;display:-webkit-flex;display:flex;background:rgba(255,255,255,.85);border:2px solid var(--line);border-radius:999px;padding:3px;box-shadow:0 3px 10px rgba(180,120,80,.07)}
   .seg button{border:0;background:transparent;color:var(--muted);font-weight:700;font-size:13px;padding:7px 12px;margin:0 1px;border-radius:999px;cursor:pointer;transition:.18s;font-family:inherit}
   .seg button.on{background:var(--accent);color:#fff;box-shadow:0 3px 8px rgba(255,138,101,.35)}
-  .row-top{width:100%;margin:4px 0;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center}
+  .row-top{width:100%;height:44px;margin:4px 0;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center}
+  .row-sub{width:100%;height:44px;margin:4px 0;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:stretch;-webkit-align-items:stretch;align-items:stretch;
+    -webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between;-webkit-flex-wrap:nowrap;flex-wrap:nowrap}
+  .row-sub>*{margin:0 3px;-webkit-flex-shrink:0;flex-shrink:0}
+  .row-sub .seg{padding:2px}
+  .row-sub .seg button{font-size:14px;padding:0 10px;margin:0;white-space:nowrap}
+  .row-sub #themeSeg{-webkit-box-flex:1;-webkit-flex:1 1 auto;flex:1 1 auto;min-width:0}
+  .row-sub #themeSeg button{-webkit-box-flex:1;-webkit-flex:1 1 0;flex:1 1 0;min-width:0}
+  .row-sub .icon-btn.primary{height:40px;padding:0 14px;font-size:14px;white-space:nowrap;-webkit-align-self:center;align-self:center}
   .switchers{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;margin-left:4px;-webkit-flex-shrink:0;flex-shrink:0}
-  .icon-btn.big{width:46px;height:46px;font-size:22px;margin:0 2px}
-  #sizeSeg{flex:1 1 auto;border-radius:18px;padding:4px;
-    display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;
+  .icon-btn.big{width:44px;height:44px;font-size:21px;margin:0 2px}
+  #sizeSeg{height:44px;-webkit-box-flex:1;-webkit-flex:1 1 0;flex:1 1 0;min-width:0;border-radius:18px;padding:2px;
+    display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:nowrap;flex-wrap:nowrap;
     -webkit-box-pack:center;-webkit-justify-content:center;justify-content:center}
-  #sizeSeg button{min-width:44px;height:44px;padding:0 8px;margin:1px;line-height:44px;
-    font-size:18px;font-weight:800;border-radius:12px;text-align:center}
+  #sizeSeg button{-webkit-box-flex:1;-webkit-flex:1 1 0;flex:1 1 0;min-width:0;height:36px;padding:0 2px;margin:0 1px;line-height:36px;
+    font-size:16px;font-weight:800;border-radius:11px;text-align:center}
   .icon-btn{width:38px;height:38px;border-radius:50%;border:2px solid var(--line);background:#fff;cursor:pointer;
     font-size:18px;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;
     box-shadow:0 3px 10px rgba(180,120,80,.07);transition:.18s}
@@ -136,8 +144,57 @@
   @keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.3}}
 
   .help{font-size:12px;color:var(--muted);text-align:center;line-height:1.6;max-width:400px}
+  /* 手机紧凑模式：让标题、工具栏、棋盘、托盘与按钮尽量在一屏内显示 */
+  body.compact .app{padding:6px 10px 6px}
+  body.compact .app>*{margin-bottom:5px}
+  body.compact .deco,body.compact .help{display:none}
+  body.compact .brand-icon{width:36px;height:36px;margin-right:7px;font-size:20px;border-radius:12px}
+  body.compact .brand h1{font-size:18px}
+  body.compact .brand p{font-size:10px;margin-top:1px}
+  body.compact .star-badge{padding:4px 9px;font-size:14px}
+  body.compact .star-badge .star{font-size:15px;margin-right:3px}
+  body.compact .toolbar>*{margin:1px}
+  body.compact .row-top,body.compact .row-sub{margin:1px 0}
+  body.compact .seg button{padding:4px 5px;font-size:11px}
+  body.compact .seg{padding:2px}
+  body.compact .row-sub>*{margin:0 2px}
+  body.compact .row-sub .seg button{padding:0 4px;font-size:12px}
+  body.compact .row-sub .icon-btn.primary{height:38px;padding:0 8px;font-size:12px}
+  body.compact #sizeSeg{padding:2px}
+  body.compact #sizeSeg button{min-width:0;height:36px;line-height:36px;font-size:14px;padding:0 1px;margin:0 1px;border-radius:9px}
+  body.compact .icon-btn.big{width:44px;height:44px;font-size:20px;margin:0 1px}
+  body.compact .switchers{margin-left:3px}
+  body.compact .icon-btn{width:32px;height:32px;font-size:15px}
+  body.compact .icon-btn.primary{width:auto;height:32px;padding:0 6px;font-size:11px}
+  body.compact .tip{padding:5px 8px;font-size:12px;line-height:1.35;border-width:1px}
+  body.compact .board-wrap{padding:7px;border-width:2px;border-radius:18px}
+  body.compact .board{padding:4px;border-radius:12px}
+  body.compact .cell{border-width:3px;border-radius:9px}
+  body.compact .tray{padding:6px 4px;border-width:2px;border-radius:16px}
+  body.compact .tray-label{font-size:11px;margin:0 0 4px}
+  body.compact .action-btn{padding:6px 12px;font-size:12px;margin:2px 3px}
+  body.compact .msg{min-height:20px;font-size:13px}
+  body.compact .board[data-n="3"] .cell .dots{bottom:8px}
+  body.compact .board[data-n="3"] .cell .dots i{width:6px;height:6px;margin:0 1px}
+  body.compact .board[data-n="3"] .cell .badge{top:4px;right:5px;width:8px;height:8px}
+  /* 横屏/平板（如 1024×768）：棋盘固定放左侧，工具栏与图案托盘放右侧，均完整可见 */
+  body.wide .app{max-width:1080px;padding:12px 12px;display:block}
+  body.wide .app>*{margin-bottom:8px}
+  body.wide .topbar{width:100%;margin-bottom:10px}
+  body.wide .board-wrap{position:absolute;left:12px;top:72px;margin:0}
+  body.wide .toolbar,body.wide .tip,body.wide .tray,body.wide .actions,body.wide .msg,body.wide .help{margin-left:540px;width:400px}
+  body.wide .toolbar{margin-top:0}
+  body.wide .row-top,body.wide .row-sub{margin:3px 0}
+  body.wide .deco.d2{display:none}
+  body.wide .row-sub .seg button{font-size:15px}
+  body.wide .row-sub .icon-btn.primary{font-size:15px;padding:0 16px}
+  body.wide .tip{padding:7px 10px;font-size:13px}
+  body.wide .tray{padding:10px 6px}
+  body.wide .help{margin-top:4px}
   @media(max-width:380px){
     .brand h1{font-size:20px}.seg button{padding:6px 9px;font-size:12px}
+    .row-sub .seg button{padding:3px 4px;font-size:10px}
+    .row-sub .icon-btn.primary{height:26px;padding:0 6px;font-size:10px}
     .board[data-n="3"] .cell{border-width:3px;border-radius:11px}
     .board[data-n="3"] .cell .dots{bottom:8px}
     .board[data-n="3"] .cell .dots i{width:6px;height:6px}
@@ -165,16 +222,18 @@
         <button class="icon-btn big" id="voiceBtn" title="语音表扬开关">🗣️</button>
       </div>
     </div>
-    <div class="seg" id="themeSeg">
-      <button data-theme="animals" class="on">🐶 小动物</button>
-      <button data-theme="fruits">🍎 水果</button>
-      <button data-theme="numbers">🔢 数字</button>
+    <div class="row-sub">
+      <div class="seg" id="themeSeg">
+        <button data-theme="animals" class="on">🐶 动物</button>
+        <button data-theme="fruits">🍎 水果</button>
+        <button data-theme="numbers">🔢 数字</button>
+      </div>
+      <div class="seg" id="diffSeg">
+        <button data-diff="easy" class="on">轻松</button>
+        <button data-diff="hard">挑战</button>
+      </div>
+      <button class="icon-btn primary" id="newBtn" title="换一题">↻ 新的一题</button>
     </div>
-    <div class="seg" id="diffSeg">
-      <button data-diff="easy" class="on">轻松</button>
-      <button data-diff="hard">挑战</button>
-    </div>
-    <button class="icon-btn primary" id="newBtn" title="换一题">↻ 新的一题</button>
   </div>
 
   <div class="tip" id="tip"></div>
@@ -410,36 +469,74 @@
 
   function symbolHTML(v,showDots,isTray){
     if(theme==="numbers"){
-      const numSize=N===3?(isTray?48:84):(isTray?(N<=5?30:(N<=7?26:22)):(N<=5?52:(N<=7?38:28)));
+      const cellPx=(boardEl.clientWidth||280)/N;
+      const toolPx=parseInt(trayEl.getAttribute("data-toolpx")||"74",10);
+      const numSize=isTray?Math.round(toolPx*0.56):Math.round(cellPx*0.66);
       return '<span class="num" style="color:'+NUM_COLORS[v]+';font-size:'+numSize+'px">'+(v+1)+'</span>'+
         (showDots?'<span class="dots">'+'<i></i>'.repeat(v+1)+'</span>':'');
     }
     const key=theme==="fruits"?FRUIT_KEYS[v]:ANIMAL_KEYS[v];
     return picHTML(SVGS[key],EMOJI[theme][v]);
   }
+  function pxOf(v){return parseFloat(v)||0;}
   function updateChrome(){
     boxRows=BOX[N][0];boxCols=BOX[N][1];
-    const maxPx=N===3?420:(N<=5?368:(N<=7?420:480));
     const vw=document.documentElement.clientWidth||window.innerWidth||360;
-    const avail=Math.min(vw,520)-66; // 扣除页面与棋盘外框的留白
-    const px=Math.max(180,Math.min(avail,maxPx));
-    boardEl.style.width=px+"px";boardEl.style.maxWidth=maxPx+"px";
-    boardEl.style.height=px+"px";boardEl.style.maxHeight=maxPx+"px";
-    boardEl.setAttribute("data-n",String(N));
-    trayEl.setAttribute("data-n",String(N));
+    const vh=document.documentElement.clientHeight||window.innerHeight||800;
+    const wide=(vw>=720&&vh<=820&&vw>vh*1.15);
+    document.body.className=wide?"wide":((vw<=600&&vh<=900)?"compact":"");
+    const app=document.querySelector(".app"), wrap=boardEl.parentNode;
+    const getStyle=window.getComputedStyle?function(el){return window.getComputedStyle(el);}:function(){return null;};
+    const appStyle=getStyle(app), ws=getStyle(wrap), bs=getStyle(boardEl);
+    const padL=pxOf(appStyle&&appStyle.paddingLeft),padR=pxOf(appStyle&&appStyle.paddingRight);
+    const extraW=pxOf(ws&&ws.paddingLeft)+pxOf(ws&&ws.paddingRight)+pxOf(ws&&ws.borderLeftWidth)+pxOf(ws&&ws.borderRightWidth)+pxOf(bs&&bs.paddingLeft)+pxOf(bs&&bs.paddingRight);
+    const maxPx=N===3?420:(N<=5?368:(N<=7?420:480));
+    const compact=document.body.className==="compact";
     subEl.textContent=N===3?"3×3 启蒙版 · 只有 3 种图案":(N+"×"+N+" · 找一找，摆一摆，不重复");
-    const boxDesc=boxRows===1?"每一<b>横排</b>、每一<b>竖列</b>":"每一<b>横排</b>、每一<b>竖列</b>、每个<b>小方格</b>";
-    let tipHTML=boxDesc+"里，"+N+" 种图案都要各有一个哦～";
-    if(N===3){
-      const icons=theme==="numbers"?["1","2","3"]:(theme==="fruits"?EMOJI.fruits:EMOJI.animals).slice(0,3);
-      tipHTML+=" "+icons.join(" ");
+    let tipHTML;
+    if(compact){
+      tipHTML="横排、竖列"+(boxRows===1?"":"、小方格")+"各一个～";
+      if(N===3){
+        const icons=theme==="numbers"?["1","2","3"]:(theme==="fruits"?EMOJI.fruits:EMOJI.animals).slice(0,3);
+        tipHTML+=" "+icons.join(" ");
+      }
+    }else{
+      const boxDesc=boxRows===1?"每一<b>横排</b>、每一<b>竖列</b>":"每一<b>横排</b>、每一<b>竖列</b>、每个<b>小方格</b>";
+      tipHTML=boxDesc+"里，"+N+" 种图案都要各有一个哦～";
+      if(N===3){
+        const icons=theme==="numbers"?["1","2","3"]:(theme==="fruits"?EMOJI.fruits:EMOJI.animals).slice(0,3);
+        tipHTML+=" "+icons.join(" ");
+      }
     }
     tipEl.innerHTML=tipHTML;
-    const toolPx=N===3?92:(N<=5?74:(N<=7?60:50));
-    trayEl.setAttribute("data-toolpx",String(toolPx));
+    boardEl.setAttribute("data-n",String(N));
+    trayEl.setAttribute("data-n",String(N));
     document.querySelectorAll("#sizeSeg button").forEach(function(b){
       b.className=(parseInt(b.dataset.n,10)===N)?"on":"";
     });
+    // 棋盘固定大小（仅受可用宽度限制，不按屏幕高度压缩）
+    const availW=(wide?520:Math.min(vw,520)-padL-padR)-extraW;
+    const px=Math.max(180,Math.min(availW,maxPx));
+    const toolPx=N===3?(compact?84:92):(N<=5?(compact?68:74):(N<=7?(compact?56:60):(compact?46:50)));
+    trayEl.setAttribute("data-toolpx",String(toolPx));
+    boardEl.style.width=px+"px";boardEl.style.maxWidth=maxPx+"px";
+    boardEl.style.height=px+"px";boardEl.style.maxHeight=maxPx+"px";
+    // 横屏两栏：右侧区域紧贴棋盘，充分利用整行宽度
+    const rightEls=[document.querySelector(".toolbar"),tipEl,document.querySelector(".tray"),document.querySelector(".actions"),msgEl,document.querySelector(".help")];
+    if(wide){
+      const wrapW=wrap.offsetWidth||(px+30);
+      const leftEdge=padL+wrapW+20;
+      const rightW=Math.max(300,app.clientWidth-padL-padR-leftEdge);
+      for(let i=0;i<rightEls.length;i++){
+        rightEls[i].style.marginLeft=leftEdge+"px";
+        rightEls[i].style.width=rightW+"px";
+      }
+    }else{
+      for(let i=0;i<rightEls.length;i++){
+        rightEls[i].style.marginLeft="";
+        rightEls[i].style.width="";
+      }
+    }
   }
   function buildBoard(){
     boardEl.innerHTML="";cells.length=0;
@@ -553,6 +650,8 @@
     overlay.className="overlay";
     buildBoard();renderBoard();renderTray();
     showMsg(N+"×"+N+" 新的一题来啦，开始吧！",true);
+    // 首屏样式就绪后再精确计算一次棋盘尺寸
+    setTimeout(function(){updateChrome();renderBoard();renderTray();},0);
   }
 
   /* ---------- 事件 ---------- */
@@ -642,7 +741,7 @@
     selected=-1;activeTool=null;renderBoard();renderTray();
     sfx.pick();showMsg("擦干净啦，重新摆一摆～",true);
   });
-  window.addEventListener("resize",function(){updateChrome();});
+  window.addEventListener("resize",function(){updateChrome();renderTray();renderBoard();});
   document.getElementById("soundBtn").addEventListener("click",function(e){
     soundOn=!soundOn;e.currentTarget.className="icon-btn big"+(soundOn?"":" off");
     e.currentTarget.textContent=soundOn?"🔊":"🔇";if(soundOn)sfx.pick();
@@ -656,6 +755,12 @@
   setStars(stars);
   document.querySelectorAll("#themeSeg button").forEach(function(b){b.className=(b.dataset.theme===theme)?"on":"";});
   newGame();
+  function refit(){updateChrome();renderBoard();renderTray();}
+  window.addEventListener("load",function(){
+    setTimeout(refit,60);
+    setTimeout(refit,250);
+    if(window.requestAnimationFrame)window.requestAnimationFrame(function(){window.requestAnimationFrame(refit);});
+  });
 })();
 </script>
 </body>
