@@ -20,3 +20,12 @@ has_toc: false
   </span>
   <span class="kids-entry-cta">点这里开始玩 →</span>
 </a>
+
+<a class="kids-entry kids-entry-space" href="earth-sun-moon-3d.html">
+  <span class="kids-entry-icon" aria-hidden="true">3D</span>
+  <span class="kids-entry-body">
+    <span class="kids-entry-title">地球 · 太阳 · 月亮</span>
+    <span class="kids-entry-desc">转着看太阳、自转、公转、四季和日月食</span>
+  </span>
+  <span class="kids-entry-cta">点这里开始玩 →</span>
+</a>

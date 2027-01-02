@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>地球 · 太阳 · 月亮 3D 运转教程</title>
+<style>
+  :root{
+    --bg:#070d1d; --bg2:#0d1730; --card:rgba(18,30,56,.82); --line:rgba(120,165,235,.22);
+    --ink:#eaf2ff; --muted:#9bb0d4; --gold:#ffd166; --blue:#5ec8ff; --silver:#d7e3f7;
+    --green:#63d6a3; --accent:#7aa7ff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+    color:var(--ink);min-height:100vh;
+    background:radial-gradient(1200px 700px at 20% -10%,#182954 0%,transparent 60%),
+               radial-gradient(900px 600px at 95% 10%,#231d4a 0%,transparent 55%),
+               linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);
+  }
+  .wrap{max-width:1440px;margin:0 auto;padding:20px 22px 40px}
+  header{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+  h1{font-size:26px;margin:0;letter-spacing:.5px}
+  h1 .dot{color:var(--gold)}
+  .sub{font-size:13px;color:var(--muted);margin-top:5px}
+  .legend{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font-size:12px;color:var(--muted);background:var(--card);border:1px solid var(--line);
+    border-radius:999px;padding:5px 11px;white-space:nowrap}
+  .chip i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle}
+  .layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;align-items:start}
+  .stage-card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;
+    box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  .stage{position:relative;width:100%;height:560px;background:radial-gradient(circle at 50% 50%,#101c3a 0%,#060b18 80%)}
+  canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+  canvas:active{cursor:grabbing}
+  .hud{position:absolute;left:14px;top:14px;pointer-events:none;display:flex;flex-direction:column;gap:6px}
+  .hud .badge{background:rgba(8,16,34,.72);border:1px solid var(--line);border-radius:12px;padding:7px 12px;
+    font-size:13px;backdrop-filter:blur(6px)}
+  .hud .badge b{color:var(--gold)}
+  .hud .hint{font-size:11px;color:var(--muted)}
+  .view-tag{position:absolute;right:14px;top:14px;font-size:11px;color:var(--muted);
+    background:rgba(8,16,34,.65);border:1px solid var(--line);border-radius:999px;padding:5px 10px;pointer-events:none}
+  .controls{border-top:1px solid var(--line);padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+  .ctrl-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+  .btn{border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);
+    border-radius:10px;padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;transition:.15s}
+  .btn:hover{background:rgba(122,167,255,.16);border-color:rgba(122,167,255,.5)}
+  .btn.on{background:linear-gradient(135deg,#4a7bd8,#6b63d6);border-color:#8caeff;color:#fff}
+  .btn.play{background:linear-gradient(135deg,#f2a93b,#e97a3d);border-color:#ffc46b;color:#1b1205;min-width:84px}
+  .sep{width:1px;height:20px;background:var(--line);margin:0 2px}
+  .slider-label{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px}
+  input[type=range]{accent-color:var(--gold);width:130px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;
+    box-shadow:0 20px 60px rgba(0,0,0,.3);max-height:760px;overflow:auto}
+  .panel h2{font-size:15px;margin:0 0 10px;color:var(--gold)}
+  .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:14px}
+  .tab{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted);
+    border-radius:9px;padding:8px 4px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;transition:.15s}
+  .tab.on{background:rgba(122,167,255,.22);border-color:var(--accent);color:#fff}
+  .lesson{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:14px;padding:13px 14px}
+  .lesson h3{font-size:16px;margin:0 0 8px;color:var(--blue)}
+  .lesson p{font-size:13px;line-height:1.75;color:#cfdcf5;margin:0 0 9px}
+  .lesson p:last-child{margin-bottom:0}
+  .lesson .key{color:var(--gold);font-weight:700}
+  .lesson ul{margin:6px 0 0;padding-left:18px}
+  .lesson li{font-size:12.5px;line-height:1.7;color:#c7d6f0;margin-bottom:5px}
+  .data{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+  .data h4{font-size:13px;margin:0 0 8px;color:var(--muted)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .stat{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+  .stat span{display:block;font-size:11px;color:var(--muted)}
+  .stat b{display:block;font-size:15px;margin-top:2px;color:var(--ink)}
+  .footer{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px}
+  .footer h2{font-size:16px;margin:0 0 10px;color:var(--gold)}
+  .season-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .season{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;transition:.15s}
+  .season:hover{border-color:var(--accent);background:rgba(122,167,255,.12)}
+  .season.on{border-color:var(--gold);background:rgba(255,209,102,.1)}
+  .season .t{font-size:14px;font-weight:800;color:var(--ink)}
+  .season .d{font-size:11px;color:var(--muted);margin-top:3px}
+  .season .desc{font-size:11.5px;line-height:1.55;color:#c7d6f0;margin-top:6px}
+  .quiz{margin-top:14px;border-top:1px solid var(--line);padding-top:12px;font-size:12.5px;color:#c7d6f0;line-height:1.8}
+  .quiz b{color:var(--green)}
+  @media(max-width:1000px){
+    .layout{grid-template-columns:1fr}
+    .stage{height:460px}
+    .panel{max-height:none}
+    .season-grid{grid-template-columns:repeat(2,1fr)}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>🌍 <span class="dot">地球</span> · ☀️ 太阳 · 🌙 月亮 <span style="font-size:16px;color:var(--muted)">3D 运转教程</span></h1>
+      <div class="sub">拖动旋转视角 · 滚轮缩放 · 点选章节和节气，看懂自转、公转、卫星与四季</div>
+    </div>
+    <div class="legend">
+      <span class="chip"><i style="background:#ffcf56"></i>太阳（恒星）</span>
+      <span class="chip"><i style="background:#5ec8ff"></i>地球（行星）</span>
+      <span class="chip"><i style="background:#d7e3f7"></i>月球（卫星）</span>
+      <span class="chip"><i style="background:#63d6a3"></i>地轴倾斜 23.5°</span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <div class="stage-card">
+      <div class="stage" id="stage">
+        <canvas id="cv"></canvas>
+        <div class="hud">
+          <div class="badge" id="hudDate">春分 · 第 0 天</div>
+          <div class="badge" id="hudSeason">太阳直射赤道 · 昼夜等长</div>
+          <div class="hint">🖱 拖拽旋转视角 · 滚轮缩放</div>
+        </div>
+        <div class="view-tag" id="viewTag">全景视角</div>
+      </div>
+      <div class="controls">
+        <div class="ctrl-row">
+          <button class="btn play" id="playBtn">⏸ 暂停</button>
+          <label class="slider-label">时间流速
+            <input type="range" id="speed" min="0" max="100" value="38">
+            <span id="speedVal">12 天/秒</span>
+          </label>
+          <div class="sep"></div>
+          <button class="btn on" data-view="overview">全景</button>
+          <button class="btn" data-view="top">俯视轨道</button>
+          <button class="btn" data-view="side">侧视黄道</button>
+          <button class="btn" data-view="follow">跟随地球</button>
+        </div>
+        <div class="ctrl-row">
+          <span style="font-size:12px;color:var(--muted)">显示：</span>
+          <button class="btn on" data-toggle="orbits">轨道</button>
+          <button class="btn on" data-toggle="axis">地轴</button>
+          <button class="btn on" data-toggle="rays">阳光</button>
+          <button class="btn on" data-toggle="labels">标注</button>
+          <button class="btn on" data-toggle="grid">经纬线</button>
+          <div class="sep"></div>
+          <span style="font-size:12px;color:var(--muted)">跳到节气：</span>
+          <button class="btn" data-jump="0">春分</button>
+          <button class="btn" data-jump="91.31">夏至</button>
+          <button class="btn" data-jump="182.62">秋分</button>
+          <button class="btn" data-jump="273.94">冬至</button>
+        </div>
+      </div>
+    </div>
+
+    <aside class="panel">
+      <h2>📖 课程章节（点选切换）</h2>
+      <div class="tabs" id="tabs">
+        <button class="tab" data-ch="0">1 太阳</button>
+        <button class="tab on" data-ch="1">2 自转</button>
+        <button class="tab" data-ch="2">3 公转</button>
+        <button class="tab" data-ch="3">4 四季</button>
+        <button class="tab" data-ch="4">5 月球</button>
+        <button class="tab" data-ch="5">6 日月食</button>
+      </div>
+      <div class="lesson" id="lesson"></div>
+      <div class="data">
+        <h4>📊 实时模拟数据</h4>
+        <div class="grid2">
+          <div class="stat"><span>模拟日期（约）</span><b id="dDate">3月20日</b></div>
+          <div class="stat"><span>北半球季节</span><b id="dSeason">春季</b></div>
+          <div class="stat"><span>太阳直射纬度</span><b id="dDec">0°（赤道）</b></div>
+          <div class="stat"><span>北京 40°N 昼长</span><b id="dDay">12.0 小时</b></div>
+          <div class="stat"><span>当前月相</span><b id="dMoon">新月</b></div>
+          <div class="stat"><span>月球绕地周期</span><b>27.3 天</b></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="footer">
+    <h2>🌱 一年四季是怎么来的？（点卡片直接跳到对应位置观察）</h2>
+    <div class="season-grid" id="seasonGrid">
+      <div class="season" data-jump="0">
+        <div class="t">春分 · 约 3月20日</div>
+        <div class="d">第 0 天 · 太阳直射赤道</div>
+        <div class="desc">地轴既不朝太阳也不背太阳，全球昼夜几乎等长。北半球进入春季，南半球进入秋季。</div>
+      </div>
+      <div class="season" data-jump="91.31">
+        <div class="t">夏至 · 约 6月21日</div>
+        <div class="d">第 91 天 · 直射 23.5°N</div>
+        <div class="desc">北极倾向太阳，北半球太阳最高、白天最长，进入夏季；南半球此时是冬季。</div>
+      </div>
+      <div class="season" data-jump="182.62">
+        <div class="t">秋分 · 约 9月23日</div>
+        <div class="d">第 183 天 · 太阳直射赤道</div>
+        <div class="desc">再次昼夜等长。北半球由夏转秋，南半球由冬转春。</div>
+      </div>
+      <div class="season" data-jump="273.94">
+        <div class="t">冬至 · 约 12月22日</div>
+        <div class="d">第 274 天 · 直射 23.5°S</div>
+        <div class="desc">北极背离太阳，北半球太阳最低、白天最短，进入冬季；南半球正是盛夏。</div>
+      </div>
+    </div>
+    <div class="quiz">
+      <b>一句话记住：</b>四季 <b>不是</b> 因为地球离太阳忽远忽近，而是因为 <b>地轴倾斜 23.5° 且方向始终不变</b>，地球公转时，太阳直射点在南北回归线之间来回移动，导致各地的 <b>太阳高度角</b> 和 <b>白昼长短</b> 发生周期性变化。<br>
+      <b>快问快答：</b>① 一天从哪来？→ 地球自转（约 24 小时）　② 一年从哪来？→ 地球公转（约 365.25 天）　③ 月亮为什么总是一面朝我们？→ 自转周期 = 公转周期（潮汐锁定）　④ 南北半球季节为什么相反？→ 同一时刻地轴北端和南端朝向太阳的情况正好相反。
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  const LESSONS = [
+    {title:"☀️ 1. 太阳：整个家族的引力中心", speed:6, view:"overview",
+     html:"<p>太阳是一颗会自己发光发热的<span class='key'>恒星</span>，靠内部核聚变持续释放能量，占了整个太阳系约 <b>99.86%</b> 的质量。</p>"+
+          "<p>它巨大的<span class='key'>引力</span>像一根看不见的绳子，拉着地球沿轨道绕它转；同时也拉着月球跟着地球一起走。</p>"+
+          "<ul><li>太阳光是<b>近似平行</b>照到地球上的（图中金色箭头）。</li>"+
+          "<li>地球本身不发光，我们看到的白天，是地球表面被太阳照亮的那半边。</li>"+
+          "<li>太阳离地球约 1.5 亿千米，光跑过来要 <b>约 8 分 20 秒</b>。</li></ul>"},
+    {title:"🔄 2. 地球自转：白天与黑夜交替", speed:0.6, view:"follow",
+     html:"<p><span class='key'>自转</span>＝地球绕着自己的一根假想轴（<b>地轴</b>）旋转，方向是<span class='key'>自西向东</span>，转一圈约 <b>24 小时</b>，也就是一天。</p>"+
+          "<p>朝向太阳的半边是<b>白天</b>，背向太阳的半边是<b>黑夜</b>；昼夜之间的分界线叫<span class='key'>晨昏线</span>（图中地球上的亮暗分界）。</p>"+
+          "<ul><li>因为自转，太阳每天看起来从<b>东边升起、西边落下</b>。</li>"+
+          "<li>地轴北端始终指向<b>北极星</b>附近，倾斜角保持 <b>23.5°</b> 不变。</li>"+
+          "<li>切到「跟随地球」视角，盯住绿色大陆，就能看到它一圈圈转过晨昏线。</li></ul>"},
+    {title:"🛰️ 3. 地球公转：一年与椭圆轨道", speed:28, view:"top",
+     html:"<p><span class='key'>公转</span>＝地球绕着太阳转，轨道是一个很接近圆的<b>椭圆</b>，转一圈约 <b>365.25 天</b>，这就是一年（多出的 0.25 天累积成闰年 2 月 29 日）。</p>"+
+          "<p>地球公转方向也是<span class='key'>自西向东</span>；从黄道北极俯视，是<b>逆时针</b>绕太阳走。</p>"+
+          "<ul><li>图中四个标记点分别是<b>春分、夏至、秋分、冬至</b>。</li>"+
+          "<li>公转决定的是<b>一年</b>和<b>四季轮转</b>，自转决定的是<b>一天</b>和<b>昼夜</b>。</li>"+
+          "<li>地球公转速度并非完全均匀，但四季的主因不是远近，而是下面的倾斜角。</li></ul>"},
+    {title:"🌸 4. 四季：23.5° 倾斜 + 公转的魔法", speed:14, view:"side",
+     html:"<p>如果地轴是竖直的，太阳永远直射赤道，就不会有四季。真正的原因是：<span class='key'>地轴倾斜 23.5°，而且公转时倾斜方向始终不变</span>。</p>"+
+          "<p>于是地球走到轨道不同位置时，太阳直射点会在 <b>23.5°N（北回归线）↔ 赤道 ↔ 23.5°S（南回归线）</b> 之间来回移动：</p>"+
+          "<ul><li><b>夏至</b>：北极倾向太阳 → 北半球太阳高、白天长 → <b>夏季</b>；南半球相反是冬季。</li>"+
+          "<li><b>冬至</b>：北极背离太阳 → 北半球太阳低、白天短 → <b>冬季</b>；南半球是夏季。</li>"+
+          "<li><b>春分 / 秋分</b>：直射赤道 → 全球昼夜几乎等长 → 春季 / 秋季。</li></ul>"+
+          "<p class='key'>记住：热量多少取决于「太阳照得有多直」和「照得有多久」，不取决于离太阳远近。</p>"},
+    {title:"🌙 5. 月球：地球的天然卫星", speed:2.5, view:"follow",
+     html:"<p><span class='key'>卫星</span>＝绕着行星运行的天体。月球是地球唯一的天然卫星，靠地球引力束缚，约 <b>27.3 天</b>绕地球公转一圈。</p>"+
+          "<p>月球自己也<b>自转</b>，而且自转周期恰好等于公转周期（<span class='key'>潮汐锁定</span>），所以它<b>永远用同一面朝向地球</b>。</p>"+
+          "<ul><li><b>月相</b>不是地球影子造成的，而是我们从不同角度看到月球被太阳照亮的部分不同。</li>"+
+          "<li>新月（暗面朝我们）→ 上弦（半个月亮）→ 满月（亮面朝我们）→ 下弦 → 回到新月，约 <b>29.5 天</b>一轮。</li>"+
+          "<li>月球引力还引起海水的<b>潮汐</b>涨落。</li></ul>"},
+    {title:"🌑 6. 日食与月食：三线对齐时", speed:4, view:"top",
+     html:"<p>平时太阳、地球、月球并不总在一条直线上，所以不是每月都有食。只有<span class='key'>三者恰好排成一线</span>时才会发生：</p>"+
+          "<ul><li><b>日食</b>：月球运行到<b>太阳和地球之间</b>（新月附近），月球挡住太阳光，投下影子落到地球表面 → 白天瞬间变暗。</li>"+
+          "<li><b>月食</b>：地球运行到<b>太阳和月球之间</b>（满月附近），地球挡住射向月球的阳光，月球进入地球影子 → 月亮变暗、常呈红铜色。</li></ul>"+
+          "<p>月球轨道相对地球公转轨道（黄道）倾斜约 <b>5°</b>，所以多数新月/满月时三者“擦肩而过”，不会成食。</p>"}
+  ];
+  const EPS=23.5*Math.PI/180, YEAR=365.25, MONTH=27.32, SYNODIC=29.53;
+  const ORBIT_R=230, EARTH_R=27, MOON_D=64, MOON_R=8, SUN_R=46;
+  const AXIS=[0,Math.cos(EPS),-Math.sin(EPS)];
+  const vAdd=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]];
+  const vSub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]];
+  const vMul=(a,k)=>[a[0]*k,a[1]*k,a[2]*k];
+  const vDot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  const vCross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  const vLen=a=>Math.sqrt(vDot(a,a))||1;
+  const vNorm=a=>vMul(a,1/vLen(a));
+  const cv=document.getElementById("cv"),ctx=cv.getContext("2d");
+  let W=0,H=0,dpr=1;
+  function resize(){
+    const r=cv.parentNode.getBoundingClientRect();
+    dpr=Math.min(window.devicePixelRatio||1,2);
+    W=Math.max(320,r.width);H=Math.max(320,r.height);
+    cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  window.addEventListener("resize",resize);resize();
+
+  // 星空背景（固定随机）
+  const stars=[];
+  let seed=20260102;
+  function rnd(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;}
+  for(let i=0;i<160;i++)stars.push({x:rnd(),y:rnd(),r:.4+rnd()*1.4,a:.25+rnd()*.65});
+
+  // 状态
+  let t=0, playing=true, daysPerSec=12, chapter=1, view="overview";
+  const show={orbits:true,axis:true,rays:true,labels:true,grid:true};
+  const cam={yaw:.72,pitch:.42,dist:730,target:[0,0,0]};
+  const PRESETS={
+    overview:{yaw:.72,pitch:.42,dist:730,target:[0,0,0],name:"全景视角"},
+    top:{yaw:.15,pitch:1.42,dist:760,target:[0,0,0],name:"俯视轨道"},
+    side:{yaw:.05,pitch:.06,dist:730,target:[0,0,0],name:"侧视黄道"},
+    follow:{yaw:.55,pitch:.34,dist:185,target:null,name:"跟随地球"}
+  };
+  function setView(v){
+    view=v;const p=PRESETS[v];
+    cam.yaw=p.yaw;cam.pitch=p.pitch;cam.dist=p.dist;
+    cam.target=p.target?p.target.slice():earthPos();
+    document.getElementById("viewTag").textContent=p.name;
+    document.querySelectorAll("[data-view]").forEach(b=>b.className="btn"+(b.dataset.view===v?" on":""));
+  }
+  function earthPos(){const a=2*Math.PI*t/YEAR;return [ORBIT_R*Math.cos(a),0,ORBIT_R*Math.sin(a)];}
+  function moonPos(E){const a=2*Math.PI*t/MONTH+Math.PI/2;
+    return vAdd(E,[MOON_D*Math.cos(a),MOON_D*.09*Math.sin(a),MOON_D*Math.sin(a)]);}
+  function earthBasis(){
+    const spin=2*Math.PI*t+3.74;
+    const u0=vNorm(vCross(AXIS,[1,0,0])),v0=vCross(AXIS,u0);
+    const c=Math.cos(spin),s=Math.sin(spin);
+    return [vAdd(vMul(u0,c),vMul(v0,s)),vAdd(vMul(u0,-s),vMul(v0,c)),AXIS];
+  }
+  function surfacePoint(center,basis,lat,lon,r){
+    const cl=Math.cos(lat),u=basis[0],v=basis[1],w=basis[2];
+    return vAdd(center,vMul(vAdd(vAdd(vMul(u,cl*Math.cos(lon)),vMul(v,cl*Math.sin(lon))),vMul(w,Math.sin(lat))),r));
+  }
+  const CONTINENTS=[
+    [[-165,65],[-140,70],[-95,72],[-60,55],[-55,44],[-80,25],[-95,18],[-115,30],[-125,46],[-165,65]],
+    [[-80,10],[-60,10],[-35,-5],[-40,-25],[-55,-45],[-70,-55],[-75,-30],[-80,10]],
+    [[-17,35],[10,37],[35,30],[45,12],[40,-10],[25,-35],[15,-35],[8,-5],[-10,5],[-17,35]],
+    [[-10,36],[10,45],[30,55],[60,65],[100,70],[140,60],[160,50],[140,35],[120,22],[100,10],[80,8],[60,25],[45,30],[35,30],[25,40],[10,37],[-10,36]],
+    [[115,-20],[130,-12],[150,-22],[153,-35],[135,-38],[115,-30],[115,-20]],
+    [[-50,60],[-20,70],[-25,82],[-60,80],[-50,60]],
+    [[-180,-68],[-120,-74],[-60,-70],[0,-72],[60,-68],[120,-75],[180,-68],[180,-89],[-180,-89]]
+  ];
+  function cameraPos(){
+    const cp=Math.cos(cam.pitch),sp=Math.sin(cam.pitch);
+    return vAdd(cam.target,[cam.dist*cp*Math.cos(cam.yaw),cam.dist*sp,cam.dist*cp*Math.sin(cam.yaw)]);
+  }
+  let B=null, focal=1;
+  function updateBasis(){
+    const pos=cameraPos();
+    const f=vNorm(vSub(cam.target,pos));
+    const r=vNorm(vCross(f,[0,1,0]));
+    const u=vCross(r,f);
+    B={pos,f,r,u};focal=Math.min(W,H)*1.28;
+  }
+  function proj(p){
+    const v=vSub(p,B.pos),z=vDot(v,B.f);
+    if(z<=2)return null;
+    const s=focal/z;
+    return {x:W/2+vDot(v,B.r)*s,y:H/2-vDot(v,B.u)*s,z,s};
+  }
+  function depth(p){return vDot(vSub(p,B.pos),B.f);}
+  function line3(a,b,color,width,dash){
+    const pa=proj(a),pb=proj(b);if(!pa||!pb)return;
+    ctx.save();ctx.strokeStyle=color;ctx.lineWidth=width||1;
+    if(dash)ctx.setLineDash(dash);
+    ctx.beginPath();ctx.moveTo(pa.x,pa.y);ctx.lineTo(pb.x,pb.y);ctx.stroke();ctx.restore();
+  }
+  function poly3(pts,color,width,close){
+    ctx.save();ctx.strokeStyle=color;ctx.lineWidth=width||1;ctx.beginPath();let started=false;
+    for(let i=0;i<pts.length;i++){const p=proj(pts[i]);if(!p){started=false;continue;}
+      if(!started){ctx.moveTo(p.x,p.y);started=true;}else ctx.lineTo(p.x,p.y);}
+    if(close)ctx.closePath();ctx.stroke();ctx.restore();
+  }
+  function label(p,text,color,dx,dy){
+    if(!show.labels)return;const q=proj(p);if(!q)return;
+    ctx.save();ctx.font="700 12px 'PingFang SC','Microsoft YaHei',sans-serif";
+    ctx.fillStyle=color;ctx.shadowColor="rgba(0,0,0,.85)";ctx.shadowBlur=5;
+    ctx.fillText(text,q.x+(dx||10),q.y+(dy||-10));ctx.restore();
+  }
+  function drawStars(){
+    ctx.fillStyle="#dbe8ff";
+    for(let i=0;i<stars.length;i++){const s=stars[i];ctx.globalAlpha=s.a;
+      ctx.beginPath();ctx.arc(s.x*W,s.y*H,s.r,0,Math.PI*2);ctx.fill();}
+    ctx.globalAlpha=1;
+  }
+  function drawOrbits(E,M){
+    if(!show.orbits)return;
+    const pts=[];
+    for(let i=0;i<=128;i++){const a=i/128*Math.PI*2;pts.push([ORBIT_R*Math.cos(a),0,ORBIT_R*Math.sin(a)]);}
+    poly3(pts,"rgba(122,167,255,.34)",1.3);
+    const mpts=[];
+    for(let i=0;i<=64;i++){const a=i/64*Math.PI*2;
+      mpts.push(vAdd(E,[MOON_D*Math.cos(a),MOON_D*.09*Math.sin(a),MOON_D*Math.sin(a)]));}
+    poly3(mpts,"rgba(215,227,247,.35)",1);
+    // 节气点
+    const marks=[["春分",0],["夏至",91.31],["秋分",182.62],["冬至",273.94]];
+    for(const [name,day] of marks){
+      const a=2*Math.PI*day/YEAR,p=[ORBIT_R*Math.cos(a),0,ORBIT_R*Math.sin(a)];
+      const q=proj(p);if(!q)continue;
+      ctx.save();ctx.fillStyle="#ffd166";ctx.beginPath();ctx.arc(q.x,q.y,3.5,0,Math.PI*2);ctx.fill();
+      ctx.font="600 11px 'PingFang SC',sans-serif";ctx.fillStyle="rgba(255,209,102,.9)";
+      ctx.fillText(name,q.x+7,q.y-6);ctx.restore();
+    }
+  }
+  function drawSun(){
+    const q=proj([0,0,0]);if(!q)return;const r=SUN_R*q.s;
+    ctx.save();
+    const glow=ctx.createRadialGradient(q.x,q.y,r*.4,q.x,q.y,r*2.6);
+    glow.addColorStop(0,"rgba(255,200,70,.45)");glow.addColorStop(.45,"rgba(255,150,40,.16)");glow.addColorStop(1,"rgba(255,150,40,0)");
+    ctx.fillStyle=glow;ctx.beginPath();ctx.arc(q.x,q.y,r*2.6,0,Math.PI*2);ctx.fill();
+    const g=ctx.createRadialGradient(q.x-r*.28,q.y-r*.28,r*.1,q.x,q.y,r);
+    g.addColorStop(0,"#fff8d0");g.addColorStop(.4,"#ffd166");g.addColorStop(.8,"#ff9b3d");g.addColorStop(1,"#e86a22");
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(q.x,q.y,r,0,Math.PI*2);ctx.fill();
+    ctx.font="700 12px 'PingFang SC',sans-serif";ctx.fillStyle="#ffd166";
+    ctx.fillText("☀️ 太阳",q.x-r*.6,q.y-r-10);ctx.restore();
+  }
+  function drawRays(E,S){
+    if(!show.rays)return;
+    const a=vNorm(vCross(S,[0,1,0])),b=vNorm(vCross(S,a));
+    for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j+=2){
+      const off=vAdd(vMul(a,i*EARTH_R*1.1),vMul(b,j*EARTH_R*.55));
+      const start=vAdd(vAdd(E,off),vMul(S,ORBIT_R*.45));
+      const end=vAdd(vAdd(E,off),vMul(S,EARTH_R*1.15));
+      const ps=proj(start),pe=proj(end);if(!ps||!pe)continue;
+      ctx.save();ctx.strokeStyle="rgba(255,209,102,.22)";ctx.lineWidth=1.2;
+      ctx.beginPath();ctx.moveTo(ps.x,ps.y);ctx.lineTo(pe.x,pe.y);ctx.stroke();
+      const ang=Math.atan2(pe.y-ps.y,pe.x-ps.x);
+      ctx.fillStyle="rgba(255,209,102,.55)";
+      ctx.beginPath();ctx.moveTo(pe.x,pe.y);
+      ctx.lineTo(pe.x-7*Math.cos(ang-.4),pe.y-7*Math.sin(ang-.4));
+      ctx.lineTo(pe.x-7*Math.cos(ang+.4),pe.y-7*Math.sin(ang+.4));
+      ctx.closePath();ctx.fill();ctx.restore();
+    }
+  }
+  function clipFront(poly,center,viewDir){
+    // 保留朝向相机的半球部分（dot(p-center, viewDir) >= 0）
+    const out=[];
+    const val=p=>vDot(vSub(p,center),viewDir);
+    for(let i=0;i<poly.length;i++){
+      const a=poly[i],b=poly[(i+1)%poly.length],va=val(a),vb=val(b);
+      if(va>=0)out.push(a);
+      if((va>=0&&vb<0)||(va<0&&vb>=0)){
+        const k=va/(va-vb);out.push(vAdd(a,vMul(vSub(b,a),k)));
+      }
+    }
+    return out;
+  }
+  function drawEarth(E,S,basis){
+    const q=proj(E);if(!q)return;const r=EARTH_R*q.s;
+    const viewDir=vNorm(vSub(B.pos,E));
+    const lightDir2=(()=>{
+      const p1=proj(E),p2=proj(vAdd(E,vMul(S,EARTH_R)));
+      if(!p1||!p2)return [0,-1];
+      const dx=p2.x-p1.x,dy=p2.y-p1.y,l=Math.hypot(dx,dy)||1;return [dx/l,dy/l];
+    })();
+    ctx.save();
+    // 球体明暗
+    const hx=q.x+lightDir2[0]*r*.42,hy=q.y+lightDir2[1]*r*.42;
+    const g=ctx.createRadialGradient(hx,hy,r*.06,q.x,q.y,r*1.18);
+    g.addColorStop(0,"#7cd4ff");g.addColorStop(.45,"#2d8fd6");g.addColorStop(.78,"#154b86");g.addColorStop(1,"#071a33");
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(q.x,q.y,r,0,Math.PI*2);ctx.fill();
+    ctx.save();ctx.beginPath();ctx.arc(q.x,q.y,r,0,Math.PI*2);ctx.clip();
+    // 大陆
+    for(const c of CONTINENTS){
+      const world=c.map(([lon,lat])=>surfacePoint(E,basis,lat*Math.PI/180,lon*Math.PI/180,EARTH_R*1.005));
+      const clipped=clipFront(world,E,viewDir);
+      if(clipped.length<3)continue;
+      ctx.beginPath();let ok=false;
+      for(const p of clipped){const s=proj(p);if(!s)continue;if(!ok){ctx.moveTo(s.x,s.y);ok=true;}else ctx.lineTo(s.x,s.y);}
+      if(ok){ctx.closePath();ctx.fillStyle="rgba(94,205,132,.52)";ctx.fill();
+        ctx.strokeStyle="rgba(145,240,170,.72)";ctx.lineWidth=1;ctx.stroke();}
+    }
+    // 经纬线
+    if(show.grid){
+      const latLines=[-60,-30,0,30,60],lonLines=[0,45,90,135,180,225,270,315];
+      for(const lat of latLines){
+        const pts=[];for(let i=0;i<=72;i++)pts.push(surfacePoint(E,basis,lat*Math.PI/180,i/72*2*Math.PI,EARTH_R*1.01));
+        poly3(pts,lat===0?"rgba(255,255,255,.32)":"rgba(255,255,255,.13)",lat===0?1.2:.7);
+      }
+      for(const lon of lonLines){
+        const pts=[];for(let i=0;i<=36;i++)pts.push(surfacePoint(E,basis,(-90+i/36*180)*Math.PI/180,lon*Math.PI/180,EARTH_R*1.01));
+        poly3(pts,"rgba(255,255,255,.12)",.7);
+      }
+    }
+    // 晨昏线（真实 3D 大圆）
+    const a=vNorm(vCross(S,AXIS)),b=vNorm(vCross(S,a)),term=[];
+    for(let i=0;i<=72;i++){const ang=i/72*2*Math.PI;
+      term.push(vAdd(E,vMul(vAdd(vMul(a,Math.cos(ang)),vMul(b,Math.sin(ang))),EARTH_R*1.02)));}
+    poly3(term,"rgba(255,224,150,.55)",1.4);
+    // 太阳直射点
+    const dec=Math.asin(Math.max(-1,Math.min(1,vDot(S,AXIS))));
+    const su=vDot(S,basis[0]),sv=vDot(S,basis[1]),lon=Math.atan2(sv,su);
+    const sub=surfacePoint(E,basis,dec,lon,EARTH_R*1.03),sp=proj(sub);
+    if(sp&&vDot(vSub(sub,E),viewDir)>0){
+      ctx.fillStyle="#ffd166";ctx.shadowColor="#ffd166";ctx.shadowBlur=10;
+      ctx.beginPath();ctx.arc(sp.x,sp.y,3.8,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+    }
+    ctx.restore();
+    // 地轴
+    if(show.axis){
+      const n=vAdd(E,vMul(AXIS,EARTH_R*1.85)),s=vAdd(E,vMul(AXIS,-EARTH_R*1.85));
+      line3(s,n,"rgba(99,214,163,.95)",2.2);
+      label(n,"N 北极","#63d6a3",6,-4);label(s,"S 南极","#63d6a3",6,10);
+      // 赤道圈（与地轴垂直）
+      const eq=[];for(let i=0;i<=48;i++){const ang=i/48*2*Math.PI;
+        eq.push(vAdd(E,vMul(vAdd(vMul(basis[0],Math.cos(ang)),vMul(basis[1],Math.sin(ang))),EARTH_R*1.06)));}
+      poly3(eq,"rgba(99,214,163,.4)",1);
+    }
+    label(vAdd(E,[0,EARTH_R*1.2,0]),"🌍 地球","#7cd4ff",-26,-8);
+    ctx.restore();
+  }
+  function drawMoon(M,S){
+    const q=proj(M);if(!q)return;const r=MOON_R*q.s;
+    const p2=proj(vAdd(M,vMul(S,MOON_R)));
+    let dx=0,dy=-1;if(p2){dx=p2.x-q.x;dy=p2.y-q.y;const l=Math.hypot(dx,dy)||1;dx/=l;dy/=l;}
+    ctx.save();
+    const g=ctx.createRadialGradient(q.x+dx*r*.45,q.y+dy*r*.45,r*.08,q.x,q.y,r*1.1);
+    g.addColorStop(0,"#ffffff");g.addColorStop(.5,"#d7e3f7");g.addColorStop(.85,"#7b8aa8");g.addColorStop(1,"#28344c");
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(q.x,q.y,r,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle="rgba(90,105,135,.35)";
+    [[-.3,-.2,.22],[.28,.18,.18],[-.1,.35,.14],[.35,-.32,.12]].forEach(([ox,oy,rr])=>{
+      ctx.beginPath();ctx.arc(q.x+ox*r,q.y+oy*r,rr*r,0,Math.PI*2);ctx.fill();});
+    label(vAdd(M,[0,MOON_R*1.4,0]),"🌙 月球","#d7e3f7",-20,-5);
+    ctx.restore();
+  }
+  function seasonInfo(){
+    const day=((t%YEAR)+YEAR)%YEAR;
+    const theta=2*Math.PI*day/YEAR;
+    const dec=Math.asin(Math.sin(EPS)*Math.sin(theta))*180/Math.PI;
+    const lat=40*Math.PI/180,decR=dec*Math.PI/180;
+    const x=Math.max(-1,Math.min(1,-Math.tan(lat)*Math.tan(decR)));
+    const dayLen=24*Math.acos(x)/Math.PI;
+    let solarTerm="春分",nh="春季",note="太阳直射赤道 · 昼夜等长";
+    if(day<45){solarTerm="春分";nh="春季";note="太阳直射赤道向北移动 · 昼夜等长";}
+    else if(day<136){solarTerm="夏至";nh="夏季";note="太阳直射北回归线 · 北半球昼最长";}
+    else if(day<228){solarTerm="秋分";nh="秋季";note="太阳直射赤道向南移动 · 昼夜等长";}
+    else if(day<320){solarTerm="冬至";nh="冬季";note="太阳直射南回归线 · 北半球昼最短";}
+    else {solarTerm="春分";nh="春季";note="太阳直射点重新北移 · 即将春分";}
+    const date=new Date(2026,2,20);date.setDate(date.getDate()+Math.floor(day));
+    const dateStr=(date.getMonth()+1)+"月"+date.getDate()+"日";
+    const vEM=vNorm(vSub(moonPos(earthPos()),earthPos()));
+    const s=vNorm(vMul(earthPos(),-1));
+    const elong=Math.acos(Math.max(-1,Math.min(1,vDot(vEM,s))))*180/Math.PI;
+    let phase="新月";
+    if(elong<22.5||elong>=337.5)phase="🌑 新月";
+    else if(elong<67.5)phase="🌒 蛾眉月";
+    else if(elong<112.5)phase="🌓 上弦月";
+    else if(elong<157.5)phase="🌔 盈凸月";
+    else if(elong<202.5)phase="🌕 满月";
+    else if(elong<247.5)phase="🌖 亏凸月";
+    else if(elong<292.5)phase="🌗 下弦月";
+    else phase="🌘 残月";
+    return {day,dec,dayLen,solarTerm,nh,note,dateStr,phase};
+  }
+  function updateHUD(){
+    const s=seasonInfo();
+    document.getElementById("hudDate").innerHTML="第 <b>"+Math.floor(s.day)+"</b> 天 · "+s.solarTerm+"（约 "+s.dateStr+"）";
+    document.getElementById("hudSeason").textContent=s.note;
+    document.getElementById("dDate").textContent=s.dateStr;
+    document.getElementById("dSeason").textContent=s.nh+"（南半球相反）";
+    document.getElementById("dDec").textContent=Math.abs(s.dec)<.4?"0°（赤道）":(Math.abs(s.dec).toFixed(1)+"°"+(s.dec>0?"N 北":"S 南"));
+    document.getElementById("dDay").textContent=s.dayLen.toFixed(1)+" 小时";
+    document.getElementById("dMoon").textContent=s.phase;
+    document.querySelectorAll(".season").forEach(el=>{
+      const j=parseFloat(el.dataset.jump);
+      el.className="season"+(Math.abs(((s.day-j+183)%365)-183)<20?" on":"");});
+  }
+  function render(){
+    ctx.clearRect(0,0,W,H);
+    updateBasis();drawStars();
+    const E=earthPos(),M=moonPos(E),S=vNorm(vMul(E,-1)),basis=earthBasis();
+    drawOrbits(E,M);drawRays(E,S);
+    const objs=[{p:[0,0,0],fn:drawSun},{p:E,fn:()=>drawEarth(E,S,basis)},{p:M,fn:()=>drawMoon(M,S)}];
+    objs.sort((a,b)=>depth(b.p)-depth(a.p));
+    for(const o of objs)o.fn();
+    updateHUD();
+  }
+  let last=performance.now();
+  function frame(now){
+    const dt=Math.min(.05,(now-last)/1000);last=now;
+    if(playing)t+=dt*daysPerSec;
+    if(view==="follow")cam.target=earthPos();
+    render();requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  // 交互：拖拽旋转 / 滚轮缩放
+  let drag=false,lx=0,ly=0;
+  cv.addEventListener("pointerdown",e=>{drag=true;lx=e.clientX;ly=e.clientY;cv.setPointerCapture&&cv.setPointerCapture(e.pointerId);});
+  cv.addEventListener("pointermove",e=>{if(!drag)return;
+    cam.yaw-=(e.clientX-lx)*.006;cam.pitch=Math.max(-1.45,Math.min(1.45,cam.pitch+(e.clientY-ly)*.006));
+    lx=e.clientX;ly=e.clientY;});
+  cv.addEventListener("pointerup",()=>drag=false);
+  cv.addEventListener("pointercancel",()=>drag=false);
+  cv.addEventListener("wheel",e=>{e.preventDefault();cam.dist=Math.max(90,Math.min(1400,cam.dist*(1+(e.deltaY>0?.1:-.1))));},{passive:false});
+
+  // 控件
+  document.getElementById("playBtn").addEventListener("click",function(){
+    playing=!playing;this.textContent=playing?"⏸ 暂停":"▶ 播放";});
+  const speedEl=document.getElementById("speed");
+  function setSpeed(v){daysPerSec=v;speedEl.value=Math.round(Math.log(v/.1)/Math.log(300/.1)*100);
+    document.getElementById("speedVal").textContent=(v<1?v.toFixed(1):Math.round(v))+" 天/秒";}
+  speedEl.addEventListener("input",function(){
+    const v=.1*Math.pow(300,this.value/100);setSpeed(v);});
+  setSpeed(12);
+  document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.view)));
+  document.querySelectorAll("[data-toggle]").forEach(b=>b.addEventListener("click",()=>{
+    const k=b.dataset.toggle;show[k]=!show[k];b.className="btn"+(show[k]?" on":"");}));
+  document.querySelectorAll("[data-ch]").forEach(b=>b.addEventListener("click",()=>{
+    chapter=parseInt(b.dataset.ch,10);
+    document.querySelectorAll("[data-ch]").forEach(x=>x.className="tab"+(x===b?" on":""));
+    const L=LESSONS[chapter];
+    document.getElementById("lesson").innerHTML="<h3>"+L.title+"</h3>"+L.html;
+    setSpeed(L.speed);setView(L.view);
+    if(chapter===3)t=0;
+  }));
+  const jump=function(day){t=day;setView("side");
+    document.querySelectorAll("[data-ch]").forEach(x=>x.className="tab"+(x.dataset.ch==="3"?" on":""));
+    chapter=3;const L=LESSONS[3];document.getElementById("lesson").innerHTML="<h3>"+L.title+"</h3>"+L.html;};
+  document.querySelectorAll("[data-jump]").forEach(b=>b.addEventListener("click",()=>jump(parseFloat(b.dataset.jump))));
+  // 初始章节
+  document.getElementById("lesson").innerHTML="<h3>"+LESSONS[1].title+"</h3>"+LESSONS[1].html;
+  setSpeed(LESSONS[1].speed);setView(LESSONS[1].view);
+})();
+</script>
+</body>
+</html>

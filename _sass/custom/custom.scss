@@ -349,6 +349,32 @@ body.has-page-toc.page-toc-collapsed .page-toc {
   }
 }
 
+// 太空主题入口：配色呼应「地球 · 太阳 · 月亮 3D 运转教程」
+.kids-entry-space {
+  background: linear-gradient(135deg, #0d1730 0%, #182954 100%);
+  color: #eaf2ff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+
+  &:hover,
+  &:focus-visible {
+    color: #eaf2ff;
+  }
+
+  .kids-entry-icon {
+    background: radial-gradient(circle at 35% 35%, #ffd166 0%, #ff8a65 55%, #4a3b70 100%);
+    box-shadow: 0 4px 14px rgba(255, 209, 102, 0.35);
+  }
+
+  .kids-entry-desc {
+    color: #9bb0d4;
+  }
+
+  .kids-entry-cta {
+    background: #5ec8ff;
+    color: #070d1d;
+  }
+}
+
 @media (max-width: 40rem) {
   .kids-entry {
     flex-wrap: wrap;
