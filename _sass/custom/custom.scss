@@ -279,3 +279,84 @@ body.has-page-toc.page-toc-collapsed .page-toc {
     padding: $sp-2 $sp-1;
   }
 }
+
+// Kids 引导页：大而醒目的跳转入口，配色呼应小小数独，方便小朋友点击
+.kids-entry {
+  display: flex;
+  align-items: center;
+  gap: $sp-4;
+  max-width: 34rem;
+  min-height: 6rem;
+  margin: $sp-4 0;
+  padding: $sp-4 $sp-5;
+  border-radius: $border-radius * 2;
+  background: linear-gradient(135deg, #fff7e8 0%, #ffe9f0 100%);
+  color: #4a3b35;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+  &:hover,
+  &:focus-visible {
+    color: #4a3b35;
+    text-decoration: none;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+  }
+
+  .kids-entry-icon {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 1rem;
+    background: linear-gradient(135deg, #ffb74d, #ff8a65);
+    color: #fff;
+    font-size: $sp-4;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(255, 138, 101, 0.35);
+  }
+
+  .kids-entry-body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: $sp-1;
+  }
+
+  .kids-entry-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .kids-entry-desc {
+    font-size: $sp-3;
+    color: #9a857c;
+  }
+
+  .kids-entry-cta {
+    flex: 0 0 auto;
+    padding: $sp-2 $sp-3;
+    border-radius: 999px;
+    background: #ff8a65;
+    color: #fff;
+    font-size: $sp-3;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 40rem) {
+  .kids-entry {
+    flex-wrap: wrap;
+    gap: $sp-3;
+    padding: $sp-4;
+  }
+
+  .kids-entry-cta {
+    margin-left: auto;
+  }
+}

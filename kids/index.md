@@ -12,4 +12,11 @@ has_toc: false
 
 ## 互动游戏
 
-- [小小数独](kids-sudoku.html)：4×4 图案数独，找一找、摆一摆，不重复
+<a class="kids-entry" href="kids-sudoku.html">
+  <span class="kids-entry-icon" aria-hidden="true">4×4</span>
+  <span class="kids-entry-body">
+    <span class="kids-entry-title">小小数独</span>
+    <span class="kids-entry-desc">找一找、摆一摆，图案不重复</span>
+  </span>
+  <span class="kids-entry-cta">点这里开始玩 →</span>
+</a>
